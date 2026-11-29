@@ -26,6 +26,8 @@ from identity import Identity, load_or_create_identity, verify_node_id, verify_s
 from protocol import (
     PING, PONG, FIND_NODE_REQUEST, FIND_NODE_RESPONSE,
     STORE_REQUEST, STORE_RESPONSE, FIND_VALUE_REQUEST, FIND_VALUE_RESPONSE,
+    TUNNEL_CREATE, TUNNEL_CREATED, TUNNEL_DESTROY, TUNNEL_DESTROYED,
+    TUNNEL_RELAY, TUNNEL_RELAYED,
     make_frame, read_frame
 )
 from dht_records import LocalRecordStore, RecordRejected, verify_node_record
@@ -358,6 +360,12 @@ class DHTNode:
             expected_kind, out_type, out_kind = 'STORE_REQUEST', STORE_RESPONSE, 'STORE_RESPONSE'
         elif frame['type'] == FIND_VALUE_REQUEST:
             expected_kind, out_type, out_kind = 'FIND_VALUE_REQUEST', FIND_VALUE_RESPONSE, 'FIND_VALUE_RESPONSE'
+        elif frame['type'] == TUNNEL_CREATE and self.tls_enabled and hasattr(self, '_handle_tunnel_create'):
+            expected_kind, out_type, out_kind = 'TUNNEL_CREATE', TUNNEL_CREATED, 'TUNNEL_CREATED'
+        elif frame['type'] == TUNNEL_DESTROY and self.tls_enabled and hasattr(self, '_handle_tunnel_destroy'):
+            expected_kind, out_type, out_kind = 'TUNNEL_DESTROY', TUNNEL_DESTROYED, 'TUNNEL_DESTROYED'
+        elif frame['type'] == TUNNEL_RELAY and self.tls_enabled and hasattr(self, '_handle_tunnel_relay'):
+            expected_kind, out_type, out_kind = 'TUNNEL_RELAY', TUNNEL_RELAYED, 'TUNNEL_RELAYED'
         else:
             return
         sender, key, body = verify_envelope(frame['payload'], frame['request_id'], expected_kind,
@@ -371,7 +379,13 @@ class DHTNode:
                 bytes.fromhex(frame['payload']['message_id']))
         # В таблицу не попадает неподписанный или некорректный NodeID.
         self._remember(sender, key)
-        if frame['type'] == PING:
+        if frame['type'] == TUNNEL_CREATE:
+            answer = self._handle_tunnel_create(body, sender)
+        elif frame['type'] == TUNNEL_DESTROY:
+            answer = self._handle_tunnel_destroy(body, sender)
+        elif frame['type'] == TUNNEL_RELAY:
+            answer = self._handle_tunnel_relay(body, sender)
+        elif frame['type'] == PING:
             answer = {'ok': True}
         elif frame['type'] == FIND_NODE_REQUEST:
             target = _strict_hex(body.get('target'), 32)
