@@ -491,7 +491,16 @@ class DHTNode:
     def _call(self, host: str, port: int, out_type: int, out_kind: str,
               reply_type: int, reply_kind: str, body: dict, *,
               expected_id: bytes | None = None,
-              expected_key: bytes | None = None) -> tuple[Contact, bytes, dict]:
+              expected_key: bytes | None = None,
+              response_timeout: float | None = None) -> tuple[Contact, bytes, dict]:
+        if response_timeout is not None:
+            # Tunnel requests traverse multiple TLS hops. Only the response read
+            # may use a longer budget; TCP connect/handshake and normal DHT RPC
+            # retain the configured per-hop timeout.
+            if (isinstance(response_timeout, bool) or
+                    not isinstance(response_timeout, (float, int)) or
+                    not 0 < response_timeout < float('inf')):
+                raise ValueError('response_timeout must be finite and positive')
         request_id = uuid.uuid4().bytes
         # Each _call opens a fresh TLS connection. Both IDs are signed and
         # echoed by the server; message_id stays unique across connections.
@@ -508,6 +517,8 @@ class DHTNode:
             raw.settimeout(self.timeout)
             if self._tls_client_context is None:
                 raw.sendall(frame)
+                if response_timeout is not None:
+                    raw.settimeout(response_timeout)
                 response = read_frame(raw)
             else:
                 with self._tls_client_context.wrap_socket(raw, server_hostname=None) as protected:
@@ -516,6 +527,8 @@ class DHTNode:
                     with self._lock:
                         self._tls_outbound += 1
                     protected.sendall(frame)
+                    if response_timeout is not None:
+                        protected.settimeout(response_timeout)
                     response = read_frame(protected)
         if response['type'] != reply_type or response['request_id'] != request_id:
             raise ValueError('Неверный тип ответа или request_id')

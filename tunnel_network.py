@@ -228,6 +228,17 @@ class TunnelNode(DHTNode):
         self._tunnel_meta: dict[str, dict] = {}
         self._delivered: dict[str, list[bytes]] = {}
 
+    def _tunnel_response_timeout(self, remaining_hops: int) -> float:
+        """Bound the response wait for nested CREATE/RELAY/DESTROY TLS RPC.
+
+        Each downstream hop may need its own configured timeout. The extra
+        quarter-second per forwarding boundary accounts for scheduling and
+        processing overhead. Connection setup still uses self.timeout.
+        """
+        if type(remaining_hops) is not int or not 1 <= remaining_hops <= MAX_ROUTE_NODES - 1:
+            raise ValueError('remaining_hops must be within the tunnel limit')
+        return self.timeout * remaining_hops + 0.25 * (remaining_hops - 1)
+
     def tunnel_reservations(self) -> dict[str, dict]:
         with self._tunnel_lock:
             now = int(time.time())
@@ -269,7 +280,8 @@ class TunnelNode(DHTNode):
             _, _, result = self._call(nxt.host, nxt.port,
                 TUNNEL_CREATE, 'TUNNEL_CREATE', TUNNEL_CREATED, 'TUNNEL_CREATED',
                 {'manifest': manifest, 'origin_signature': body['origin_signature'], 'index': index + 1},
-                expected_id=nxt.node_id, expected_key=keys[index + 1])
+                expected_id=nxt.node_id, expected_key=keys[index + 1],
+                response_timeout=self._tunnel_response_timeout(len(contacts) - index - 1))
             if type(result) is not dict or set(result) != {'acks', 'key_offer'}:
                 raise TunnelProtocolError('invalid downstream CREATED response')
             downstream = result['acks']
@@ -312,7 +324,8 @@ class TunnelNode(DHTNode):
             _, _, reply = self._call(nxt.host, nxt.port,
                 TUNNEL_DESTROY, 'TUNNEL_DESTROY', TUNNEL_DESTROYED, 'TUNNEL_DESTROYED',
                 {**body, 'index': index + 1},
-                expected_id=nxt.node_id, expected_key=keys[index + 1])
+                expected_id=nxt.node_id, expected_key=keys[index + 1],
+                response_timeout=self._tunnel_response_timeout(len(contacts) - index - 1))
             if reply != {'closed': True, 'tunnel_id': tid}:
                 raise TunnelProtocolError('invalid downstream DESTROYED')
         with self._tunnel_lock:
@@ -343,7 +356,8 @@ class TunnelNode(DHTNode):
         _, _, response = self._call(first.host, first.port,
             TUNNEL_CREATE, 'TUNNEL_CREATE', TUNNEL_CREATED, 'TUNNEL_CREATED',
             {'manifest': manifest, 'origin_signature': sig, 'index': 1},
-            expected_id=first.node_id, expected_key=keys[1])
+            expected_id=first.node_id, expected_key=keys[1],
+            response_timeout=self._tunnel_response_timeout(len(contacts) - 1))
         if type(response) is not dict or set(response) != {'acks', 'key_offer'}:
             raise TunnelProtocolError('CREATE response missing acks/E2E key offer')
         verify_attestations(response['acks'], contacts, keys, _manifest_digest(manifest), str(tunnel_id), 1)
@@ -384,7 +398,8 @@ class TunnelNode(DHTNode):
             TUNNEL_DESTROY, 'TUNNEL_DESTROY', TUNNEL_DESTROYED, 'TUNNEL_DESTROYED',
             {'manifest': manifest, 'origin_signature': signature,
              'destroy_signature': self.identity.sign(SIGN_DESTROY + digest).hex(), 'index': 1},
-            expected_id=first.node_id, expected_key=keys[1])
+            expected_id=first.node_id, expected_key=keys[1],
+            response_timeout=self._tunnel_response_timeout(len(contacts) - 1))
         if reply != {'closed': True, 'tunnel_id': tid}:
             raise TunnelProtocolError('invalid DESTROY reply')
         session.begin_close()
@@ -426,7 +441,8 @@ class TunnelNode(DHTNode):
             _, _, reply = self._call(nxt.host, nxt.port,
                 TUNNEL_RELAY, 'TUNNEL_RELAY', TUNNEL_RELAYED, 'TUNNEL_RELAYED',
                 {'tunnel_id': tid, 'index': index + 1, 'packet': packet},
-                expected_id=nxt.node_id, expected_key=keys[index + 1])
+                expected_id=nxt.node_id, expected_key=keys[index + 1],
+                response_timeout=self._tunnel_response_timeout(len(contacts) - index - 1))
             if type(reply) is not dict or set(reply) != {'ack'}:
                 raise TunnelProtocolError('downstream RELAY ACK malformed')
             self._trace('RELAY_FORWARDED', tid)
@@ -497,7 +513,8 @@ class TunnelNode(DHTNode):
         _, _, result = self._call(first.host, first.port,
             TUNNEL_RELAY, 'TUNNEL_RELAY', TUNNEL_RELAYED, 'TUNNEL_RELAYED',
             {'tunnel_id': tid, 'index': 1, 'packet': packet},
-            expected_id=first.node_id, expected_key=keys[1])
+            expected_id=first.node_id, expected_key=keys[1],
+            response_timeout=self._tunnel_response_timeout(len(contacts) - 1))
         if type(result) is not dict or set(result) != {'ack'}:
             raise TunnelProtocolError('missing end-to-end RELAY acknowledgement')
         ack = result['ack']
