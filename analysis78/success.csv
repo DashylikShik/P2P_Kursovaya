@@ -1,0 +1,11 @@
+﻿scheme,scenario,n,success,fraction
+star,cold,5,5,1.0
+star,keeper,5,5,1.0
+star,seed,5,5,1.0
+star,relay,5,5,1.0
+star,lookup,150,150,1.0
+ring,cold,5,5,1.0
+ring,keeper,5,5,1.0
+ring,seed,5,5,1.0
+ring,relay,5,5,1.0
+ring,lookup,150,150,1.0
