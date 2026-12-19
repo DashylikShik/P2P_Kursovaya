@@ -4,6 +4,7 @@
 не репликация и не защита канала TLS. Эти части реализуются позже.
 """
 from __future__ import annotations
+from lab_address import lab_host
 
 import hashlib
 import json
@@ -56,7 +57,7 @@ def _address_list(value: Any) -> None:
         # Текущий локальный пилот работает только на loopback.
         # При расширении underlay разрешённые адреса будут конфигурируемыми.
         host, port = addr['host'], addr['port']
-        if host != '127.0.0.1' or type(port) is not int or not (1 <= port <= 65535):
+        if not lab_host(host) or type(port) is not int or not (1 <= port <= 65535):
             raise RecordRejected('addresses: некорректные host/port')
         if (host, port) in used:
             raise RecordRejected('addresses: дубликат')

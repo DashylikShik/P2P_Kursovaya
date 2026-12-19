@@ -60,6 +60,7 @@ class CapturingTcpRelay:
     def __init__(self, upstream_host: str, upstream_port: int):
         self.upstream = (upstream_host, upstream_port)
         self.captured = bytearray()
+        self.streams = [bytearray(), bytearray()]
         self._guard = threading.Lock()
         self._server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._server.bind(('127.0.0.1', 0))
@@ -80,6 +81,7 @@ class CapturingTcpRelay:
                                 break
                             with self._guard:
                                 self.captured.extend(chunk)
+                                self.streams[int(source is upstream)].extend(chunk)
                             destination.sendall(chunk)
                     except OSError:
                         pass

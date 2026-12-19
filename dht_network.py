@@ -5,6 +5,7 @@
 демонстраций; реальные испытания этапа 4 используют TLS явно.
 """
 from __future__ import annotations
+from lab_address import lab_host
 
 import hashlib
 import json
@@ -84,9 +85,8 @@ def _strict_hex(value: Any, length: int) -> bytes:
 
 
 def _local_contact(node_id: bytes, host: str, port: int) -> Contact:
-    # Этот учебный стенд слушает только loopback. Не открываем внешние адреса.
-    if host != '127.0.0.1':
-        raise ValueError('Пилот поддерживает только 127.0.0.1')
+    if not lab_host(host):
+        raise ValueError('Ожидается адрес loopback или частной IPv4-сети и корректный порт')
     return Contact(node_id, host, port)
 
 
@@ -242,8 +242,8 @@ class DHTNode:
                  host: str = '127.0.0.1', k: int = 3, alpha: int = 3,
                  timeout: float = 1.5,
                  tls_credentials: TlsCredentials | None = None):
-        if host != '127.0.0.1' or not (0 <= port <= 65535):
-            raise ValueError('Этот пилот работает только на localhost')
+        if not lab_host(host) or not (0 <= port <= 65535):
+            raise ValueError('Ожидается адрес loopback или частной IPv4-сети и корректный порт')
         if k != 3 or alpha != 3:
             raise ValueError('Для упрощённого уровня установлены k=3, ALPHA=3')
         self.identity = identity
@@ -378,7 +378,10 @@ class DHTNode:
                 bytes.fromhex(frame['payload']['session_id']),
                 bytes.fromhex(frame['payload']['message_id']))
         # В таблицу не попадает неподписанный или некорректный NodeID.
-        self._remember(sender, key)
+        # For a full bucket, send the verified reply before probing the oldest
+        # contact. Its timeout must not block a healthy peer's PONG/FIND_NODE.
+        defer = frame['type'] in (PING, FIND_NODE_REQUEST)
+        pending = self._remember(sender, key, defer_probe=defer) == 'deferred'
         if frame['type'] == TUNNEL_CREATE:
             answer = self._handle_tunnel_create(body, sender)
         elif frame['type'] == TUNNEL_DESTROY:
@@ -419,6 +422,9 @@ class DHTNode:
                                 out_kind, answer, self.host, self.port, **replay_kwargs),
                            request_id=frame['request_id'])
         channel.sendall(reply)
+        if pending:
+            self._remember(sender, key)
+
     def _nearest_wire_contacts(self, target: bytes, exclude_id: bytes) -> list[dict]:
         """Отдать только известные контакты, без скрытого глобального каталога."""
         with self._lock:
@@ -439,7 +445,7 @@ class DHTNode:
         with self._lock:
             return list(self._probe_events)
 
-    def _remember(self, contact: Contact, key: bytes) -> str:
+    def _remember(self, contact: Contact, key: bytes, *, defer_probe: bool = False) -> str:
         """Запомнить подписанный контакт, проверяя живость LRU по настоящему RPC.
 
         Сетевой PING выполняется ВНЕ блокировки: иначе при взаимном вызове
@@ -461,6 +467,8 @@ class DHTNode:
                         self._keys[contact.node_id] = key
                         self._prune_keys_locked()
                     return status
+                if defer_probe:
+                    return 'deferred'
                 index = bucket_index(self.identity.node_id, contact.node_id)
                 oldest = self.routing.bucket_contents()[index][0]
                 oldest_key = self._keys[oldest.node_id]
@@ -782,6 +790,7 @@ class DHTNode:
             known_keys = dict(self._keys)
         candidates = {c.node_id: c for c in initial}
         queried: set[bytes] = set()
+        retried_target = False
         verified_target: Contact | None = None
         for _ in range(max_rounds):
             available = [c for c in candidates.values() if c.node_id not in queried]
@@ -814,6 +823,12 @@ class DHTNode:
                                     raise ValueError('Противоречащий ключ нового контакта')
                     except (OSError, ConnectionError, ValueError) as exc:
                         result.errors.append(f'{peer.short_id}: {type(exc).__name__}: {exc}')
+                        # One fresh, signed, read-only RPC for the exact target.
+                        # Keep the first timeout in the trace and respect max_rounds.
+                        if (isinstance(exc, TimeoutError) and peer.node_id == target_id
+                                and not retried_target):
+                            queried.discard(target_id)
+                            retried_target = True
             if verified_target is not None:
                 break
         result.found = verified_target is not None

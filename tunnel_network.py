@@ -335,6 +335,27 @@ class TunnelNode(DHTNode):
         self._trace('DESTROYED', tid)
         return {'closed': True, 'tunnel_id': tid}
 
+    def get_record(self, node_id: bytes) -> dict:
+        from dht_records import record_key, verify_node_record
+        key = record_key(node_id)
+        result = self.lookup_value(key)
+        if not result.found or result.record is None:
+            raise LookupError('Destination NodeRecord unavailable')
+        record = result.record
+        if verify_node_record(record) != key or record['node_id'] != node_id.hex():
+            raise TunnelProtocolError('Wrong destination NodeRecord')
+        return record
+
+    def resolve_destination(self, node_id: bytes):
+        record = self.get_record(node_id)
+        addr = record['addresses'][0]
+        dest = Contact(node_id, addr['host'], addr['port'])
+        return dest, bytes.fromhex(record['identity_public_key'])
+
+    def create_tunnel_to(self, node_id: bytes, relays, **options):
+        source = (self.contact, self.identity.public_key_bytes)
+        return self.create_tunnel([source, *relays, self.resolve_destination(node_id)], **options)
+
     def create_tunnel(self, peers: Sequence[tuple[Contact, bytes]], *, ttl_seconds: int = 120,
                       max_hops: int = 4) -> TunnelSession:
         """Source plans a fixed VERIFIED-ID route; no automatic route discovery yet."""
@@ -349,9 +370,8 @@ class TunnelNode(DHTNode):
                     'route': [wire_contact(c, key) for c, key in peers],
                     'ttl_seconds': ttl_seconds, 'max_hops': max_hops,
                     'issued_at': now, 'expires_at': now + ttl_seconds}
-        contacts, keys, tunnel_id = parse_manifest(manifest,
-            self.identity.sign(SIGN_CREATE + canonical_bytes(manifest)).hex(), now=now)
         sig = self.identity.sign(SIGN_CREATE + canonical_bytes(manifest)).hex()
+        contacts, keys, tunnel_id = parse_manifest(manifest, sig, now=now)
         first = contacts[1]
         _, _, response = self._call(first.host, first.port,
             TUNNEL_CREATE, 'TUNNEL_CREATE', TUNNEL_CREATED, 'TUNNEL_CREATED',
@@ -366,7 +386,8 @@ class TunnelNode(DHTNode):
         session = TunnelSession(route)
         for contact in contacts[1:-1]:
             session.confirm_relay(contact.node_id)
-        assert session.state == TunnelState.ACTIVE
+        if session.state != TunnelState.ACTIVE:
+            raise TunnelProtocolError('Relay confirmations incomplete')
         # Local metadata for signed DESTROY and verified E2E destination key.
         with self._tunnel_lock:
             self._tunnels[str(tunnel_id)] = TunnelReservation(

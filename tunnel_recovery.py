@@ -99,7 +99,8 @@ class ResilientTunnel:
             self.source._call(contact.host, contact.port, PING, 'PING', PONG, 'PONG', {},
                               expected_id=contact.node_id, expected_key=key)
             return True
-        except (OSError, ValueError, ConnectionError, TimeoutError):
+        except (OSError, ValueError, ConnectionError, TimeoutError) as exc:
+            self._event('PROBE_FAILED', peer=contact.short_id, reason=type(exc).__name__)
             return False
 
     def _failed_hops(self) -> list[int]:
@@ -125,13 +126,7 @@ class ResilientTunnel:
         self._event('OLD_ROUTE_RETIRED_LOCALLY', tunnel_id=tid,
                     warning='remote orphan reservations persist until TTL')
 
-    def _replace(self, failed: list[int]) -> TunnelSession:
-        assert self._session is not None
-        if not failed:
-            return self._session
-        if len(self.route) - 1 in failed:
-            self._event('DESTINATION_UNAVAILABLE')
-            raise RecoveryError('destination unavailable; relay replacement cannot help')
+    def _select_replacements(self, failed: list[int]):
         new_route = list(self.route)
         used = {p[0].node_id for idx, p in enumerate(new_route) if idx not in failed}
         candidates = [p for p in self.alternatives if p[0].node_id not in used]
@@ -148,6 +143,16 @@ class ResilientTunnel:
                 raise RecoveryError('no authenticated, reachable alternate relay available')
             new_route[idx] = chosen
             used.add(chosen[0].node_id)
+        return new_route
+
+    def _replace(self, failed: list[int]) -> TunnelSession:
+        assert self._session is not None
+        if not failed:
+            return self._session
+        if len(self.route) - 1 in failed:
+            self._event('DESTINATION_UNAVAILABLE')
+            raise RecoveryError('destination unavailable; relay replacement cannot help')
+        new_route = self._select_replacements(failed)
         # Establish replacement and verify all hop signatures before retiring
         # local state for the old route. No application message has been sent.
         fresh = self.source.create_tunnel(new_route,

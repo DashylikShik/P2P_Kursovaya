@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import hashlib
 import time
-from typing import Sequence
+from typing import Callable, Sequence
 
 from dht_network import DHTNode
 from identity import verify_node_id
@@ -56,7 +56,8 @@ class DHTRelayDiscovery:
         self.max_known = max_known
 
     def discover(self, pinned_route: Sequence[Peer], *,
-                 exclude: set[bytes], needed: int = 1) -> tuple[list[Peer], DiscoveryReport]:
+                 exclude: set[bytes], needed: int = 1,
+                 probe: Callable[[Peer], bool] | None = None) -> tuple[list[Peer], DiscoveryReport]:
         if type(needed) is not int or not 1 <= needed <= 4:
             raise ValueError('needed must be 1..4')
         report = DiscoveryReport()
@@ -112,9 +113,13 @@ class DHTRelayDiscovery:
             # Only a successfully contacted peer is considered live. It may
             # itself be a suitable relay (the source verifies via _find_node).
             if c.node_id not in exclude and c.node_id not in accepted:
-                candidates.append(peer)
-                accepted.add(c.node_id)
-                report.verified_candidates.append(c.short_id)
+                # Continue the same bounded search if the final mTLS PING fails.
+                if probe is not None and not probe(peer):
+                    report.errors.append('probe_failed:' + c.short_id)
+                else:
+                    candidates.append(peer)
+                    accepted.add(c.node_id)
+                    report.verified_candidates.append(c.short_id)
             for neighbor in neighbors:
                 try:
                     add(neighbor)
@@ -136,18 +141,15 @@ class DHTResilientTunnel(ResilientTunnel):
         self.discoverer = DHTRelayDiscovery(source, max_queries=discovery_queries)
         self.discovery_reports: list[dict] = []
 
-    def _replace(self, failed: list[int]):
-        if not failed:
-            return self._session
-        if len(self.route) - 1 in failed:
-            raise RecoveryError('destination unavailable; relay replacement cannot help')
+    def _select_replacements(self, failed: list[int]):
         excluded = {p[0].node_id for p in self.route}
         available, report = self.discoverer.discover(
-            self.route, exclude=excluded, needed=len(failed))
+            self.route, exclude=excluded, needed=len(failed), probe=self._probe)
         self.discovery_reports.append(report.to_dict())
         self._event('DHT_DISCOVERY', **report.to_dict())
         if len(available) < len(failed):
             raise RecoveryError('DHT could not discover enough authenticated replacement relays')
-        # Parent performs a second direct TLS PING immediately before CREATE.
-        self.alternatives = tuple(available)
-        return super()._replace(failed)
+        new_route = list(self.route)
+        for index, replacement in zip(failed, available):
+            new_route[index] = replacement
+        return new_route

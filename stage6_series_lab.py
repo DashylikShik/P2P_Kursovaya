@@ -165,7 +165,7 @@ def save_series(output: Path, plan_rows: list[dict], rows: list[dict],
         'note':'Every unsuccessful run remains in denominator; missing metric samples are excluded only from numerical summaries.',
         'p95_definition':'nearest-rank; only with at least 20 measurements',
         'convergence_time_warning':'cold_convergence_ms includes startup, bootstrap, and convergence rounds; experiment_elapsed_ms includes the full run and cleanup',
-        'active_tunnel_message_warning':'Relay demos send one before and one after failure; these rows DO NOT represent 30 established-session latency measurements.',
+        'active_tunnel_message_warning':'Each completed relay report contains 30 timed sends under phases.active_messages including local IPC and verified ACK.',
         'aggregates':agg}, ensure_ascii=False,indent=2),encoding='utf-8')
 
 

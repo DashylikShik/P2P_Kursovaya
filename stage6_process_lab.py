@@ -164,15 +164,13 @@ def make_peer_configs(private: Path, n: int, timeout: float) -> list[dict]:
     return configs
 
 
-def _get_git_version() -> str | None:
-    try:
-        result = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'],
-                                cwd=Path(__file__).resolve().parent, capture_output=True,
-                                text=True, timeout=3)
-        return result.stdout.strip() or None
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-
+def _get_git_version() -> str:
+    import hashlib
+    root = Path(__file__).resolve().parent
+    digest = hashlib.sha256()
+    for path in sorted([*root.glob('*.py'), *root.glob('scripts/*.py'), *root.glob('configs/*.json')]):
+        digest.update(path.relative_to(root).as_posix().encode()+b'\0'+path.read_bytes()+b'\0')
+    return 'sha256:'+digest.hexdigest()
 
 def _save_csv(path: Path, records: list[dict], columns: list[str]) -> None:
     with path.open('w', encoding='utf-8-sig', newline='') as f:

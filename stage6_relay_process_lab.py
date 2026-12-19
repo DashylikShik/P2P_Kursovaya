@@ -1,7 +1,7 @@
 """Stage 6.3: kill a real relay process, recover a 2-relay E2E tunnel using DHT.
 
 Controller has a complete setup directory but workers do not. It passes ONLY the
-initial pinned route to source N00. New relay is independently discovered by
+initial relay contacts and destination NodeID to source N00. New relay is independently discovered by
 N00 over authenticated DHT RPC, with no global registry or prearranged backup.
 """
 from __future__ import annotations
@@ -93,7 +93,11 @@ def run(n: int, scheme: str, timeout: float, output: Path, *, random_seed: int=2
             route=route_participants(peers)
             report['phases']['initial_route_names']=[p.ready['name'] for p in peers[:4]]
             active_stage='open_tunnel'
-            opened=source.call('tunnel_open',route=route,wait=65)
+            publication=dest.call('publish_record',wait=65)
+            report['phases']['destination_publication']=publication
+            if publication['placement']['ack_count'] < 2:
+                raise RuntimeError('Destination publication failed')
+            opened=source.call('tunnel_open',route=route[:3],destination_id=dest.ready['node_id'],wait=65)
             old_tid=opened['tunnel_id']
             report['phases']['initial_tunnel']=opened
             report['checks']['initial_active']=(opened['state']=='ACTIVE'
@@ -109,6 +113,22 @@ def run(n: int, scheme: str, timeout: float, output: Path, *, random_seed: int=2
                                             and sent1['recovery_count']==0)
             report['checks']['initial_e2e_delivery']=(received1['sha256']==[hashlib.sha256(first.encode()).hexdigest()])
             report['checks']['relay_has_no_plaintext']=(relay1['count']==0)
+            active_stage='active_messages'
+            samples=report['phases']['active_messages']=[]
+            expected=list(received1['sha256'])
+            for index in range(30):
+                payload=f'active-message-{index:03d}'
+                start=time.perf_counter_ns()
+                result=source.call('tunnel_send',message=payload,wait=65)
+                elapsed=(time.perf_counter_ns()-start)/1e6
+                samples.append({'index':index,'elapsed_ms':elapsed,'message_id':result['message_id'],
+                    'ack':result['ack_verified'],'delivered':result['delivered'],'tunnel_id':result['tunnel_id']})
+                expected.append(hashlib.sha256(payload.encode()).hexdigest())
+            verified=dest.call('tunnel_messages',tunnel_id=old_tid)
+            report['phases']['verified_hashes']=verified
+            report['checks']['active_messages']=(verified['sha256']==expected and
+                len({s['message_id'] for s in samples})==30 and
+                all(s['ack'] and s['delivered'] and s['tunnel_id']==old_tid for s in samples))
             active_stage='kill_relay'
             victim_pid=failed_relay.p.pid
             failed_relay.kill()  # Kill the actual Windows OS child process
@@ -152,6 +172,11 @@ def run(n: int, scheme: str, timeout: float, output: Path, *, random_seed: int=2
     except Exception as exc:
         report['errors'].append(f'{type(exc).__name__}: {exc}')
         report['failure_stage']=active_stage
+        if active_stage == 'recovery_delivery':
+            try:
+                report['phases']['recovery_diagnostics'] = source.call('tunnel_status', wait=5)
+            except Exception as diagnostic_error:
+                report['diagnostic_error'] = str(diagnostic_error)
         # preserve original cause of DeliveryUncertain; no unsafe retry
         cause=exc.__cause__
         while cause is not None:
