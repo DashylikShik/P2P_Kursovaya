@@ -1,0 +1,113 @@
+{
+  "experiment": "stage5_e2e_relay",
+  "path": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995",
+  "mTLS_per_hop": true,
+  "encrypted_relay": true,
+  "encryption": "X25519/HKDF-SHA256/AES-256-GCM",
+  "destination_received_exact_text": true,
+  "relay_holds_plaintext": false,
+  "delivery_ack_verified": true,
+  "message_id": "60839a911ec846c496335ce921e7171c",
+  "delivery_hops": 3,
+  "end_state": "DEAD",
+  "all_tunnel_reservations_cleared": true,
+  "events": {
+    "A": [
+      {
+        "node": "A",
+        "event": "ACTIVE",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "A",
+        "event": "RELAY_ACK_VERIFIED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "A",
+        "event": "DEAD",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      }
+    ],
+    "B": [
+      {
+        "node": "B",
+        "event": "CREATED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "B",
+        "event": "RELAY_FORWARDED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "B",
+        "event": "DESTROYED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      }
+    ],
+    "C": [
+      {
+        "node": "C",
+        "event": "CREATED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "C",
+        "event": "RELAY_FORWARDED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "C",
+        "event": "DESTROYED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      }
+    ],
+    "D": [
+      {
+        "node": "D",
+        "event": "CREATED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "D",
+        "event": "RELAY_DELIVERED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      },
+      {
+        "node": "D",
+        "event": "DESTROYED",
+        "tunnel_id": "aa26cfc8-1b2e-45ea-9406-ff26bad29995"
+      }
+    ]
+  },
+  "tls_statistics": {
+    "A": {
+      "tls_enabled": true,
+      "inbound_tls13": 0,
+      "outbound_tls13": 5
+    },
+    "B": {
+      "tls_enabled": true,
+      "inbound_tls13": 7,
+      "outbound_tls13": 3
+    },
+    "C": {
+      "tls_enabled": true,
+      "inbound_tls13": 3,
+      "outbound_tls13": 3
+    },
+    "D": {
+      "tls_enabled": true,
+      "inbound_tls13": 3,
+      "outbound_tls13": 2
+    }
+  },
+  "note": "4-node localhost pilot; no automatic reroute, no anonymity; no private keys or plaintext stored in JSON"
+}

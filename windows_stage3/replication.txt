@@ -1,0 +1,19 @@
+Bootstrap: A -> B -> C -> D -> E
+1) E finds the three closest live keepers via FIND_NODE and STOREs a signed NodeRecord
+{
+  "replication_factor": 3,
+  "required_acks": 2,
+  "ack_count": 3,
+  "discovery_rpc": 4,
+  "discovery_iterations": 3,
+  "succeeded": true
+}
+   Selected keepers: E, A, C
+2) A reads signed record using FIND_VALUE
+   Before failure: found = True
+3) Stop keeper E and repeat FIND_VALUE from another running node
+   After one keeper stopped: found = True
+   RPC = 0 | errors = 0
+SUCCESS: R=3 replication, 2/3 threshold, and FIND_VALUE after one keeper failure.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\results\record_replication_20261216_215808_043160.json
+NOTE: no TLS yet; N=5 pilot, not the final 12-node experiment.

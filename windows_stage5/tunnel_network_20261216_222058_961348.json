@@ -1,0 +1,48 @@
+{
+  "experiment": "stage5_tls_tunnel_create",
+  "route": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "tunnel_id": "dc32551f-b786-4628-9c17-0b63351e5aec",
+  "actual_create_forwarding_over_tls": true,
+  "created_attestations_verified": [
+    "B",
+    "C",
+    "D"
+  ],
+  "tls_statistics": {
+    "A": {
+      "tls_enabled": true,
+      "inbound_tls13": 0,
+      "outbound_tls13": 2
+    },
+    "B": {
+      "tls_enabled": true,
+      "inbound_tls13": 2,
+      "outbound_tls13": 2
+    },
+    "C": {
+      "tls_enabled": true,
+      "inbound_tls13": 2,
+      "outbound_tls13": 2
+    },
+    "D": {
+      "tls_enabled": true,
+      "inbound_tls13": 2,
+      "outbound_tls13": 0
+    }
+  },
+  "final_state": "DEAD",
+  "all_reservations_cleared": true,
+  "real_relay_payload": false,
+  "end_to_end_encryption": false,
+  "automatic_reroute": false,
+  "notes": [
+    "N=4 localhost pilot; TLS credentials are temporary and not in repository",
+    "Signed route manifests are visible to each involved relay",
+    "RELAY payload/ack/rebuild remain for future sub-stages"
+  ]
+}

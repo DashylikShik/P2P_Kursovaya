@@ -1,0 +1,113 @@
+{
+  "experiment": "stage5_tunnel_model_only",
+  "implementation_scope": "local_route_model_and_simulated_acknowledgements",
+  "actual_network_relay": false,
+  "actual_tls_relay": false,
+  "end_to_end_encryption": false,
+  "automatic_rebuild": false,
+  "first": {
+    "tunnel_id": "d20997e0-78e6-4e3c-a417-a5b927e77ff9",
+    "route": [
+      "0d96c13f8d74",
+      "03850c0638f4",
+      "6f2450f490c9",
+      "16377707da74"
+    ],
+    "relay_count": 2,
+    "hop_count": 3,
+    "ttl_seconds": 120,
+    "max_hops": 3,
+    "state": "DEAD",
+    "confirmed_relays": [
+      "03850c0638f4",
+      "6f2450f490c9"
+    ],
+    "events": [
+      {
+        "elapsed_seconds": 2e-06,
+        "event": "created",
+        "state": "BUILDING"
+      },
+      {
+        "elapsed_seconds": 4.1e-05,
+        "event": "relay_ack",
+        "state": "BUILDING",
+        "relay": "03850c0638f4"
+      },
+      {
+        "elapsed_seconds": 4.8e-05,
+        "event": "relay_ack",
+        "state": "BUILDING",
+        "relay": "6f2450f490c9"
+      },
+      {
+        "elapsed_seconds": 5e-05,
+        "event": "all_relays_confirmed",
+        "state": "ACTIVE"
+      },
+      {
+        "elapsed_seconds": 5.4e-05,
+        "event": "relay_failed",
+        "state": "DEGRADED",
+        "relay": "03850c0638f4"
+      },
+      {
+        "elapsed_seconds": 5.8e-05,
+        "event": "close_requested",
+        "state": "CLOSING"
+      },
+      {
+        "elapsed_seconds": 5.9e-05,
+        "event": "closed",
+        "state": "DEAD"
+      }
+    ]
+  },
+  "replacement": {
+    "tunnel_id": "efb44589-41bd-4c2e-92b8-d09a16722dfc",
+    "route": [
+      "0d96c13f8d74",
+      "22fe75259a68",
+      "6f2450f490c9",
+      "16377707da74"
+    ],
+    "relay_count": 2,
+    "hop_count": 3,
+    "ttl_seconds": 120,
+    "max_hops": 3,
+    "state": "ACTIVE",
+    "confirmed_relays": [
+      "22fe75259a68",
+      "6f2450f490c9"
+    ],
+    "events": [
+      {
+        "elapsed_seconds": 1e-06,
+        "event": "created",
+        "state": "BUILDING"
+      },
+      {
+        "elapsed_seconds": 3e-06,
+        "event": "relay_ack",
+        "state": "BUILDING",
+        "relay": "22fe75259a68"
+      },
+      {
+        "elapsed_seconds": 5e-06,
+        "event": "relay_ack",
+        "state": "BUILDING",
+        "relay": "6f2450f490c9"
+      },
+      {
+        "elapsed_seconds": 6e-06,
+        "event": "all_relays_confirmed",
+        "state": "ACTIVE"
+      }
+    ]
+  },
+  "warnings": [
+    "No real CREATE/CREATED exchange; confirmations are local method calls",
+    "No RELAY payload or end-to-end cryptographic protection yet",
+    "No automatic rerouting after failure yet"
+  ]
+}

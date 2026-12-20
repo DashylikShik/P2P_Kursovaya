@@ -1,0 +1,38 @@
+{
+  "experiment": "stage5_dht_discovered_backup",
+  "N": 5,
+  "bootstrap_graph": "chain",
+  "initial_route": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "replacement_route": [
+    "A",
+    "E",
+    "C",
+    "D"
+  ],
+  "known_e_before": false,
+  "discovery": {
+    "find_node_rpc": 2,
+    "verified_candidates": [
+      "61923d7b12f2"
+    ],
+    "queried_nodeids": [
+      "416cb20da832",
+      "61923d7b12f2"
+    ],
+    "errors": [],
+    "reached_limit": false
+  },
+  "old_tunnel_id": "09e0984d-4c90-433e-945a-e4569b5394ef",
+  "new_tunnel_id": "0aac8cf9-07f5-45d1-9811-2b8037e27ab6",
+  "ack_verified": true,
+  "delivered": true,
+  "relays_hold_plaintext": false,
+  "cleanup_verified": true,
+  "recovery_and_delivery_ms": 980.219,
+  "note": "5-node localhost pilot; DHT relay candidate discovered on demand, not a 12-15-node acceptance experiment"
+}

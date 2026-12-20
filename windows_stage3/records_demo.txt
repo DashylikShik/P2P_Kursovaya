@@ -1,0 +1,10 @@
+NodeID A: e0cca4d519453cd2...
+DHT record key: fdc4f0e0c8fcf548...
+Signature valid: True
+Local STORE: stored
+Local GET: True
+New version: updated
+Rollback rejected: True
+Expired record removed: True
+Results saved to: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\results\record_local_20261216_215439_817557.json
+SUCCESS: signed NodeRecord, TTL and rollback.

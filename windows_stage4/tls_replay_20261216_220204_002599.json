@@ -1,0 +1,21 @@
+{
+  "experiment": "stage4_tls_rpc_replay",
+  "node_count": 2,
+  "tls_version": "TLSv1.3",
+  "same_session_replay_blocked": true,
+  "new_session_replay_blocked": true,
+  "store_apply_count": 1,
+  "fresh_message_accepted": true,
+  "replay_counters": {
+    "accepted": 2,
+    "rejected": 2,
+    "cached_message_ids": 2,
+    "window_seconds": 3600.0,
+    "max_entries": 4096
+  },
+  "limitations": [
+    "Cache lives only in one node process",
+    "Accepted IDs expire after 3600s and capacity is capped at 4096",
+    "No TLS pcap provided; no end-to-end tunnel encryption"
+  ]
+}

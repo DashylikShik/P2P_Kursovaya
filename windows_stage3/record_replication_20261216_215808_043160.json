@@ -1,0 +1,89 @@
+{
+  "experiment": "stage3_r3_replication_failure",
+  "N": 5,
+  "k": 3,
+  "alpha": 3,
+  "replication_factor": 3,
+  "required_acks": 2,
+  "tls": false,
+  "note": "Pilot, not a nondegenerate 12-node DHT proof",
+  "record_key": "3b02eccf0b7bfd531289d3dbf912665a28e80c5e3f91a23fe62fa4312bfe687a",
+  "keeper_names": [
+    "E",
+    "A",
+    "C"
+  ],
+  "stopped_keeper": "E",
+  "placement": {
+    "key": "3b02eccf0b7bfd531289d3dbf912665a28e80c5e3f91a23fe62fa4312bfe687a",
+    "replication_factor": 3,
+    "required_acks": 2,
+    "selected": [
+      {
+        "node_id": "662ea6d9a88447e870074cee60fb80a52a595ca0b3af12f702b0b2d3359c3636",
+        "host": "127.0.0.1",
+        "port": 55345,
+        "xor_distance": 42143347528713616732470076122080627267203319052520332506630006532796017958476
+      },
+      {
+        "node_id": "4634427fff5adef66b68a0813b56ca7dddc34cdc2a0f2e2772451322c03db35d",
+        "host": "127.0.0.1",
+        "port": 55341,
+        "xor_distance": 56635721488931118138342329750242162306907065894294299434467173322765986159399
+      },
+      {
+        "node_id": "bbf025319ade142c63304e38b9484aa4bf0425b3d85d514b5e0baf9901c40c2d",
+        "host": "127.0.0.1",
+        "port": 55343,
+        "xor_distance": 58325015722515159650603487780532409339369398873611683783316920638021469627479
+      }
+    ],
+    "acknowledgements": [
+      {
+        "node_id": "662ea6d9a88447e870074cee60fb80a52a595ca0b3af12f702b0b2d3359c3636",
+        "ack": true,
+        "status": "stored"
+      },
+      {
+        "node_id": "4634427fff5adef66b68a0813b56ca7dddc34cdc2a0f2e2772451322c03db35d",
+        "ack": true,
+        "status": "stored"
+      },
+      {
+        "node_id": "bbf025319ade142c63304e38b9484aa4bf0425b3d85d514b5e0baf9901c40c2d",
+        "ack": true,
+        "status": "stored"
+      }
+    ],
+    "ack_count": 3,
+    "stored_copies": 3,
+    "discovery_rpc": 4,
+    "discovery_iterations": 3,
+    "discovery_errors": [],
+    "succeeded": true,
+    "elapsed_ms": 80.061
+  },
+  "before_failure": {
+    "key": "3b02eccf0b7bfd531289d3dbf912665a28e80c5e3f91a23fe62fa4312bfe687a",
+    "found": true,
+    "record_owner": "662ea6d9a88447e870074cee60fb80a52a595ca0b3af12f702b0b2d3359c3636",
+    "record_sequence": 1,
+    "iterations": 0,
+    "rpc_count": 0,
+    "errors": [],
+    "queried_by_round": [],
+    "elapsed_ms": 0.507
+  },
+  "after_failure": {
+    "key": "3b02eccf0b7bfd531289d3dbf912665a28e80c5e3f91a23fe62fa4312bfe687a",
+    "found": true,
+    "record_owner": "662ea6d9a88447e870074cee60fb80a52a595ca0b3af12f702b0b2d3359c3636",
+    "record_sequence": 1,
+    "iterations": 0,
+    "rpc_count": 0,
+    "errors": [],
+    "queried_by_round": [],
+    "elapsed_ms": 0.528
+  },
+  "passed": true
+}

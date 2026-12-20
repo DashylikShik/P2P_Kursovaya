@@ -1,0 +1,11 @@
+Bootstrap: A -> B -> C -> D -> E
+1) First signed publication: sequence = 1 | ACK = 3
+2) Automatic republish completed: 1 | newest sequence = 2 | ACK = 3
+3) Replicas: C, D, E
+4) Stop keeper C; read from NON-keeper A: found = True | RPC = 2
+5) Simulate TTL using controlled timestamps (no 120-second wait)
+   Before TTL: exists = True
+   At TTL: expired = True
+SUCCESS: periodic republish, TTL and remote lookup after keeper failure.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\results\record_republish_20261216_215824_130273.json
+NOTE: no TLS; N=5; interval accelerated only for demonstration.

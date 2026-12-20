@@ -1,0 +1,74 @@
+{
+  "experiment": "stage3_periodic_owner_republish",
+  "N": 5,
+  "k": 3,
+  "alpha": 3,
+  "replication_factor": 3,
+  "tls": false,
+  "warning": "Pilot N=5, not final nondegeneracy experiment",
+  "initial": {
+    "sequence_number": 1,
+    "issued_at": 1797447503,
+    "expires_at": 1797447623,
+    "retry_same_record": false,
+    "succeeded": true,
+    "ack_count": 3,
+    "required_acks": 2,
+    "selected_count": 3,
+    "discovery_rpc": 4
+  },
+  "automatic_runs": 1,
+  "publish_events": [
+    {
+      "sequence_number": 1,
+      "issued_at": 1797447503,
+      "expires_at": 1797447623,
+      "retry_same_record": false,
+      "succeeded": true,
+      "ack_count": 3,
+      "required_acks": 2,
+      "selected_count": 3,
+      "discovery_rpc": 4
+    },
+    {
+      "sequence_number": 2,
+      "issued_at": 1797447504,
+      "expires_at": 1797447624,
+      "retry_same_record": false,
+      "succeeded": true,
+      "ack_count": 3,
+      "required_acks": 2,
+      "selected_count": 3,
+      "discovery_rpc": 4
+    }
+  ],
+  "keeper_names": [
+    "C",
+    "D",
+    "E"
+  ],
+  "stopped_keeper": "C",
+  "reader": "A",
+  "after_failure": {
+    "key": "3f345c92fbb2c383e565bd4f27c262ec191ceacaa4cb3956fa5bec477ee2a7c2",
+    "found": true,
+    "record_owner": "b7eb16d55b7a59df022662209e1c64df33d4791ffc18492f6f6efd56ce2667bc",
+    "record_sequence": 2,
+    "iterations": 1,
+    "rpc_count": 2,
+    "errors": [],
+    "queried_by_round": [
+      [
+        "b7eb16d55b7a",
+        "ca603a48574b"
+      ]
+    ],
+    "elapsed_ms": 14.252
+  },
+  "controlled_ttl": {
+    "seconds": 120,
+    "found_at_119s": true,
+    "expired_at_120s": true
+  },
+  "passed": true
+}

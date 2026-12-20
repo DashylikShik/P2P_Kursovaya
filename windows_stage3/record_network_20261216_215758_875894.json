@@ -1,0 +1,92 @@
+{
+  "experiment": "stage3_network_store_find_value",
+  "level": "single keeper; no replication, no TLS",
+  "bootstrap_edges": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "E",
+      "C"
+    ]
+  ],
+  "nodes": [
+    {
+      "name": "A",
+      "node_id": "e28a789611f0adc0cdfe3110b176dc7a6412ce6542ac708c26ff3a162fb3e02c",
+      "port": 55201
+    },
+    {
+      "name": "B",
+      "node_id": "4a49038f9f7c8734c42bcf67bbdd2c36d04e618db7bfc02a4a266857ac6d1e54",
+      "port": 55202
+    },
+    {
+      "name": "C",
+      "node_id": "ace82c0254a7b6b79c3ff87e9ce978cb313514b79575c374d32815b30c67a005",
+      "port": 55203
+    },
+    {
+      "name": "D",
+      "node_id": "37ba57ad01f8df3675ef5a87db6a9bef18d6368ad7888066fbe4c8af0e41f401",
+      "port": 55204
+    },
+    {
+      "name": "E",
+      "node_id": "81a91a9f9afe1bbc02abd271b4889bc741279d8069f163099a5b4757a1e4dd20",
+      "port": 55205
+    }
+  ],
+  "key": "e8bb115a65e3bbaef21b160fec89cf8a34e81abeb6622b7144a5a59698e3de54",
+  "store_status": "stored",
+  "lookup_before_failure": {
+    "key": "e8bb115a65e3bbaef21b160fec89cf8a34e81abeb6622b7144a5a59698e3de54",
+    "found": true,
+    "record_owner": "81a91a9f9afe1bbc02abd271b4889bc741279d8069f163099a5b4757a1e4dd20",
+    "record_sequence": 1,
+    "iterations": 2,
+    "rpc_count": 2,
+    "errors": [],
+    "queried_by_round": [
+      [
+        "4a49038f9f7c"
+      ],
+      [
+        "ace82c0254a7"
+      ]
+    ],
+    "elapsed_ms": 32.316
+  },
+  "lookup_after_failure": {
+    "key": "e8bb115a65e3bbaef21b160fec89cf8a34e81abeb6622b7144a5a59698e3de54",
+    "found": false,
+    "record_owner": null,
+    "record_sequence": null,
+    "iterations": 1,
+    "rpc_count": 2,
+    "errors": [
+      "ace82c0254a7: TimeoutError: timed out"
+    ],
+    "queried_by_round": [
+      [
+        "ace82c0254a7",
+        "4a49038f9f7c"
+      ]
+    ],
+    "elapsed_ms": 509.842
+  },
+  "tests_passed": true
+}

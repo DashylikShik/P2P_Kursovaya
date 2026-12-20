@@ -1,0 +1,12 @@
+{
+  "port": 59631,
+  "packets": 21,
+  "checks": {
+    "client_hello": true,
+    "server_hello": true,
+    "encrypted_records": true,
+    "no_marker": true
+  },
+  "tls": "TLSv1.3",
+  "exchange": "PING/PONG"
+}
