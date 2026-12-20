@@ -1,0 +1,140 @@
+{
+  "experiment": "stage2_maintenance_pilot",
+  "timestamp": "2026-12-16T21:49:46.971485",
+  "limits": {
+    "k": 3,
+    "alpha": 3,
+    "encryption": false
+  },
+  "bootstrap_edges": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "join": {
+    "seeds_connected": [
+      "02a49eaae76c"
+    ],
+    "seeds_failed": [],
+    "contacts_before": 0,
+    "contacts_after": 4,
+    "self_lookup_rpc": 4,
+    "self_lookup_iterations": 4,
+    "self_lookup_errors": []
+  },
+  "lookup_e": {
+    "target": "0bac9068989e860ee08424462fc34d9489d82259bb11c064fd06dd479abfe75e",
+    "found": true,
+    "result_host": "127.0.0.1",
+    "result_port": 49316,
+    "iterations": 1,
+    "rpc_count": 3,
+    "errors": [],
+    "queried_by_round": [
+      [
+        "0bac9068989e",
+        "02a49eaae76c",
+        "6054e856b3c4"
+      ]
+    ],
+    "elapsed_ms": 16.324
+  },
+  "refresh_once": {
+    "buckets": [
+      {
+        "bucket": 253,
+        "target": "16b74627a1748ebb7319d63160fcc2f0f31cc3034024e6cd879a7ca02583f68a",
+        "rpc_count": 4,
+        "iterations": 2,
+        "errors": []
+      },
+      {
+        "bucket": 254,
+        "target": "641530291ed69dd50041f6474db35a15cffec663120e8e912a50745de4c794e9",
+        "rpc_count": 4,
+        "iterations": 2,
+        "errors": []
+      }
+    ],
+    "total_rpc": 8,
+    "errors": []
+  },
+  "periodic_refresh_runs": 1,
+  "lru_ping": {
+    "bucket": 255,
+    "live": {
+      "bucket": 255,
+      "oldest": "5a7664bbeabc",
+      "new": "260f86827c3b",
+      "alive": true,
+      "decision": "kept_old"
+    },
+    "dead": {
+      "bucket": 255,
+      "oldest": "6fffc5c50c4b",
+      "new": "260f86827c3b",
+      "alive": false,
+      "decision": "replaced"
+    },
+    "bucket_size_after": 3
+  },
+  "routing_after": {
+    "A": {
+      "253": [
+        "0bac9068989e",
+        "02a49eaae76c"
+      ],
+      "254": [
+        "6054e856b3c4"
+      ],
+      "255": [
+        "9ca054e1089b"
+      ]
+    },
+    "B": {
+      "253": [
+        "2e1e1fc81e70"
+      ],
+      "254": [
+        "6054e856b3c4"
+      ]
+    },
+    "C": {
+      "254": [
+        "02a49eaae76c",
+        "2e1e1fc81e70"
+      ],
+      "255": [
+        "9ca054e1089b"
+      ]
+    },
+    "D": {
+      "255": [
+        "6054e856b3c4",
+        "0bac9068989e",
+        "2e1e1fc81e70"
+      ]
+    },
+    "E": {
+      "253": [
+        "2e1e1fc81e70"
+      ],
+      "255": [
+        "9ca054e1089b"
+      ]
+    }
+  }
+}

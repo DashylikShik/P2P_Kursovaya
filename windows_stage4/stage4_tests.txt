@@ -1,0 +1,44 @@
+test_certification_requires_same_private_key_as_identity (test_tls_channel.SecureChannelTests.test_certification_requires_same_private_key_as_identity) ... ok
+test_ciphertext_observed_without_application_plaintext (test_tls_channel.SecureChannelTests.test_ciphertext_observed_without_application_plaintext) ... ok
+test_client_does_not_trust_unrelated_ca (test_tls_channel.SecureChannelTests.test_client_does_not_trust_unrelated_ca) ... ok
+test_identity_nodeid_stable_while_certificate_changes (test_tls_channel.SecureChannelTests.test_identity_nodeid_stable_while_certificate_changes) ... ok
+test_leaf_is_signed_by_ca_not_self_signed (test_tls_channel.SecureChannelTests.test_leaf_is_signed_by_ca_not_self_signed) ... ok
+test_no_client_certificate_rejected (test_tls_channel.SecureChannelTests.test_no_client_certificate_rejected) ... ok
+test_plain_tcp_client_rejected (test_tls_channel.SecureChannelTests.test_plain_tcp_client_rejected) ... ok
+test_successful_tls13_ping_and_pong (test_tls_channel.SecureChannelTests.test_successful_tls13_ping_and_pong) ... ok
+test_tls12_downgrade_rejected (test_tls_channel.SecureChannelTests.test_tls12_downgrade_rejected) ... ok
+test_tls_context_requires_v13_and_mutual_verification (test_tls_channel.SecureChannelTests.test_tls_context_requires_v13_and_mutual_verification) ... ok
+test_wrong_expected_client_node_id_rejected_before_app_action (test_tls_channel.SecureChannelTests.test_wrong_expected_client_node_id_rejected_before_app_action) ... ok
+test_wrong_expected_server_node_id_rejected_before_sending (test_tls_channel.SecureChannelTests.test_wrong_expected_server_node_id_rejected_before_sending) ... ok
+test_wrong_expected_server_public_key_rejected_before_sending (test_tls_channel.SecureChannelTests.test_wrong_expected_server_public_key_rejected_before_sending) ... ok
+test_find_node_via_multiple_tls_hops (test_tls_dht_rpc.FiveSecurePeers.test_find_node_via_multiple_tls_hops) ... ok
+test_remote_store_and_multihop_find_value_over_tls (test_tls_dht_rpc.FiveSecurePeers.test_remote_store_and_multihop_find_value_over_tls) ... ok
+test_three_replicas_remain_readable_after_keeper_down_over_tls (test_tls_dht_rpc.FiveSecurePeers.test_three_replicas_remain_readable_after_keeper_down_over_tls) ... ok
+test_bootstrap_requires_pinned_identity (test_tls_dht_rpc.TwoSecurePeers.test_bootstrap_requires_pinned_identity) ... ok
+test_local_identity_must_match_tls_certificate (test_tls_dht_rpc.TwoSecurePeers.test_local_identity_must_match_tls_certificate) ... ok
+test_plaintext_dht_node_is_not_accepted_by_secure_client (test_tls_dht_rpc.TwoSecurePeers.test_plaintext_dht_node_is_not_accepted_by_secure_client) ... ok
+test_reject_plaintext_ping_frame (test_tls_dht_rpc.TwoSecurePeers.test_reject_plaintext_ping_frame) ... ok
+test_secure_bootstrap_and_ping (test_tls_dht_rpc.TwoSecurePeers.test_secure_bootstrap_and_ping) ... ok
+test_ssl_envelope_identity_must_match_peer_certificate (test_tls_dht_rpc.TwoSecurePeers.test_ssl_envelope_identity_must_match_peer_certificate) ... ok
+test_tls12_is_rejected_by_dht_server (test_tls_dht_rpc.TwoSecurePeers.test_tls12_is_rejected_by_dht_server) ... ok
+test_untrusted_ca_certificate_rejected (test_tls_dht_rpc.TwoSecurePeers.test_untrusted_ca_certificate_rejected) ... ok
+test_wrong_expected_node_id_rejected (test_tls_dht_rpc.TwoSecurePeers.test_wrong_expected_node_id_rejected) ... ok
+test_wrong_expected_public_key_rejected (test_tls_dht_rpc.TwoSecurePeers.test_wrong_expected_public_key_rejected) ... ok
+test_missing_replay_metadata_in_tls_is_rejected (test_replay_tls.AuthenticatedReplayTests.test_missing_replay_metadata_in_tls_is_rejected) ... ok
+test_replay_from_new_tls_session_is_rejected (test_replay_tls.AuthenticatedReplayTests.test_replay_from_new_tls_session_is_rejected) ... ok
+test_replay_same_tls_session_does_not_run_twice (test_replay_tls.AuthenticatedReplayTests.test_replay_same_tls_session_does_not_run_twice) ... ok
+test_response_wrong_message_id_rejected (test_replay_tls.AuthenticatedReplayTests.test_response_wrong_message_id_rejected) ... ok
+test_same_message_id_different_signed_session_is_rejected (test_replay_tls.AuthenticatedReplayTests.test_same_message_id_different_signed_session_is_rejected) ... ok
+test_signed_store_replayed_is_not_executed_twice (test_replay_tls.AuthenticatedReplayTests.test_signed_store_replayed_is_not_executed_twice) ... ok
+test_tampering_replay_field_breaks_signature (test_replay_tls.AuthenticatedReplayTests.test_tampering_replay_field_breaks_signature) ... ok
+test_two_different_messages_in_same_tls_session (test_replay_tls.AuthenticatedReplayTests.test_two_different_messages_in_same_tls_session) ... ok
+test_duplicate_same_or_different_sessions (test_replay_tls.GuardUnitTests.test_duplicate_same_or_different_sessions) ... ok
+test_expiration_is_explicit_limitation (test_replay_tls.GuardUnitTests.test_expiration_is_explicit_limitation) ... ok
+test_full_guard_fails_closed (test_replay_tls.GuardUnitTests.test_full_guard_fails_closed) ... ok
+test_invalid_field_sizes_rejected (test_replay_tls.GuardUnitTests.test_invalid_field_sizes_rejected) ... ok
+test_same_message_id_from_different_sender_is_allowed (test_replay_tls.GuardUnitTests.test_same_message_id_from_different_sender_is_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 2.775s
+
+OK

@@ -1,0 +1,14 @@
+star 150 / 150
+elapsed_ms mean 94.738
+elapsed_ms median 82.445
+elapsed_ms p95 178.754
+rpc_count mean 6.12
+rpc_count median 6.0
+rpc_count p95 6.0
+ring 150 / 150
+elapsed_ms mean 76.248
+elapsed_ms median 72.623
+elapsed_ms p95 136.695
+rpc_count mean 6.06
+rpc_count median 6.0
+rpc_count p95 6.0

@@ -1,0 +1,11 @@
+﻿scheme,scenario,attempted,passed,failed,success_fraction,measure,observations,min,max,median,mean,p95
+star,cold,5,5,0,1.0,experiment_elapsed_ms,5,8911.357,9968.132,9025.934,9219.717,
+star,cold,5,5,0,1.0,convergence_rounds,5,3.0,3.0,3.0,3.0,
+star,cold,5,5,0,1.0,cold_convergence_ms,5,5954.727,6796.658,6182.404,6284.831,
+star,cold,5,5,0,1.0,lookup_elapsed_ms,150,13.873,221.82,82.445,94.738,178.754
+star,cold,5,5,0,1.0,lookup_rpc_count,150,6.0,9.0,6.0,6.12,6.0
+ring,cold,5,5,0,1.0,experiment_elapsed_ms,5,7986.847,9460.58,9183.444,8828.141,
+ring,cold,5,5,0,1.0,convergence_rounds,5,3.0,3.0,3.0,3.0,
+ring,cold,5,5,0,1.0,cold_convergence_ms,5,5888.927,6968.655,6566.791,6451.727,
+ring,cold,5,5,0,1.0,lookup_elapsed_ms,150,13.1,172.374,72.623,76.248,136.695
+ring,cold,5,5,0,1.0,lookup_rpc_count,150,6.0,9.0,6.0,6.06,6.0

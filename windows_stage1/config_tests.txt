@@ -1,0 +1,10 @@
+test_clean_eof_distinct_from_truncation (test_stage1_config.StageOne.test_clean_eof_distinct_from_truncation) ... ok
+test_config_ports (test_stage1_config.StageOne.test_config_ports) ... ok
+test_flags (test_stage1_config.StageOne.test_flags) ... ok
+test_rejects_invalid_configs (test_stage1_config.StageOne.test_rejects_invalid_configs) ... ok
+test_timeout (test_stage1_config.StageOne.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK

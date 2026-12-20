@@ -1,0 +1,19 @@
+{
+  "experiment": "stage2_bootstrap_pilot",
+  "created": "2026-12-16T21:51:38.382998",
+  "python": "3.13.9",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "number_of_nodes": 5,
+  "runs_per_scheme": 3,
+  "schemes": [
+    "star",
+    "ring"
+  ],
+  "same_node_ids_per_scheme": true,
+  "same_lookup_pairs": true,
+  "k": 3,
+  "alpha": 3,
+  "timeout_seconds": 0.8,
+  "encryption": false,
+  "note": "Pilot only; 5-node routing tables may become full. Not proof of non-degenerate DHT."
+}

@@ -1,0 +1,14 @@
+1) Mutual-TLS nodes: A, B, C, D (loopback)
+2) Real CREATE chain: A -> B -> C -> D
+   tunnel_id: dc32551f-b786-4628-9c17-0b63351e5aec
+   CREATED from B, C, D verified: True
+   Tunnel state: ACTIVE
+   Relay confirmations: 2 of 2
+   Reservations: {'A': True, 'B': True, 'C': True, 'D': True}
+3) TLS session counters: {'A': 0, 'B': 1, 'C': 1, 'D': 1}
+4) Signed DESTROY A -> B -> C -> D
+   Final state: DEAD
+   All reservations cleared: True
+SUCCESS: real mutual-TLS CREATE/CREATED and DESTROY across two relays.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\results\tunnel_network_20261216_222058_961348.json
+NOTE: No RELAY payload and no end-to-end data encryption yet.

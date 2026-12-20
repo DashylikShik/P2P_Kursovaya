@@ -1,0 +1,11 @@
+{
+  "node_name": "A",
+  "host": "127.0.0.1",
+  "port": 5001,
+  "socket_timeout": 5,
+  "protocol_version": 1,
+  "max_frame_payload": 65536,
+  "peer_host": "127.0.0.2",
+  "peer_port": 5002,
+  "accept_timeout": 0.25
+}

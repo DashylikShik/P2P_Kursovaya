@@ -1,0 +1,12 @@
+{
+  "experiment": "stage3_local_record",
+  "note": "local in-memory store; NOT RPC STORE/FIND_VALUE, NOT replication",
+  "node_id": "e0cca4d519453cd22aa2d7866dced5b3e91bbfe61409170e51612f4acf28f2c4",
+  "record_key": "fdc4f0e0c8fcf5486293c09673e35f3b1a95c781d08ff7a35b008a4f9b74fd05",
+  "ttl_seconds": 180,
+  "first_put": "stored",
+  "second_put": "updated",
+  "rollback_rejected": true,
+  "expired_record_removed": true,
+  "checks_passed": true
+}

@@ -1,0 +1,22 @@
+PILOT: localhost, N=5, k=3, ALPHA=3 (not the final 12-node experiment)
+Topologies are bootstrap GRAPHS, not physical/IP topology.
+Run 1/3, scheme=star: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 42.495 ms, mean contacts 3.6, median lookup 12.478 ms
+  raw JSON: evidence\windows_stage2\bootstrap_compare_20261216_215136_119385\star_run_01.json
+Run 1/3, scheme=ring: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 21.515 ms, mean contacts 3.6, median lookup 4.841 ms
+  raw JSON: evidence\windows_stage2\bootstrap_compare_20261216_215136_119385\ring_run_01.json
+Run 2/3, scheme=star: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 30.628 ms, mean contacts 3.6, median lookup 7.025 ms
+  raw JSON: evidence\windows_stage2\bootstrap_compare_20261216_215136_119385\star_run_02.json
+Run 2/3, scheme=ring: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 30.657 ms, mean contacts 3.6, median lookup 8.042 ms
+  raw JSON: evidence\windows_stage2\bootstrap_compare_20261216_215136_119385\ring_run_02.json
+Run 3/3, scheme=star: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 41.914 ms, mean contacts 3.6, median lookup 8.18 ms
+  raw JSON: evidence\windows_stage2\bootstrap_compare_20261216_215136_119385\star_run_03.json
+Run 3/3, scheme=ring: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 39.66 ms, mean contacts 3.6, median lookup 7.226 ms
+  raw JSON: evidence\windows_stage2\bootstrap_compare_20261216_215136_119385\ring_run_03.json
+SUCCESS: bootstrap pilot completed. Raw data: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\evidence\windows_stage2\bootstrap_compare_20261216_215136_119385
+NOTE: no TLS, no tunnel, no proof of 12-node DHT non-degeneracy.
