@@ -1,0 +1,9 @@
+﻿scheme,metric,n,min_ms,max_ms,median_ms,mean_ms,p95_ms
+ring,active_send,150,29.264,193.658,140.244,137.638,190.559
+ring,first_send,5,75.294,183.841,160.645,148.683,
+ring,open_including_lookup,5,51.31,136.052,94.179,95.547,
+ring,recovery_with_delivery,5,1709.669,3319.463,1827.705,2084.134,
+star,active_send,150,33.003,194.196,122.245,136.438,191.886
+star,first_send,5,103.607,165.785,121.441,131.257,
+star,open_including_lookup,5,65.204,133.112,80.459,88.759,
+star,recovery_with_delivery,5,1780.645,3291.494,1809.109,2380.329,

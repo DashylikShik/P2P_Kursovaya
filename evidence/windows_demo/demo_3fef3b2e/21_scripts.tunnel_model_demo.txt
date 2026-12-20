@@ -1,0 +1,15 @@
+1) Route A -> B -> C -> D (2 distinct relays)
+   tunnel_id: 58c83722-35f7-43f8-9a65-cfc3e5aef577
+   hops: 3 | max_hops: 3 | TTL: 120 seconds
+   Initial state: BUILDING
+2) Simulated relay acknowledgements (NOT network RPC):
+   B -> BUILDING
+   C -> ACTIVE
+3) Simulated B failure -> DEGRADED
+   Close old tunnel: CLOSING -> DEAD
+4) Manually planned replacement route A -> E -> C -> D
+   New tunnel_id differs: True
+   Replacement state: ACTIVE
+SUCCESS: validated route, tunnel_id, TTL/max_hops and state transitions.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\tunnel_model_20261217_173119_789841.json
+NOTE: This is NOT a real network tunnel; no TLS relay or E2E delivery yet.

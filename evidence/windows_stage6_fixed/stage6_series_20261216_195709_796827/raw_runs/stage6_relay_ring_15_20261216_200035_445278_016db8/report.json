@@ -1,0 +1,800 @@
+{
+  "experiment": "stage6_independent_process_relay_recovery",
+  "started_utc": "2026-12-16T20:00:35.445509+00:00",
+  "N": 15,
+  "scheme": "ring",
+  "k": 3,
+  "alpha": 3,
+  "R": 3,
+  "timeout_seconds": 1.5,
+  "random_seed": 2028,
+  "code_revision": "sha256:407fdd42303c35581832289e53e1dfcdf385d61b5553d8bf6b0789fd093f65d0",
+  "independent_os_processes": true,
+  "tls": "TLSv1.3 mutual",
+  "e2e_encryption": "X25519/HKDF/AES-GCM",
+  "replacement_discovered_by_worker_dht": true,
+  "secret_keys_exported": false,
+  "success": true,
+  "checks": {
+    "unique_pids": true,
+    "unique_ports": true,
+    "unique_node_ids": true,
+    "initial_active": true,
+    "initial_ack": true,
+    "initial_e2e_delivery": true,
+    "relay_has_no_plaintext": true,
+    "active_messages": true,
+    "relay_process_killed": true,
+    "other_processes_alive": true,
+    "new_route_discovered": true,
+    "fresh_tunnel_id": true,
+    "e2e_ack_after_recovery": true,
+    "destination_received_after_recovery": true,
+    "relays_do_not_see_plaintext": true,
+    "dht_discovery_performed": true,
+    "closed_after_recovery": true
+  },
+  "errors": [],
+  "phases": {
+    "processes": [
+      {
+        "name": "N00",
+        "pid": 11116,
+        "port": 57572,
+        "node_id": "b49cba403b1a7907e77a8bd97e333f813f3d7c0a9f50341aac200f43c09d36a9"
+      },
+      {
+        "name": "N01",
+        "pid": 17192,
+        "port": 57573,
+        "node_id": "e13cc4ee9bb8289607f2cb2a3a5e5f3392fff9a4aed5aa2c47240444900c05a2"
+      },
+      {
+        "name": "N02",
+        "pid": 6872,
+        "port": 57575,
+        "node_id": "f64e1160860ec5ba318a40d21adb8d8dfba776a5bc5cd03241edd82c25cc9220"
+      },
+      {
+        "name": "N03",
+        "pid": 19336,
+        "port": 57576,
+        "node_id": "c485af14e3d5f651dde241a7e07a14414e1f9c5623d4af1ea189d9f0db7ba36a"
+      },
+      {
+        "name": "N04",
+        "pid": 3552,
+        "port": 57577,
+        "node_id": "3223f1c84d719b53e0ad286c7fafc699f8f36ba701ffe3701f26c1b692985548"
+      },
+      {
+        "name": "N05",
+        "pid": 2992,
+        "port": 57578,
+        "node_id": "331458a87fd6828c96a7e6bf92d19a50e70557698dc0f5b97b7d04b4cd7e55f8"
+      },
+      {
+        "name": "N06",
+        "pid": 5812,
+        "port": 57579,
+        "node_id": "60ef0b1348190fada68e8805d281f8f4ef9344fa2f830ce6db62f11d82b4399b"
+      },
+      {
+        "name": "N07",
+        "pid": 18544,
+        "port": 57580,
+        "node_id": "438a4864583bb3a6982cfac5defd877c202b2025851f8dd1394ff9427973b6d5"
+      },
+      {
+        "name": "N08",
+        "pid": 17800,
+        "port": 57581,
+        "node_id": "60f1fd3742b9b0fc03b2e1d80db8c694a082690c84371b0620db60d095335b0e"
+      },
+      {
+        "name": "N09",
+        "pid": 5848,
+        "port": 57582,
+        "node_id": "1c033bd0c8c7ed052cecb43356d58859e959e7b67d18dc0666235b698342832a"
+      },
+      {
+        "name": "N10",
+        "pid": 4764,
+        "port": 57583,
+        "node_id": "3d526186a26c3d63d35aa68de4ec3a40985f88f3df88cc8d35348f4253fbcfcc"
+      },
+      {
+        "name": "N11",
+        "pid": 6080,
+        "port": 57584,
+        "node_id": "ec64fa51b1db719e13a2fa6219e05e88fdca58eb8326889cf4560a6433799d7e"
+      },
+      {
+        "name": "N12",
+        "pid": 1828,
+        "port": 57585,
+        "node_id": "ce3e1587e4398551563cbff84695ac6ee77d7d6c2f5988e34980b0bcdbf817c2"
+      },
+      {
+        "name": "N13",
+        "pid": 3968,
+        "port": 57586,
+        "node_id": "2a3adf49f439db3af3409f965592c4b13d3026964f7df03f05893ac11d517ccf"
+      },
+      {
+        "name": "N14",
+        "pid": 16040,
+        "port": 57587,
+        "node_id": "6a327517e074c062085769bc54238a6fc6177fd38e43250c821d0893417ad1e4"
+      }
+    ],
+    "bootstrap": [
+      {
+        "source": "N00",
+        "seed": "N01",
+        "result": {
+          "seeds_connected": [
+            "e13cc4ee9bb8"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 0,
+          "contacts_after": 1,
+          "self_lookup_rpc": 1,
+          "self_lookup_iterations": 1,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N01",
+        "seed": "N02",
+        "result": {
+          "seeds_connected": [
+            "f64e1160860e"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 2,
+          "self_lookup_rpc": 2,
+          "self_lookup_iterations": 1,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N02",
+        "seed": "N03",
+        "result": {
+          "seeds_connected": [
+            "c485af14e3d5"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 3,
+          "self_lookup_rpc": 3,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N03",
+        "seed": "N04",
+        "result": {
+          "seeds_connected": [
+            "3223f1c84d71"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 4,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N04",
+        "seed": "N05",
+        "result": {
+          "seeds_connected": [
+            "331458a87fd6"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 5,
+          "self_lookup_iterations": 3,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N05",
+        "seed": "N06",
+        "result": {
+          "seeds_connected": [
+            "60ef0b134819"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 4,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N06",
+        "seed": "N07",
+        "result": {
+          "seeds_connected": [
+            "438a4864583b"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 4,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N07",
+        "seed": "N08",
+        "result": {
+          "seeds_connected": [
+            "60f1fd3742b9"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 4,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N08",
+        "seed": "N09",
+        "result": {
+          "seeds_connected": [
+            "1c033bd0c8c7"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 4,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N09",
+        "seed": "N10",
+        "result": {
+          "seeds_connected": [
+            "3d526186a26c"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 5,
+          "self_lookup_rpc": 5,
+          "self_lookup_iterations": 3,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N10",
+        "seed": "N11",
+        "result": {
+          "seeds_connected": [
+            "ec64fa51b1db"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 4,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N11",
+        "seed": "N12",
+        "result": {
+          "seeds_connected": [
+            "ce3e1587e439"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 8,
+          "self_lookup_rpc": 8,
+          "self_lookup_iterations": 4,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N12",
+        "seed": "N13",
+        "result": {
+          "seeds_connected": [
+            "2a3adf49f439"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 4,
+          "self_lookup_rpc": 4,
+          "self_lookup_iterations": 2,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N13",
+        "seed": "N14",
+        "result": {
+          "seeds_connected": [
+            "6a327517e074"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 7,
+          "self_lookup_rpc": 8,
+          "self_lookup_iterations": 4,
+          "self_lookup_errors": []
+        }
+      },
+      {
+        "source": "N14",
+        "seed": "N00",
+        "result": {
+          "seeds_connected": [
+            "b49cba403b1a"
+          ],
+          "seeds_failed": [],
+          "contacts_before": 1,
+          "contacts_after": 7,
+          "self_lookup_rpc": 8,
+          "self_lookup_iterations": 3,
+          "self_lookup_errors": []
+        }
+      }
+    ],
+    "initial_route_names": [
+      "N00",
+      "N01",
+      "N02",
+      "N03"
+    ],
+    "destination_publication": {
+      "key": "9de60b5ab6922e4af2f5e8b7da6b92153180d17ace4c3d483119b9546c69cbe2",
+      "owner_id": "c485af14e3d5f651dde241a7e07a14414e1f9c5623d4af1ea189d9f0db7ba36a",
+      "sequence_number": 1,
+      "placement": {
+        "key": "9de60b5ab6922e4af2f5e8b7da6b92153180d17ace4c3d483119b9546c69cbe2",
+        "replication_factor": 3,
+        "required_acks": 2,
+        "selected": [
+          {
+            "node_id": "b49cba403b1a7907e77a8bd97e333f813f3d7c0a9f50341aac200f43c09d36a9",
+            "host": "127.0.0.1",
+            "port": 57572,
+            "xor_distance": 18761604458784000654913284345414782150416298733855920833957320023729113464139
+          },
+          {
+            "node_id": "ce3e1587e4398551563cbff84695ac6ee77d7d6c2f5988e34980b0bcdbf817c2",
+            "host": "127.0.0.1",
+            "port": 57585,
+            "xor_distance": 37923818417648086603955954171724695536280204400655841919548855384916599364640
+          },
+          {
+            "node_id": "c485af14e3d5f651dde241a7e07a14414e1f9c5623d4af1ea189d9f0db7ba36a",
+            "host": "127.0.0.1",
+            "port": 57576,
+            "xor_distance": 40431895381581582071039461930593494458239845804021387668811649160822324881544
+          }
+        ],
+        "acknowledgements": [
+          {
+            "node_id": "b49cba403b1a7907e77a8bd97e333f813f3d7c0a9f50341aac200f43c09d36a9",
+            "ack": true,
+            "status": "stored"
+          },
+          {
+            "node_id": "ce3e1587e4398551563cbff84695ac6ee77d7d6c2f5988e34980b0bcdbf817c2",
+            "ack": true,
+            "status": "stored"
+          },
+          {
+            "node_id": "c485af14e3d5f651dde241a7e07a14414e1f9c5623d4af1ea189d9f0db7ba36a",
+            "ack": true,
+            "status": "stored"
+          }
+        ],
+        "ack_count": 3,
+        "stored_copies": 3,
+        "discovery_rpc": 8,
+        "discovery_iterations": 3,
+        "discovery_errors": [],
+        "succeeded": true,
+        "elapsed_ms": 77.68
+      }
+    },
+    "initial_tunnel": {
+      "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2",
+      "state": "ACTIVE",
+      "route": [
+        "b49cba403b1a7907e77a8bd97e333f813f3d7c0a9f50341aac200f43c09d36a9",
+        "e13cc4ee9bb8289607f2cb2a3a5e5f3392fff9a4aed5aa2c47240444900c05a2",
+        "f64e1160860ec5ba318a40d21adb8d8dfba776a5bc5cd03241edd82c25cc9220",
+        "c485af14e3d5f651dde241a7e07a14414e1f9c5623d4af1ea189d9f0db7ba36a"
+      ],
+      "destination_lookup": "get_record",
+      "discovery_mode": "DHT at recovery time"
+    },
+    "initial_delivery": {
+      "sender": {
+        "delivered": true,
+        "ack_verified": true,
+        "message_id": "7b6fae6c6c7b413085afc22b6e51cb89",
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2",
+        "hops": 3,
+        "recovery_count": 0,
+        "route": [
+          "b49cba403b1a7907e77a8bd97e333f813f3d7c0a9f50341aac200f43c09d36a9",
+          "e13cc4ee9bb8289607f2cb2a3a5e5f3392fff9a4aed5aa2c47240444900c05a2",
+          "f64e1160860ec5ba318a40d21adb8d8dfba776a5bc5cd03241edd82c25cc9220",
+          "c485af14e3d5f651dde241a7e07a14414e1f9c5623d4af1ea189d9f0db7ba36a"
+        ],
+        "discovery_reports": []
+      },
+      "destination": {
+        "count": 1,
+        "sha256": [
+          "b01468610f5a6f78078a84deac9d754d43daf9a480bec0e73a74195f235c5c34"
+        ]
+      },
+      "intermediate": {
+        "count": 0,
+        "sha256": []
+      }
+    },
+    "active_messages": [
+      {
+        "index": 0,
+        "elapsed_ms": 187.6083,
+        "message_id": "f8bd18fda49f4045a48fe07330f092bf",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 1,
+        "elapsed_ms": 166.9886,
+        "message_id": "4880ac963b9c473c93f7bb068f09e1da",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 2,
+        "elapsed_ms": 172.8361,
+        "message_id": "4a6860ec501f4899ab3bfb04435cf6dd",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 3,
+        "elapsed_ms": 106.3122,
+        "message_id": "e29eb680ac5844528eed6165b508c96f",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 4,
+        "elapsed_ms": 189.713,
+        "message_id": "8aca662481e0438088e730f4f548c92a",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 5,
+        "elapsed_ms": 186.2687,
+        "message_id": "06d8cd09fadf403caae4d77c1b3beb0b",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 6,
+        "elapsed_ms": 187.5308,
+        "message_id": "52430ff6ff9342e78d9ca1342168877b",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 7,
+        "elapsed_ms": 183.609,
+        "message_id": "fff91b6d6993426ba8121078ea132bf7",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 8,
+        "elapsed_ms": 156.856,
+        "message_id": "8e5e8a7670694c3cb5c75127727a0aa4",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 9,
+        "elapsed_ms": 188.4553,
+        "message_id": "2f31c5cee6ba4e0fbe13a884d64a9d19",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 10,
+        "elapsed_ms": 186.3472,
+        "message_id": "e48507a58c2847d887d3baeae9201ab5",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 11,
+        "elapsed_ms": 155.5047,
+        "message_id": "c23ef9502ecf449495784565b6467368",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 12,
+        "elapsed_ms": 189.3476,
+        "message_id": "b609ac2abe864b5089282dff0a6e0304",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 13,
+        "elapsed_ms": 189.841,
+        "message_id": "01fb519df2f24d5dafdb9ba5b9b54562",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 14,
+        "elapsed_ms": 68.9448,
+        "message_id": "11e12fdcb9164d7e8825b3864504a3fb",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 15,
+        "elapsed_ms": 101.4811,
+        "message_id": "a1cace646e1543299fba4806d4f4d1a1",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 16,
+        "elapsed_ms": 186.7885,
+        "message_id": "7fb048e1d59f4080b67ae3d7db20f708",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 17,
+        "elapsed_ms": 104.8474,
+        "message_id": "12534d9d1b7f4495a8d7b42ad89e10bf",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 18,
+        "elapsed_ms": 105.3809,
+        "message_id": "b48f32d9962345f8a42b810b0df744fb",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 19,
+        "elapsed_ms": 94.6133,
+        "message_id": "56e20cdd32964e80bdad38cbff51c178",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 20,
+        "elapsed_ms": 94.634,
+        "message_id": "95027c3ad11a4af5a712798bc5337fed",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 21,
+        "elapsed_ms": 95.1305,
+        "message_id": "5bce049be63f46d6be998f70e916a3d2",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 22,
+        "elapsed_ms": 108.0001,
+        "message_id": "428932a361cd4fa09bdf90d0c10c99b7",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 23,
+        "elapsed_ms": 108.1515,
+        "message_id": "d8a9e17378424372aff0fddd9d24234e",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 24,
+        "elapsed_ms": 92.2502,
+        "message_id": "2355dfaf768e4c86a529fc39c3e54390",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 25,
+        "elapsed_ms": 95.6211,
+        "message_id": "a4c98e35f5134de99d4f12b45506e071",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 26,
+        "elapsed_ms": 176.1955,
+        "message_id": "b0c899ecc07442f3bbccc1871ed88462",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 27,
+        "elapsed_ms": 162.6854,
+        "message_id": "644e4d85c6bf4e9fbf521312befadb08",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 28,
+        "elapsed_ms": 182.1676,
+        "message_id": "a2c59a5af1844f05a1b5a5b59092889e",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      },
+      {
+        "index": 29,
+        "elapsed_ms": 185.3582,
+        "message_id": "aff5298c1e484957a2a24442562f6f65",
+        "ack": true,
+        "delivered": true,
+        "tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2"
+      }
+    ],
+    "verified_hashes": {
+      "count": 31,
+      "sha256": [
+        "b01468610f5a6f78078a84deac9d754d43daf9a480bec0e73a74195f235c5c34",
+        "8da3d2e225ea6d7ce661fe759ed4e3febbe7b21e18c6a8bac36f9698688a21c9",
+        "db41f76cfbb935019482da6949fdc17326fc02a467adc3fdf8a583511ccfa083",
+        "a4647bba8e96126477cf6763b3db579e1d0f2baaf527bf308eeed23b54e72dba",
+        "216cbcf2544e231a86b23d10d46a8f59f8507dfe3b663adb8bcb4147247b9d1b",
+        "bdf6012f2d7e9cfd5060040c3b38509842cf3eeae897c7bee7502f872ddfe15a",
+        "8b0b4f0bbbeaa5bb84852a3cebc65b215d5855fae21c1ce9bbb639e6a3e8acd5",
+        "79ecf05a728908efc5b7f405d365229cf7f063f2ddd72e60608fdecce7305591",
+        "08fd93bff4230733d9c66aa41dfde7de4c8e35b69985f373050caa8c7b2170df",
+        "55c042e7dcef8f3aac064e72d0541b484d26622bcaea969260975f52ba12d89b",
+        "fb5037f130819731588fa0fce5bdb70f16e6797d9f7a678e6aba4d0fb8899387",
+        "9b28d6c479ab9c5a7e881b6751403c19881e2bb8e4cd83779d9ef22a852e81bd",
+        "6f06bee3497ed77649505116f78d5512cdd8e99947ab5127a6145e86a6eef60c",
+        "1087837cd0339e544de1e98e4d5387fc41cba064f6e5ec5e4b0c2288cb09ba2a",
+        "c6e7b48e6291d1e7d0773db0514a61aabf2c1543d6417c67c2bd0157dc919146",
+        "dff17ec07d14ef8fb76453d8c95347133785a649562d92972d3318cd0a72c066",
+        "6107ca7947bff69656094f74ba9d5ddcef9aa14e62f44e4bda48c6de69c8e550",
+        "2ebc99a9ff4b0a816e929e03d47f97d901dccdd75ac03d02839f6b5c5a0c3bdf",
+        "c10e2430b4c907a68fa542c174df7d656669a1d1d589ff5a6c63a6943cb487b5",
+        "995f6978260943120d752b74709b5ef35e6d2040624e66703ec1a14142df44d2",
+        "bd344fe4a6999464aad324ffe15d8b7445241c2d00e2f2bf9a89ce925eed9525",
+        "d1a2ef81e862de5a3da41fb3f0331ddb127e7dabf4fc52c64630b1a0f69c5033",
+        "f383ea72beeeddb121f40d03cc7ab88cbdafe800e30da23940eadb298fe96656",
+        "7c28bdcfa805cb7c6eadf4d5442deec90ff6a784277c24e94da9f4c0972dfa8f",
+        "4bc217f7cfb763feb5f85d1f01e2fc1f02eda7d40db6399de15fb4c89ae43a5a",
+        "f7d3a5dafad3c44a3dcbcfce294bfa75c0318e03ceb1bd3d6cd231a46cb994ca",
+        "48080274e0ac853c5761399410f070ddcff44cb8fe8925889f63da0d9921a62f",
+        "5fc70da82d2291f94993bbc0112595ed44319efceb6c6c56baf19c2e71f2ac56",
+        "a0c250cfd91c8cd5fc60fa884d2a2a1f581a20a282b1de73507638d60f82071d",
+        "c49c27e7242c27069336dd6dfcd20c4e322e419ff98adc23a19866a7bef12def",
+        "2889728c835bd6dd07d461d6c8789e658b234e2decca13721e17083f866a9698"
+      ]
+    },
+    "failed_relay": {
+      "name": "N01",
+      "pid": 17192,
+      "node_id": "e13cc4ee9bb8289607f2cb2a3a5e5f3392fff9a4aed5aa2c47240444900c05a2",
+      "terminated": true
+    },
+    "recovery": {
+      "source_result": {
+        "delivered": true,
+        "ack_verified": true,
+        "message_id": "afba0df22c064cdc8b6522422e67ae4c",
+        "tunnel_id": "213bf551-3a9e-4dcf-9a75-af699a79ddb9",
+        "hops": 3,
+        "recovery_count": 1,
+        "route": [
+          "b49cba403b1a7907e77a8bd97e333f813f3d7c0a9f50341aac200f43c09d36a9",
+          "ce3e1587e4398551563cbff84695ac6ee77d7d6c2f5988e34980b0bcdbf817c2",
+          "f64e1160860ec5ba318a40d21adb8d8dfba776a5bc5cd03241edd82c25cc9220",
+          "c485af14e3d5f651dde241a7e07a14414e1f9c5623d4af1ea189d9f0db7ba36a"
+        ],
+        "discovery_reports": [
+          {
+            "find_node_rpc": 2,
+            "verified_candidates": [
+              "ce3e1587e439"
+            ],
+            "queried_nodeids": [
+              "c485af14e3d5",
+              "ce3e1587e439"
+            ],
+            "errors": [],
+            "reached_limit": false
+          }
+        ]
+      },
+      "route_names": [
+        "N00",
+        "N12",
+        "N02",
+        "N03"
+      ],
+      "old_tunnel_id": "47875fa9-bbb0-4379-9776-792e6138cac2",
+      "new_tunnel_id": "213bf551-3a9e-4dcf-9a75-af699a79ddb9",
+      "elapsed_ms": 3319.463,
+      "destination": {
+        "count": 1,
+        "sha256": [
+          "d536889e027f276871751fe382b07d25e968dd9a4f4f22623a3bd98be2d8b6d2"
+        ]
+      },
+      "original_second_relay": {
+        "count": 0,
+        "sha256": []
+      },
+      "replacement_relay": {
+        "count": 0,
+        "sha256": []
+      }
+    },
+    "close_tunnel": {
+      "closed": true
+    }
+  },
+  "elapsed_ms": 13928.86,
+  "ended_utc": "2026-12-16T20:00:49.374373+00:00"
+}

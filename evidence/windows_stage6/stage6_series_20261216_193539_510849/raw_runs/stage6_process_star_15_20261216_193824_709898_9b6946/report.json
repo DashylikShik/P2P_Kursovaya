@@ -1,0 +1,1527 @@
+{
+  "experiment": "stage6_independent_process_dht",
+  "started_utc": "2026-12-16T19:38:24.710244+00:00",
+  "N": 15,
+  "k": 3,
+  "alpha": 3,
+  "R": 3,
+  "scheme": "star",
+  "timeout_seconds": 1.5,
+  "random_seed": 2028,
+  "lookups_requested": 30,
+  "code_revision": "sha256:bdcc7c8c7aa5bdb5c2e82e29400f12182267a087382d20c06b9cccf3bc51e9a9",
+  "independent_os_processes": true,
+  "controller_is_not_a_p2p_directory": true,
+  "secret_keys_exported": false,
+  "success": true,
+  "checks": {
+    "unique_pids": true,
+    "unique_ports": true,
+    "unique_node_ids": true,
+    "converged": true,
+    "at_least_80pct_nonfull": true,
+    "30_unknown_multihop": true,
+    "all_processes_alive": true
+  },
+  "errors": [],
+  "phases": {
+    "processes": [
+      {
+        "name": "N00",
+        "pid": 4648,
+        "port": 58941,
+        "node_id": "8740a8dbef8efd6ddd6d869280bd24e91bb7adf190687609a5f501a03499530a",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N01",
+        "pid": 7024,
+        "port": 58942,
+        "node_id": "ff2ec4a5b3bcff2e90adbf0b72605aee2f0ed96bfe9f44e8d34c0993e394f458",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N02",
+        "pid": 13260,
+        "port": 58943,
+        "node_id": "57b6f8ec3aaf3a63a76521f6b9554dac156442b79f274867c69110dc514acd09",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N03",
+        "pid": 3772,
+        "port": 58944,
+        "node_id": "5aaa9450152d73c0e622f8755e1ba11396e9a996a5251fe09daf1da8db6a3eb1",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N04",
+        "pid": 13532,
+        "port": 58945,
+        "node_id": "ef63554ada571afed46d8fbb8ca1ec048b552226477327b1ec47173af25998fc",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N05",
+        "pid": 13196,
+        "port": 58946,
+        "node_id": "fa8f6d67d0cca9ca4a707b6a1da813405e321da44b95556e33903e087bf41214",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N06",
+        "pid": 6844,
+        "port": 58947,
+        "node_id": "6dbcdbafddab19825e68bf9be4a048a90b36aec02719efc6d5fdfcf2c570fde9",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N07",
+        "pid": 320,
+        "port": 58948,
+        "node_id": "c2b048b6a427d5090550cd99a0169226d78818e12c1cc850aa5e8b2c165e610f",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N08",
+        "pid": 7072,
+        "port": 58949,
+        "node_id": "c56163af5b3bfa0b389d3ac3be0562f754893031fadd04168e60777053805650",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N09",
+        "pid": 2556,
+        "port": 58950,
+        "node_id": "ca95cee91a92dab1e5ff89f04f5d20a6411c9e148690a0e959447ed8486421cd",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N10",
+        "pid": 3404,
+        "port": 58951,
+        "node_id": "7ea624010eda1790dcbf54be7d23a3d4a05f9605f8887d9ce14a8e4eeefaa7e3",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N11",
+        "pid": 19196,
+        "port": 58952,
+        "node_id": "748b49204b16bf7f545a188dcebb9ee24265bb55dd0c8478475b111ff34db3a8",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N12",
+        "pid": 11888,
+        "port": 58953,
+        "node_id": "7249abbd5c8657ae46e1a660cebcf8f66d6d224473915b92e2dadf448cd77726",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N13",
+        "pid": 2300,
+        "port": 58954,
+        "node_id": "d70b93bfa93818fa9330c1ce3b4f94ccf1b010a7ec0a4b8d744641f926f87631",
+        "tls": "TLSv1.3 mutual"
+      },
+      {
+        "name": "N14",
+        "pid": 19836,
+        "port": 58955,
+        "node_id": "ae66531e45a93f7d7628c751cfe45b5acd256b4506f44a81a4615e8ef37d51c2",
+        "tls": "TLSv1.3 mutual"
+      }
+    ],
+    "bootstrap": [
+      {
+        "origin": "N01",
+        "seed": "N00",
+        "elapsed_ms": 28.368,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 1,
+        "self_lookup_rpc": 1,
+        "self_lookup_iterations": 1,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N02",
+        "seed": "N00",
+        "elapsed_ms": 48.706,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 2,
+        "self_lookup_rpc": 2,
+        "self_lookup_iterations": 2,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N03",
+        "seed": "N00",
+        "elapsed_ms": 47.264,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 3,
+        "self_lookup_rpc": 3,
+        "self_lookup_iterations": 2,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N04",
+        "seed": "N00",
+        "elapsed_ms": 46.58,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 3,
+        "self_lookup_rpc": 3,
+        "self_lookup_iterations": 2,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N05",
+        "seed": "N00",
+        "elapsed_ms": 45.911,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 3,
+        "self_lookup_rpc": 3,
+        "self_lookup_iterations": 2,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N06",
+        "seed": "N00",
+        "elapsed_ms": 63.277,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 5,
+        "self_lookup_rpc": 5,
+        "self_lookup_iterations": 3,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N07",
+        "seed": "N00",
+        "elapsed_ms": 68.239,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 4,
+        "self_lookup_rpc": 4,
+        "self_lookup_iterations": 2,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N08",
+        "seed": "N00",
+        "elapsed_ms": 128.364,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 5,
+        "self_lookup_rpc": 5,
+        "self_lookup_iterations": 3,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N09",
+        "seed": "N00",
+        "elapsed_ms": 119.382,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 6,
+        "self_lookup_rpc": 6,
+        "self_lookup_iterations": 3,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N10",
+        "seed": "N00",
+        "elapsed_ms": 107.51,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 4,
+        "self_lookup_rpc": 4,
+        "self_lookup_iterations": 2,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N11",
+        "seed": "N00",
+        "elapsed_ms": 107.817,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 5,
+        "self_lookup_rpc": 5,
+        "self_lookup_iterations": 3,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N12",
+        "seed": "N00",
+        "elapsed_ms": 124.602,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 6,
+        "self_lookup_rpc": 6,
+        "self_lookup_iterations": 3,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N13",
+        "seed": "N00",
+        "elapsed_ms": 127.428,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 7,
+        "self_lookup_rpc": 7,
+        "self_lookup_iterations": 3,
+        "self_lookup_errors": []
+      },
+      {
+        "origin": "N14",
+        "seed": "N00",
+        "elapsed_ms": 43.498,
+        "seeds_connected": [
+          "8740a8dbef8e"
+        ],
+        "seeds_failed": [],
+        "contacts_before": 0,
+        "contacts_after": 3,
+        "self_lookup_rpc": 3,
+        "self_lookup_iterations": 2,
+        "self_lookup_errors": []
+      }
+    ],
+    "convergence": [
+      {
+        "round": 1,
+        "successful": 15,
+        "contacts_total": 125,
+        "contact_change_ratio": 125.0,
+        "qualifies": false
+      },
+      {
+        "round": 2,
+        "successful": 15,
+        "contacts_total": 125,
+        "contact_change_ratio": 0.0,
+        "qualifies": true
+      },
+      {
+        "round": 3,
+        "successful": 15,
+        "contacts_total": 125,
+        "contact_change_ratio": 0.0,
+        "qualifies": true
+      }
+    ],
+    "routing": [
+      {
+        "name": "N00",
+        "pid": 4648,
+        "port": 58941,
+        "contact_count": 7,
+        "buckets": {
+          "253": [
+            "ae66531e45a9"
+          ],
+          "254": [
+            "fa8f6d67d0cc",
+            "ef63554ada57",
+            "ff2ec4a5b3bc"
+          ],
+          "255": [
+            "6dbcdbafddab",
+            "5aaa9450152d",
+            "57b6f8ec3aaf"
+          ]
+        }
+      },
+      {
+        "name": "N01",
+        "pid": 7024,
+        "port": 58942,
+        "contact_count": 10,
+        "buckets": {
+          "250": [
+            "fa8f6d67d0cc"
+          ],
+          "252": [
+            "ef63554ada57"
+          ],
+          "253": [
+            "c56163af5b3b",
+            "ca95cee91a92",
+            "c2b048b6a427"
+          ],
+          "254": [
+            "ae66531e45a9",
+            "8740a8dbef8e"
+          ],
+          "255": [
+            "57b6f8ec3aaf",
+            "6dbcdbafddab",
+            "5aaa9450152d"
+          ]
+        }
+      },
+      {
+        "name": "N02",
+        "pid": 13260,
+        "port": 58943,
+        "contact_count": 7,
+        "buckets": {
+          "251": [
+            "5aaa9450152d"
+          ],
+          "253": [
+            "6dbcdbafddab",
+            "7ea624010eda",
+            "748b49204b16"
+          ],
+          "255": [
+            "ff2ec4a5b3bc",
+            "ca95cee91a92",
+            "8740a8dbef8e"
+          ]
+        }
+      },
+      {
+        "name": "N03",
+        "pid": 3772,
+        "port": 58944,
+        "contact_count": 7,
+        "buckets": {
+          "251": [
+            "57b6f8ec3aaf"
+          ],
+          "253": [
+            "6dbcdbafddab",
+            "7ea624010eda",
+            "748b49204b16"
+          ],
+          "255": [
+            "ef63554ada57",
+            "8740a8dbef8e",
+            "ff2ec4a5b3bc"
+          ]
+        }
+      },
+      {
+        "name": "N04",
+        "pid": 13532,
+        "port": 58945,
+        "contact_count": 10,
+        "buckets": {
+          "252": [
+            "ff2ec4a5b3bc",
+            "fa8f6d67d0cc"
+          ],
+          "253": [
+            "c2b048b6a427",
+            "ca95cee91a92",
+            "c56163af5b3b"
+          ],
+          "254": [
+            "ae66531e45a9",
+            "8740a8dbef8e"
+          ],
+          "255": [
+            "5aaa9450152d",
+            "748b49204b16",
+            "6dbcdbafddab"
+          ]
+        }
+      },
+      {
+        "name": "N05",
+        "pid": 13196,
+        "port": 58946,
+        "contact_count": 9,
+        "buckets": {
+          "250": [
+            "ff2ec4a5b3bc"
+          ],
+          "252": [
+            "ef63554ada57"
+          ],
+          "253": [
+            "c2b048b6a427",
+            "ca95cee91a92",
+            "c56163af5b3b"
+          ],
+          "254": [
+            "8740a8dbef8e"
+          ],
+          "255": [
+            "748b49204b16",
+            "6dbcdbafddab",
+            "57b6f8ec3aaf"
+          ]
+        }
+      },
+      {
+        "name": "N06",
+        "pid": 6844,
+        "port": 58947,
+        "contact_count": 8,
+        "buckets": {
+          "252": [
+            "7ea624010eda",
+            "748b49204b16",
+            "7249abbd5c86"
+          ],
+          "253": [
+            "5aaa9450152d",
+            "57b6f8ec3aaf"
+          ],
+          "255": [
+            "ff2ec4a5b3bc",
+            "8740a8dbef8e",
+            "ef63554ada57"
+          ]
+        }
+      },
+      {
+        "name": "N07",
+        "pid": 320,
+        "port": 58948,
+        "contact_count": 10,
+        "buckets": {
+          "250": [
+            "c56163af5b3b"
+          ],
+          "251": [
+            "ca95cee91a92"
+          ],
+          "252": [
+            "d70b93bfa938"
+          ],
+          "253": [
+            "fa8f6d67d0cc",
+            "ef63554ada57",
+            "ff2ec4a5b3bc"
+          ],
+          "254": [
+            "ae66531e45a9",
+            "8740a8dbef8e"
+          ],
+          "255": [
+            "57b6f8ec3aaf",
+            "6dbcdbafddab"
+          ]
+        }
+      },
+      {
+        "name": "N08",
+        "pid": 7072,
+        "port": 58949,
+        "contact_count": 9,
+        "buckets": {
+          "250": [
+            "c2b048b6a427"
+          ],
+          "251": [
+            "ca95cee91a92"
+          ],
+          "252": [
+            "d70b93bfa938"
+          ],
+          "253": [
+            "ff2ec4a5b3bc",
+            "ef63554ada57",
+            "fa8f6d67d0cc"
+          ],
+          "254": [
+            "8740a8dbef8e"
+          ],
+          "255": [
+            "57b6f8ec3aaf",
+            "6dbcdbafddab"
+          ]
+        }
+      },
+      {
+        "name": "N09",
+        "pid": 2556,
+        "port": 58950,
+        "contact_count": 9,
+        "buckets": {
+          "251": [
+            "c2b048b6a427",
+            "c56163af5b3b"
+          ],
+          "252": [
+            "d70b93bfa938"
+          ],
+          "253": [
+            "ff2ec4a5b3bc",
+            "ef63554ada57",
+            "fa8f6d67d0cc"
+          ],
+          "254": [
+            "8740a8dbef8e"
+          ],
+          "255": [
+            "6dbcdbafddab",
+            "57b6f8ec3aaf"
+          ]
+        }
+      },
+      {
+        "name": "N10",
+        "pid": 3404,
+        "port": 58951,
+        "contact_count": 8,
+        "buckets": {
+          "251": [
+            "7249abbd5c86",
+            "748b49204b16"
+          ],
+          "252": [
+            "6dbcdbafddab"
+          ],
+          "253": [
+            "57b6f8ec3aaf",
+            "5aaa9450152d"
+          ],
+          "255": [
+            "8740a8dbef8e",
+            "ef63554ada57",
+            "fa8f6d67d0cc"
+          ]
+        }
+      },
+      {
+        "name": "N11",
+        "pid": 19196,
+        "port": 58952,
+        "contact_count": 8,
+        "buckets": {
+          "250": [
+            "7249abbd5c86"
+          ],
+          "251": [
+            "7ea624010eda"
+          ],
+          "252": [
+            "6dbcdbafddab"
+          ],
+          "253": [
+            "57b6f8ec3aaf",
+            "5aaa9450152d"
+          ],
+          "255": [
+            "fa8f6d67d0cc",
+            "ef63554ada57",
+            "8740a8dbef8e"
+          ]
+        }
+      },
+      {
+        "name": "N12",
+        "pid": 11888,
+        "port": 58953,
+        "contact_count": 8,
+        "buckets": {
+          "250": [
+            "748b49204b16"
+          ],
+          "251": [
+            "7ea624010eda"
+          ],
+          "252": [
+            "6dbcdbafddab"
+          ],
+          "253": [
+            "57b6f8ec3aaf",
+            "5aaa9450152d"
+          ],
+          "255": [
+            "ef63554ada57",
+            "8740a8dbef8e",
+            "fa8f6d67d0cc"
+          ]
+        }
+      },
+      {
+        "name": "N13",
+        "pid": 2300,
+        "port": 58954,
+        "contact_count": 8,
+        "buckets": {
+          "252": [
+            "c2b048b6a427",
+            "ca95cee91a92",
+            "c56163af5b3b"
+          ],
+          "253": [
+            "ff2ec4a5b3bc",
+            "ef63554ada57",
+            "fa8f6d67d0cc"
+          ],
+          "254": [
+            "8740a8dbef8e"
+          ],
+          "255": [
+            "6dbcdbafddab"
+          ]
+        }
+      },
+      {
+        "name": "N14",
+        "pid": 19836,
+        "port": 58955,
+        "contact_count": 7,
+        "buckets": {
+          "253": [
+            "8740a8dbef8e"
+          ],
+          "254": [
+            "ef63554ada57",
+            "ff2ec4a5b3bc",
+            "c2b048b6a427"
+          ],
+          "255": [
+            "5aaa9450152d",
+            "6dbcdbafddab",
+            "748b49204b16"
+          ]
+        }
+      }
+    ],
+    "lookups": [
+      {
+        "origin": "N00",
+        "destination": "N10",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7ea624010eda1790dcbf54be7d23a3d4a05f9605f8887d9ce14a8e4eeefaa7e3",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58951,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "6dbcdbafddab",
+            "5aaa9450152d",
+            "57b6f8ec3aaf"
+          ],
+          [
+            "7ea624010eda",
+            "748b49204b16",
+            "7249abbd5c86"
+          ]
+        ],
+        "elapsed_ms": 84.672
+      },
+      {
+        "origin": "N11",
+        "destination": "N14",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "ae66531e45a93f7d7628c751cfe45b5acd256b4506f44a81a4615e8ef37d51c2",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58955,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "8740a8dbef8e",
+            "ef63554ada57",
+            "fa8f6d67d0cc"
+          ],
+          [
+            "ae66531e45a9",
+            "ff2ec4a5b3bc",
+            "6dbcdbafddab"
+          ]
+        ],
+        "elapsed_ms": 77.008
+      },
+      {
+        "origin": "N04",
+        "destination": "N10",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7ea624010eda1790dcbf54be7d23a3d4a05f9605f8887d9ce14a8e4eeefaa7e3",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58951,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "748b49204b16",
+            "6dbcdbafddab",
+            "5aaa9450152d"
+          ],
+          [
+            "7ea624010eda",
+            "7249abbd5c86",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 74.271
+      },
+      {
+        "origin": "N04",
+        "destination": "N13",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "d70b93bfa93818fa9330c1ce3b4f94ccf1b010a7ec0a4b8d744641f926f87631",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58954,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "c56163af5b3b",
+            "c2b048b6a427",
+            "ca95cee91a92"
+          ],
+          [
+            "d70b93bfa938",
+            "ff2ec4a5b3bc",
+            "fa8f6d67d0cc"
+          ]
+        ],
+        "elapsed_ms": 60.657
+      },
+      {
+        "origin": "N02",
+        "destination": "N13",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "d70b93bfa93818fa9330c1ce3b4f94ccf1b010a7ec0a4b8d744641f926f87631",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58954,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ca95cee91a92",
+            "ff2ec4a5b3bc",
+            "8740a8dbef8e"
+          ],
+          [
+            "d70b93bfa938",
+            "c56163af5b3b",
+            "c2b048b6a427"
+          ]
+        ],
+        "elapsed_ms": 90.672
+      },
+      {
+        "origin": "N12",
+        "destination": "N07",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "c2b048b6a427d5090550cd99a0169226d78818e12c1cc850aa5e8b2c165e610f",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58948,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ef63554ada57",
+            "fa8f6d67d0cc",
+            "8740a8dbef8e"
+          ],
+          [
+            "c2b048b6a427",
+            "c56163af5b3b",
+            "ca95cee91a92"
+          ]
+        ],
+        "elapsed_ms": 217.127
+      },
+      {
+        "origin": "N10",
+        "destination": "N07",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "c2b048b6a427d5090550cd99a0169226d78818e12c1cc850aa5e8b2c165e610f",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58948,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ef63554ada57",
+            "fa8f6d67d0cc",
+            "8740a8dbef8e"
+          ],
+          [
+            "c2b048b6a427",
+            "c56163af5b3b",
+            "ca95cee91a92"
+          ]
+        ],
+        "elapsed_ms": 293.526
+      },
+      {
+        "origin": "N03",
+        "destination": "N05",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "fa8f6d67d0cca9ca4a707b6a1da813405e321da44b95556e33903e087bf41214",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58946,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ff2ec4a5b3bc",
+            "ef63554ada57",
+            "8740a8dbef8e"
+          ],
+          [
+            "fa8f6d67d0cc",
+            "ca95cee91a92",
+            "7ea624010eda"
+          ]
+        ],
+        "elapsed_ms": 78.323
+      },
+      {
+        "origin": "N01",
+        "destination": "N12",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7249abbd5c8657ae46e1a660cebcf8f66d6d224473915b92e2dadf448cd77726",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58953,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "6dbcdbafddab",
+            "57b6f8ec3aaf",
+            "5aaa9450152d"
+          ],
+          [
+            "7249abbd5c86",
+            "748b49204b16",
+            "7ea624010eda"
+          ]
+        ],
+        "elapsed_ms": 121.933
+      },
+      {
+        "origin": "N11",
+        "destination": "N13",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "d70b93bfa93818fa9330c1ce3b4f94ccf1b010a7ec0a4b8d744641f926f87631",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58954,
+        "iterations": 3,
+        "rpc_count": 9,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "fa8f6d67d0cc",
+            "ef63554ada57",
+            "8740a8dbef8e"
+          ],
+          [
+            "c56163af5b3b",
+            "c2b048b6a427",
+            "ca95cee91a92"
+          ],
+          [
+            "d70b93bfa938",
+            "ff2ec4a5b3bc",
+            "57b6f8ec3aaf"
+          ]
+        ],
+        "elapsed_ms": 217.152
+      },
+      {
+        "origin": "N07",
+        "destination": "N10",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7ea624010eda1790dcbf54be7d23a3d4a05f9605f8887d9ce14a8e4eeefaa7e3",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58951,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "7249abbd5c86",
+            "6dbcdbafddab",
+            "57b6f8ec3aaf"
+          ],
+          [
+            "7ea624010eda",
+            "748b49204b16",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 202.178
+      },
+      {
+        "origin": "N02",
+        "destination": "N12",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7249abbd5c8657ae46e1a660cebcf8f66d6d224473915b92e2dadf448cd77726",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58953,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "748b49204b16",
+            "7ea624010eda",
+            "6dbcdbafddab"
+          ],
+          [
+            "7249abbd5c86",
+            "5aaa9450152d",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 61.142
+      },
+      {
+        "origin": "N00",
+        "destination": "N07",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "c2b048b6a427d5090550cd99a0169226d78818e12c1cc850aa5e8b2c165e610f",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58948,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ef63554ada57",
+            "fa8f6d67d0cc",
+            "ff2ec4a5b3bc"
+          ],
+          [
+            "c2b048b6a427",
+            "c56163af5b3b",
+            "ca95cee91a92"
+          ]
+        ],
+        "elapsed_ms": 58.353
+      },
+      {
+        "origin": "N05",
+        "destination": "N12",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7249abbd5c8657ae46e1a660cebcf8f66d6d224473915b92e2dadf448cd77726",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58953,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "748b49204b16",
+            "6dbcdbafddab",
+            "57b6f8ec3aaf"
+          ],
+          [
+            "7249abbd5c86",
+            "7ea624010eda",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 217.96
+      },
+      {
+        "origin": "N13",
+        "destination": "N10",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7ea624010eda1790dcbf54be7d23a3d4a05f9605f8887d9ce14a8e4eeefaa7e3",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58951,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "748b49204b16",
+            "6dbcdbafddab",
+            "57b6f8ec3aaf"
+          ],
+          [
+            "7ea624010eda",
+            "7249abbd5c86",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 208.349
+      },
+      {
+        "origin": "N14",
+        "destination": "N10",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7ea624010eda1790dcbf54be7d23a3d4a05f9605f8887d9ce14a8e4eeefaa7e3",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58951,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "748b49204b16",
+            "6dbcdbafddab",
+            "5aaa9450152d"
+          ],
+          [
+            "7ea624010eda",
+            "7249abbd5c86",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 195.81
+      },
+      {
+        "origin": "N02",
+        "destination": "N08",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "c56163af5b3bfa0b389d3ac3be0562f754893031fadd04168e60777053805650",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58949,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ca95cee91a92",
+            "ff2ec4a5b3bc",
+            "8740a8dbef8e"
+          ],
+          [
+            "c56163af5b3b",
+            "c2b048b6a427",
+            "d70b93bfa938"
+          ]
+        ],
+        "elapsed_ms": 89.746
+      },
+      {
+        "origin": "N00",
+        "destination": "N12",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7249abbd5c8657ae46e1a660cebcf8f66d6d224473915b92e2dadf448cd77726",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58953,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "6dbcdbafddab",
+            "57b6f8ec3aaf",
+            "5aaa9450152d"
+          ],
+          [
+            "7249abbd5c86",
+            "748b49204b16",
+            "7ea624010eda"
+          ]
+        ],
+        "elapsed_ms": 78.816
+      },
+      {
+        "origin": "N09",
+        "destination": "N11",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "748b49204b16bf7f545a188dcebb9ee24265bb55dd0c8478475b111ff34db3a8",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58952,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "7249abbd5c86",
+            "6dbcdbafddab",
+            "57b6f8ec3aaf"
+          ],
+          [
+            "748b49204b16",
+            "7ea624010eda",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 153.048
+      },
+      {
+        "origin": "N03",
+        "destination": "N08",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "c56163af5b3bfa0b389d3ac3be0562f754893031fadd04168e60777053805650",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58949,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ef63554ada57",
+            "ff2ec4a5b3bc",
+            "8740a8dbef8e"
+          ],
+          [
+            "c56163af5b3b",
+            "c2b048b6a427",
+            "ca95cee91a92"
+          ]
+        ],
+        "elapsed_ms": 153.064
+      },
+      {
+        "origin": "N05",
+        "destination": "N13",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "d70b93bfa93818fa9330c1ce3b4f94ccf1b010a7ec0a4b8d744641f926f87631",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58954,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "c56163af5b3b",
+            "c2b048b6a427",
+            "ca95cee91a92"
+          ],
+          [
+            "d70b93bfa938",
+            "ff2ec4a5b3bc",
+            "ef63554ada57"
+          ]
+        ],
+        "elapsed_ms": 46.222
+      },
+      {
+        "origin": "N14",
+        "destination": "N12",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "7249abbd5c8657ae46e1a660cebcf8f66d6d224473915b92e2dadf448cd77726",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58953,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "748b49204b16",
+            "6dbcdbafddab",
+            "5aaa9450152d"
+          ],
+          [
+            "7249abbd5c86",
+            "7ea624010eda",
+            "ff2ec4a5b3bc"
+          ]
+        ],
+        "elapsed_ms": 171.601
+      },
+      {
+        "origin": "N02",
+        "destination": "N07",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "c2b048b6a427d5090550cd99a0169226d78818e12c1cc850aa5e8b2c165e610f",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58948,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "ca95cee91a92",
+            "ff2ec4a5b3bc",
+            "8740a8dbef8e"
+          ],
+          [
+            "c2b048b6a427",
+            "c56163af5b3b",
+            "d70b93bfa938"
+          ]
+        ],
+        "elapsed_ms": 91.274
+      },
+      {
+        "origin": "N09",
+        "destination": "N14",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "ae66531e45a93f7d7628c751cfe45b5acd256b4506f44a81a4615e8ef37d51c2",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58955,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "8740a8dbef8e",
+            "ef63554ada57",
+            "ff2ec4a5b3bc"
+          ],
+          [
+            "ae66531e45a9",
+            "fa8f6d67d0cc",
+            "c56163af5b3b"
+          ]
+        ],
+        "elapsed_ms": 78.678
+      },
+      {
+        "origin": "N05",
+        "destination": "N14",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "ae66531e45a93f7d7628c751cfe45b5acd256b4506f44a81a4615e8ef37d51c2",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58955,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "8740a8dbef8e",
+            "ef63554ada57",
+            "ff2ec4a5b3bc"
+          ],
+          [
+            "ae66531e45a9",
+            "ca95cee91a92",
+            "c56163af5b3b"
+          ]
+        ],
+        "elapsed_ms": 59.843
+      },
+      {
+        "origin": "N12",
+        "destination": "N14",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "ae66531e45a93f7d7628c751cfe45b5acd256b4506f44a81a4615e8ef37d51c2",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58955,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "8740a8dbef8e",
+            "ef63554ada57",
+            "fa8f6d67d0cc"
+          ],
+          [
+            "ae66531e45a9",
+            "ff2ec4a5b3bc",
+            "6dbcdbafddab"
+          ]
+        ],
+        "elapsed_ms": 198.427
+      },
+      {
+        "origin": "N11",
+        "destination": "N01",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "ff2ec4a5b3bcff2e90adbf0b72605aee2f0ed96bfe9f44e8d34c0993e394f458",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58942,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "fa8f6d67d0cc",
+            "ef63554ada57",
+            "8740a8dbef8e"
+          ],
+          [
+            "ff2ec4a5b3bc",
+            "ca95cee91a92",
+            "7ea624010eda"
+          ]
+        ],
+        "elapsed_ms": 120.462
+      },
+      {
+        "origin": "N13",
+        "destination": "N03",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "5aaa9450152d73c0e622f8755e1ba11396e9a996a5251fe09daf1da8db6a3eb1",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58944,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "57b6f8ec3aaf",
+            "748b49204b16",
+            "6dbcdbafddab"
+          ],
+          [
+            "5aaa9450152d",
+            "7ea624010eda",
+            "ca95cee91a92"
+          ]
+        ],
+        "elapsed_ms": 211.969
+      },
+      {
+        "origin": "N09",
+        "destination": "N03",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "5aaa9450152d73c0e622f8755e1ba11396e9a996a5251fe09daf1da8db6a3eb1",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58944,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "57b6f8ec3aaf",
+            "7249abbd5c86",
+            "6dbcdbafddab"
+          ],
+          [
+            "5aaa9450152d",
+            "7ea624010eda",
+            "748b49204b16"
+          ]
+        ],
+        "elapsed_ms": 331.597
+      },
+      {
+        "origin": "N01",
+        "destination": "N13",
+        "unknown_before": true,
+        "intermediate_queried": true,
+        "target": "d70b93bfa93818fa9330c1ce3b4f94ccf1b010a7ec0a4b8d744641f926f87631",
+        "found": true,
+        "result_host": "127.0.0.1",
+        "result_port": 58954,
+        "iterations": 2,
+        "rpc_count": 6,
+        "errors": [],
+        "queried_by_round": [
+          [
+            "c56163af5b3b",
+            "c2b048b6a427",
+            "ca95cee91a92"
+          ],
+          [
+            "d70b93bfa938",
+            "fa8f6d67d0cc",
+            "ef63554ada57"
+          ]
+        ],
+        "elapsed_ms": 44.443
+      }
+    ]
+  },
+  "convergence_elapsed_ms": 6163.497,
+  "fraction_nonfull": 1.0,
+  "lookups_collected": 30,
+  "lookups_successful_multihop": 30,
+  "mean_rpc": 6.1,
+  "mean_lookup_ms": 136.277,
+  "elapsed_ms": 10363.62,
+  "ended_utc": "2026-12-16T19:38:35.073868+00:00"
+}

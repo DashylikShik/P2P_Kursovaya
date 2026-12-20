@@ -1,0 +1,29 @@
+Bootstrap: A -> B -> C -> D -> E
+A knows C before FIND_VALUE: False
+1) E performs STORE on remote keeper C
+   STORE result: stored
+   Keeper C contains record: True
+2) A searches signed record via FIND_VALUE (through B -> C)
+{
+  "key": "8ac6974653b4c2447d7aa00cb8e812249218d4fef9bb6e2c8770aae871356c24",
+  "found": true,
+  "record_owner": "06bdf9aa6bebc2472f13c284fd59b32b31e9a3fa90fa87f5fa05f02701d8090c",
+  "record_sequence": 1,
+  "iterations": 2,
+  "rpc_count": 2,
+  "errors": [],
+  "queried_by_round": [
+    [
+      "5ac528ffd211"
+    ],
+    [
+      "553b4d2f1c22"
+    ]
+  ],
+  "elapsed_ms": 31.216
+}
+3) Stop single keeper C and retry FIND_VALUE
+   After C stopped, found: False
+SUCCESS: remote STORE, multihop FIND_VALUE and no-replica failure illustrated.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\record_network_20261217_173116_275212.json
+NOTE: R=3 replication and TLS are NOT implemented yet.

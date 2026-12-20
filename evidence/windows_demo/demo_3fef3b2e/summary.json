@@ -1,0 +1,194 @@
+[
+  {
+    "command": "unittest discover -s tests -p test_*.py -v",
+    "exit_code": 0,
+    "seconds": 33.498,
+    "log": "01_unittest.txt"
+  },
+  {
+    "command": "scripts.stage1_check",
+    "exit_code": 0,
+    "seconds": 0.439,
+    "log": "02_scripts.stage1_check.txt"
+  },
+  {
+    "command": "checks.limits --size 65536",
+    "exit_code": 0,
+    "seconds": 0.177,
+    "log": "03_checks.limits.txt"
+  },
+  {
+    "command": "checks.limits --size 65537",
+    "exit_code": 0,
+    "seconds": 0.163,
+    "log": "04_checks.limits.txt"
+  },
+  {
+    "command": "scripts.identity_demo --name A",
+    "exit_code": 0,
+    "seconds": 0.122,
+    "log": "05_scripts.identity_demo.txt"
+  },
+  {
+    "command": "scripts.identity_demo --name A",
+    "exit_code": 0,
+    "seconds": 0.105,
+    "log": "06_scripts.identity_demo.txt"
+  },
+  {
+    "command": "scripts.routing_demo",
+    "exit_code": 0,
+    "seconds": 0.064,
+    "log": "07_scripts.routing_demo.txt"
+  },
+  {
+    "command": "scripts.dht_demo",
+    "exit_code": 0,
+    "seconds": 1.798,
+    "log": "08_scripts.dht_demo.txt"
+  },
+  {
+    "command": "scripts.dht_maintenance_demo",
+    "exit_code": 0,
+    "seconds": 0.989,
+    "log": "09_scripts.dht_maintenance_demo.txt"
+  },
+  {
+    "command": "scripts.bootstrap_compare --scheme both --runs 3",
+    "exit_code": 0,
+    "seconds": 3.285,
+    "log": "10_scripts.bootstrap_compare.txt"
+  },
+  {
+    "command": "checks.candidate",
+    "exit_code": 0,
+    "seconds": 1.836,
+    "log": "11_checks.candidate.txt"
+  },
+  {
+    "command": "scripts.records_demo",
+    "exit_code": 0,
+    "seconds": 0.135,
+    "log": "12_scripts.records_demo.txt"
+  },
+  {
+    "command": "scripts.network_records_demo",
+    "exit_code": 0,
+    "seconds": 0.79,
+    "log": "13_scripts.network_records_demo.txt"
+  },
+  {
+    "command": "scripts.replication_demo",
+    "exit_code": 0,
+    "seconds": 0.736,
+    "log": "14_scripts.replication_demo.txt"
+  },
+  {
+    "command": "scripts.republish_demo",
+    "exit_code": 0,
+    "seconds": 1.087,
+    "log": "15_scripts.republish_demo.txt"
+  },
+  {
+    "command": "scripts.tls_nodes demo",
+    "exit_code": 0,
+    "seconds": 0.22,
+    "log": "16_scripts.tls_nodes.txt"
+  },
+  {
+    "command": "scripts.secure_dht_demo",
+    "exit_code": 0,
+    "seconds": 0.575,
+    "log": "17_scripts.secure_dht_demo.txt"
+  },
+  {
+    "command": "scripts.replay_demo",
+    "exit_code": 0,
+    "seconds": 0.303,
+    "log": "18_scripts.replay_demo.txt"
+  },
+  {
+    "command": "checks.limits",
+    "exit_code": 0,
+    "seconds": 0.246,
+    "log": "19_checks.limits.txt"
+  },
+  {
+    "command": "checks.capture_tls --exchange-only",
+    "exit_code": 0,
+    "seconds": 0.203,
+    "log": "20_checks.capture_tls.txt"
+  },
+  {
+    "command": "scripts.tunnel_model_demo",
+    "exit_code": 0,
+    "seconds": 0.123,
+    "log": "21_scripts.tunnel_model_demo.txt"
+  },
+  {
+    "command": "scripts.tunnel_network_demo",
+    "exit_code": 0,
+    "seconds": 0.361,
+    "log": "22_scripts.tunnel_network_demo.txt"
+  },
+  {
+    "command": "scripts.tunnel_relay_demo",
+    "exit_code": 0,
+    "seconds": 0.534,
+    "log": "23_scripts.tunnel_relay_demo.txt"
+  },
+  {
+    "command": "scripts.tunnel_recovery_demo",
+    "exit_code": 0,
+    "seconds": 1.574,
+    "log": "24_scripts.tunnel_recovery_demo.txt"
+  },
+  {
+    "command": "scripts.tunnel_dht_recovery_demo",
+    "exit_code": 0,
+    "seconds": 2.902,
+    "log": "25_scripts.tunnel_dht_recovery_demo.txt"
+  },
+  {
+    "command": "scripts.stage6_series_demo --schemes star ring --scenarios cold keeper seed relay --nodes 15 --runs 1 --output results/demo_3fef3b2e",
+    "exit_code": 0,
+    "seconds": 78.826,
+    "log": "26_scripts.stage6_series_demo.txt"
+  },
+  {
+    "command": "checks.live --auto",
+    "exit_code": 0,
+    "seconds": 10.737,
+    "log": "27_checks.live.txt"
+  },
+  {
+    "command": "checks.stage78",
+    "exit_code": 0,
+    "seconds": 0.242,
+    "log": "28_checks.stage78.txt"
+  },
+  {
+    "command": "checks.verify78",
+    "exit_code": 0,
+    "seconds": 0.211,
+    "log": "29_checks.verify78.txt"
+  },
+  {
+    "command": "checks.stage78",
+    "exit_code": 0,
+    "seconds": 0.224,
+    "log": "30_checks.stage78.txt"
+  },
+  {
+    "command": "checks.stats8",
+    "exit_code": 0,
+    "seconds": 0.239,
+    "log": "31_checks.stats8.txt"
+  },
+  {
+    "command": "checks.plot78",
+    "exit_code": 0,
+    "seconds": 1.145,
+    "log": "32_checks.plot78.txt"
+  }
+]

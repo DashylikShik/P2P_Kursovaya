@@ -1,0 +1,2 @@
+stage6_series_20261216_195709_796827 verified runs: 40 lookups: 300 PASS: 40
+Stage 8 OK | 16 metric rows | 300 lookups | 300 active messages

@@ -1,0 +1,16 @@
+2026-12-16 22:42:21,670 INFO Node N00 PID 18732 listening 127.0.0.1:59414
+2026-12-16 22:42:36,790 ERROR Control command failed
+Traceback (most recent call last):
+  File "C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\scripts\stage6_node_worker.py", line 154, in main
+    response = execute(node, request)
+  File "C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\scripts\stage6_node_worker.py", line 95, in execute
+    result = manager.send(message)
+  File "C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\tunnel_recovery.py", line 181, in send
+    self._replace(failed)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\tunnel_dht_recovery.py", line 153, in _replace
+    return super()._replace(failed)
+           ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\tunnel_recovery.py", line 148, in _replace
+    raise RecoveryError('no authenticated, reachable alternate relay available')
+tunnel_recovery.RecoveryError: no authenticated, reachable alternate relay available

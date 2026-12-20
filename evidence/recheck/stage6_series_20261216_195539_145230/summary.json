@@ -1,0 +1,28 @@
+{
+  "updated_utc": "2026-12-16T19:55:48.300126+00:00",
+  "finished": true,
+  "planned": 1,
+  "attempted": 1,
+  "successful": 1,
+  "note": "Every unsuccessful run remains in denominator; missing metric samples are excluded only from numerical summaries.",
+  "p95_definition": "nearest-rank; only with at least 20 measurements",
+  "convergence_time_warning": "cold_convergence_ms includes startup, bootstrap, and convergence rounds; experiment_elapsed_ms includes the full run and cleanup",
+  "active_tunnel_message_warning": "Each completed relay report contains 30 timed sends under phases.active_messages including local IPC and verified ACK.",
+  "aggregates": [
+    {
+      "scheme": "ring",
+      "scenario": "seed",
+      "attempted": 1,
+      "passed": 1,
+      "failed": 0,
+      "success_fraction": 1.0,
+      "measure": "experiment_elapsed_ms",
+      "observations": 1,
+      "min": 9058.338,
+      "max": 9058.338,
+      "median": 9058.338,
+      "mean": 9058.338,
+      "p95": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+1) A connects only to seed B and runs self-lookup:
+{
+  "seeds_connected": [
+    "02a49eaae76c"
+  ],
+  "seeds_failed": [],
+  "contacts_before": 0,
+  "contacts_after": 4,
+  "self_lookup_rpc": 4,
+  "self_lookup_iterations": 4,
+  "self_lookup_errors": []
+}
+2) Lookup E after join: found = True
+3) Manual refresh: 2 bucket(s); RPC = 8
+4) Periodic refresh completed: 1
+5) Full k-bucket: live/dead LRU contact network probes:
+    live oldest: True -> kept_old
+    dead oldest: False -> replaced
+
+SUCCESS: join, manual+periodic refresh, live/dead LRU PING.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\evidence\windows_stage2\dht_maintenance_20261216_214947_634999.json
+NOTE: Transport is NOT encrypted. This is not the final 12-node experiment.

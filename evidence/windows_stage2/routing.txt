@@ -1,0 +1,18 @@
+Contact  8: added
+Contact  9: added
+Contact 10: added
+Contact 11: needs_ping
+Contact  2: added
+Contact  4: added
+
+Buckets (oldest -> newest):
+  bucket[1]: [5002]
+  bucket[2]: [5004]
+  bucket[3]: [5008, 5009, 5010]
+
+Known contacts closest to target 3:
+  port 5002, XOR distance = 1
+  port 5004, XOR distance = 7
+  port 5010, XOR distance = 9
+
+Attention: this is a LOCAL routing table, not FIND_NODE over the network.

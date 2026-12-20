@@ -1,0 +1,56 @@
+test_banned_extra_field_rejected (test_dht_records.NodeRecordTests.test_banned_extra_field_rejected) ... ok
+test_capacity_limit (test_dht_records.NodeRecordTests.test_capacity_limit) ... ok
+test_duplicate_accepted_without_duplication (test_dht_records.NodeRecordTests.test_duplicate_accepted_without_duplication) ... ok
+test_expiration_removes_value_but_not_version_watermark (test_dht_records.NodeRecordTests.test_expiration_removes_value_but_not_version_watermark) ... ok
+test_expired_record_rejected (test_dht_records.NodeRecordTests.test_expired_record_rejected) ... ok
+test_future_timestamp_rejected (test_dht_records.NodeRecordTests.test_future_timestamp_rejected) ... ok
+test_get_returns_copy (test_dht_records.NodeRecordTests.test_get_returns_copy) ... ok
+test_higher_version_replaces_old (test_dht_records.NodeRecordTests.test_higher_version_replaces_old) ... ok
+test_invalid_address_rejected (test_dht_records.NodeRecordTests.test_invalid_address_rejected) ... ok
+test_invalid_ttl_rejected (test_dht_records.NodeRecordTests.test_invalid_ttl_rejected) ... ok
+test_reject_oversized_addresses (test_dht_records.NodeRecordTests.test_reject_oversized_addresses) ... ok
+test_rollback_rejected (test_dht_records.NodeRecordTests.test_rollback_rejected) ... ok
+test_same_version_conflict_rejected (test_dht_records.NodeRecordTests.test_same_version_conflict_rejected) ... ok
+test_signature_tamper_rejected (test_dht_records.NodeRecordTests.test_signature_tamper_rejected) ... ok
+test_valid_signed_record_and_key (test_dht_records.NodeRecordTests.test_valid_signed_record_and_key) ... ok
+test_wrong_node_id_rejected (test_dht_records.NodeRecordTests.test_wrong_node_id_rejected) ... ok
+test_wrong_public_key_rejected (test_dht_records.NodeRecordTests.test_wrong_public_key_rejected) ... ok
+test_invalid_record_in_server_request_is_not_saved (test_network_records.StoreAndLookupIntegrationTests.test_invalid_record_in_server_request_is_not_saved) ... ok
+test_keeper_failure_without_replication_loses_value (test_network_records.StoreAndLookupIntegrationTests.test_keeper_failure_without_replication_loses_value) ... ok
+test_lookup_local_store_avoids_network (test_network_records.StoreAndLookupIntegrationTests.test_lookup_local_store_avoids_network) ... ok
+test_lookup_missing_key_returns_failure (test_network_records.StoreAndLookupIntegrationTests.test_lookup_missing_key_returns_failure) ... ok
+test_multihop_find_value (test_network_records.StoreAndLookupIntegrationTests.test_multihop_find_value) ... ok
+test_remote_store_and_duplicate (test_network_records.StoreAndLookupIntegrationTests.test_remote_store_and_duplicate) ... ok
+test_remote_store_does_not_auto_replicate (test_network_records.StoreAndLookupIntegrationTests.test_remote_store_does_not_auto_replicate) ... ok
+test_remote_updates_and_rollback_blocked (test_network_records.StoreAndLookupIntegrationTests.test_remote_updates_and_rollback_blocked) ... ok
+test_rpc_message_types_registered (test_network_records.StoreAndLookupIntegrationTests.test_rpc_message_types_registered) ... ok
+test_storage_can_be_read_by_other_node (test_network_records.StoreAndLookupIntegrationTests.test_storage_can_be_read_by_other_node) ... ok
+test_tampered_record_is_rejected_at_sender (test_network_records.StoreAndLookupIntegrationTests.test_tampered_record_is_rejected_at_sender) ... ok
+test_valid_rpc_envelope_with_wrong_record_key_is_rejected_by_receiver (test_network_records.StoreAndLookupIntegrationTests.test_valid_rpc_envelope_with_wrong_record_key_is_rejected_by_receiver) ... ok
+test_newer_version_replaces_old_and_rollback_blocked (test_replication.ReplicationTests.test_newer_version_replaces_old_and_rollback_blocked) ... ok
+test_one_confirmation_not_enough (test_replication.ReplicationTests.test_one_confirmation_not_enough) ... ok
+test_reachable_excludes_stopped_peer (test_replication.ReplicationTests.test_reachable_excludes_stopped_peer) ... ok
+test_read_survives_one_holder_shutdown (test_replication.ReplicationTests.test_read_survives_one_holder_shutdown) ... ok
+test_repeated_put_returns_duplicate_and_still_three_acks (test_replication.ReplicationTests.test_repeated_put_returns_duplicate_and_still_three_acks) ... ok
+test_reports_rpc_and_no_duplicate_holders (test_replication.ReplicationTests.test_reports_rpc_and_no_duplicate_holders) ... ok
+test_requires_three_reachable_holders_even_with_two_acks (test_replication.ReplicationTests.test_requires_three_reachable_holders_even_with_two_acks) ... ok
+test_signature_rejected_before_any_discovery (test_replication.ReplicationTests.test_signature_rejected_before_any_discovery) ... ok
+test_three_nearest_live_keep_record_and_one_does_not (test_replication.ReplicationTests.test_three_nearest_live_keep_record_and_one_does_not) ... ok
+test_two_confirmations_suffice_if_third_store_fails (test_replication.ReplicationTests.test_two_confirmations_suffice_if_third_store_fails) ... ok
+test_background_republish_increases_sequence (test_record_publisher.RepublishTests.test_background_republish_increases_sequence) ... ok
+test_failed_publish_retries_identical_record (test_record_publisher.RepublishTests.test_failed_publish_retries_identical_record) ... ok
+test_history_does_not_contain_private_key (test_record_publisher.RepublishTests.test_history_does_not_contain_private_key) ... ok
+test_initial_publish_places_three_and_increments_version (test_record_publisher.RepublishTests.test_initial_publish_places_three_and_increments_version) ... ok
+test_local_expiry_and_fresh_owner_signature_with_simulated_time (test_record_publisher.RepublishTests.test_local_expiry_and_fresh_owner_signature_with_simulated_time) ... ok
+test_publisher_only_works_on_running_node (test_record_publisher.RepublishTests.test_publisher_only_works_on_running_node) ... ok
+test_remote_nonholder_reads_after_one_keeper_fails (test_record_publisher.RepublishTests.test_remote_nonholder_reads_after_one_keeper_fails) ... ok
+test_republish_interval_restriction (test_record_publisher.RepublishTests.test_republish_interval_restriction) ... ok
+test_republish_sequence_and_ttl_validation (test_record_publisher.RepublishTests.test_republish_sequence_and_ttl_validation) ... ok
+test_sequence_state_rejects_wrong_identity (test_record_publisher.RepublishTests.test_sequence_state_rejects_wrong_identity) ... ok
+test_sequence_state_survives_publisher_restart (test_record_publisher.RepublishTests.test_sequence_state_survives_publisher_restart) ... ok
+test_stop_without_start_and_restart (test_record_publisher.RepublishTests.test_stop_without_start_and_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 4.795s
+
+OK

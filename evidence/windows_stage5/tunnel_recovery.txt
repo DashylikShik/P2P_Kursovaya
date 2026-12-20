@@ -1,0 +1,18 @@
+1) Initial mTLS tunnel: A -> B -> C -> D
+   Tunnel state: ACTIVE
+   Initial delivery ACK verified: True
+2) Stop relay B (simulated failure)
+   Recovery triggered automatically: True
+   Replacement path: A -> E -> C -> D
+   Fresh tunnel_id: True
+   New tunnel state: ACTIVE
+   Destination D got second message: True
+   Relay E/C hold plaintext: False
+   Encrypted ACK verified: True
+   Recovery and delivery elapsed_ms: 1077.548
+3) Close replacement tunnel using signed DESTROY
+   Replacement reservations cleared: True
+   Old tunnel may remain on surviving relays until TTL: True
+SUCCESS: automatic TLS relay replacement and E2E delivery.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\results\tunnel_recovery_20261216_222451_328053.json
+NOTE: one-host N=5 pilot; no automatic DHT route discovery or exactly-once delivery guarantee.

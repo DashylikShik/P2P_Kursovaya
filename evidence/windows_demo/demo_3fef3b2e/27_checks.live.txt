@@ -1,0 +1,48 @@
+Запуск. Журналы: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\live_95bce578
+READY 15 | ring | mTLS 1.3 | k = 3 | ALPHA = 3 | 5.05 s
+N00 f31b627a2942705780ec7f6c3c8f7362bf20a98e4bc78d17170142610099a7a0
+Команды стенда. Имена N00…N14 или полные NodeID. Числа задаются отдельно.
+  nodes | table | find auto | find N08 | find missing
+  store target или store N03 [TTL] [R] | get [ключ] | lose [число] | stop N08
+  open [N01 N02] | send фраза | capture фраза | replay | fail 1 новая фраза
+  tune ALPHA TIMEOUT | add | raw | close | help | exit
+  Показ по шагам: table, find auto, store target, lose, open, send Привет, replay,
+  fail 1 Снова на связи. Введите каждую команду отдельно.
+P2P> table
+N00 contacts = 4 buckets = {'253': ['cb1cbcc2600e'], '255': ['63bb740b1e13', '026f68b3949c', '31e9ade2ff9f']}
+Нет в таблице: ['N04', 'N05', 'N06', 'N07', 'N08', 'N09', 'N10', 'N11', 'N12', 'N13']
+P2P> find auto
+target N04 5d97b639ddba10ad32ffa5391a9395b6c9197890262b6360fb2b21b2a4d29c1b known_before = False
+{'target': '5d97b639ddba10ad32ffa5391a9395b6c9197890262b6360fb2b21b2a4d29c1b', 'found': True, 'result_host': '127.0.0.1', 'result_port': 59821, 'iterations': 2, 'rpc_count': 6, 'errors': [], 'queried_by_round': [['63bb740b1e13', '026f68b3949c', '31e9ade2ff9f'], ['5d97b639ddba', '4bd32b963a51', '40fe525cc6e3']], 'elapsed_ms': 118.083}
+P2P> store target
+STORE N04 key = 36fdcb6ef062d73be63a7c64197072f4bf2ff11d668a05416e6c78946bce0639 TTL = 240 version = 1
+holders = ['N02', 'N13', 'N08'] ACK = 3 / 3 success = True
+P2P> lose
+STOP N02 PID 21628
+FIND_VALUE N00 found = True RPC = 6 version = 1
+P2P> open
+ACTIVE N00 → N01 → N03 → N04 f9dbb538-c278-442b-9d3f-9aa11b4ed8de | порт первого посредника 59818
+P2P> send Сеть передаёт сообщение
+ACTIVE N00 → N01 → N03 → N04 tunnel_id = f9dbb538-c278-442b-9d3f-9aa11b4ed8de
+message_id = 0119a7a79547497cb7e7badced28cd36 ACK = True | SHA256 совпал | сообщений у адресата: 1
+Контроль с проверкой журналов, мс: 110.19
+P2P> replay
+replay rejected + 1 delivery unchanged = True
+P2P> fail 1 Сеть передаёт сообщение 2
+Было ACTIVE: N00 → N01 → N03 → N04
+STOP N01 PID 7672
+ACTIVE N00 → N13 → N03 → N04 tunnel_id = f81cd9a0-b491-4caa-9a22-d0f1c8842a6f
+message_id = f259da3deb3d4b518839052db6bab60f ACK = True | SHA256 совпал | сообщений у адресата: 1
+DHT recovery RPC = 1
+Контроль с проверкой журналов, мс: 1690.1
+События: ['DELIVERY_CONFIRMED', 'PROBE_FAILED', 'PRE_SEND_FAILURE', 'DHT_DISCOVERY', 'OLD_ROUTE_RETIRED_LOCALLY', 'REROUTED', 'DELIVERY_CONFIRMED']
+fresh tunnel = True
+P2P> raw
+C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\live_95bce578\measurements.csv
+tunnel_id,message_id,route,ack_verified,recovery_count,worker_ms
+f9dbb538-c278-442b-9d3f-9aa11b4ed8de,0119a7a79547497cb7e7badced28cd36,N00-N01-N03-N04,True,0,103.7512000038987
+f81cd9a0-b491-4caa-9a22-d0f1c8842a6f,f259da3deb3d4b518839052db6bab60f,N00-N13-N03-N04,True,1,1682.639200007543
+
+P2P> close
+{'closed': True}
+LIVE PASS

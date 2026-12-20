@@ -1,0 +1,39 @@
+test_failure_validation (test_stage6_failure_lab.Stage6FailureTests.test_failure_validation) ... ok
+test_invalid_scale_rejected (test_stage6_failure_lab.Stage6FailureTests.test_invalid_scale_rejected) ... ok
+test_no_unknown_target_fails_explicitly (test_stage6_failure_lab.Stage6FailureTests.test_no_unknown_target_fails_explicitly) ... ok
+test_reader_is_not_replica_or_failed (test_stage6_failure_lab.Stage6FailureTests.test_reader_is_not_replica_or_failed) ... ok
+test_reader_without_candidate_rejected (test_stage6_failure_lab.Stage6FailureTests.test_reader_without_candidate_rejected) ... ok
+test_seed_roles (test_stage6_failure_lab.Stage6FailureTests.test_seed_roles) ... ok
+test_unknown_scheme_rejected (test_stage6_failure_lab.Stage6FailureTests.test_unknown_scheme_rejected) ... ok
+test_unknown_target_excludes_dead_and_known (test_stage6_failure_lab.Stage6FailureTests.test_unknown_target_excludes_dead_and_known) ... ok
+test_independent_os_processes_tls_join_and_lookup (test_stage6_process_lab.Stage6ProcessTests.test_independent_os_processes_tls_join_and_lookup) ... ok
+test_minimum_30_lookups (test_stage6_process_lab.Stage6ProcessTests.test_minimum_30_lookups) ... ok
+test_requires_scale (test_stage6_process_lab.Stage6ProcessTests.test_requires_scale) ... ok
+test_scheme_rejected (test_stage6_process_lab.Stage6ProcessTests.test_scheme_rejected) ... ok
+test_separate_keys_and_ports (test_stage6_process_lab.Stage6ProcessTests.test_separate_keys_and_ports) ... ok
+test_timeout_limit (test_stage6_process_lab.Stage6ProcessTests.test_timeout_limit) ... ok
+test_two_bootstrap_graphs (test_stage6_process_lab.Stage6ProcessTests.test_two_bootstrap_graphs) ... ok
+test_invalid_route_indices (test_stage6_relay_process_lab.Stage6RelayTests.test_invalid_route_indices) ... ok
+test_real_four_process_tls_tunnel_and_ack (test_stage6_relay_process_lab.Stage6RelayTests.test_real_four_process_tls_tunnel_and_ack) ... ok
+test_route_names_maps_real_keys (test_stage6_relay_process_lab.Stage6RelayTests.test_route_names_maps_real_keys) ... ok
+test_validate_replacement_accepts_unique_backup (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_accepts_unique_backup) ... ok
+test_validate_replacement_rejects_dead_relay (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_dead_relay) ... ok
+test_validate_replacement_rejects_destination_change (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_destination_change) ... ok
+test_validate_replacement_rejects_duplicate_relay (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_duplicate_relay) ... ok
+test_validate_replacement_rejects_short_routes (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_short_routes) ... ok
+test_cold_convergence_timing (test_stage6_series_lab.Stage6SeriesTests.test_cold_convergence_timing) ... ok
+test_csv_and_json_created (test_stage6_series_lab.Stage6SeriesTests.test_csv_and_json_created) ... ok
+test_duplicate_scheme_rejected (test_stage6_series_lab.Stage6SeriesTests.test_duplicate_scheme_rejected) ... ok
+test_failed_trials_in_denominator (test_stage6_series_lab.Stage6SeriesTests.test_failed_trials_in_denominator) ... ok
+test_invalid_run_count (test_stage6_series_lab.Stage6SeriesTests.test_invalid_run_count) ... ok
+test_keeper_replication_detail (test_stage6_series_lab.Stage6SeriesTests.test_keeper_replication_detail) ... ok
+test_missing_data_not_marked_success (test_stage6_series_lab.Stage6SeriesTests.test_missing_data_not_marked_success) ... ok
+test_p95_minimum_20 (test_stage6_series_lab.Stage6SeriesTests.test_p95_minimum_20) ... ok
+test_plan_paired_seeds (test_stage6_series_lab.Stage6SeriesTests.test_plan_paired_seeds) ... ok
+test_raw_lookup_roundtrip (test_stage6_series_lab.Stage6SeriesTests.test_raw_lookup_roundtrip) ... ok
+test_recovery_metric_not_tunnel_latency (test_stage6_series_lab.Stage6SeriesTests.test_recovery_metric_not_tunnel_latency) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.864s
+
+OK

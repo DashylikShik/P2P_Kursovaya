@@ -1,0 +1,59 @@
+Node A: 127.0.0.1:53000, NodeID=f5006aec3494...
+Node B: 127.0.0.1:53001, NodeID=258031ec6205...
+Node C: 127.0.0.1:53002, NodeID=4ca4500dad5c...
+Node D: 127.0.0.1:53003, NodeID=ac1e5f6d9c83...
+Node E: 127.0.0.1:53004, NodeID=be60a2db061a...
+
+Bootstrap: A -> B -> C -> D -> E
+A routing table BEFORE: {255: ['258031ec6205']}
+
+FIND_NODE: A searches for D (D was absent from A routing table)
+{
+  "target": "ac1e5f6d9c83b660202bec836e7f46501536f8205d42886a9f45e6490fdca7f2",
+  "found": true,
+  "result_host": "127.0.0.1",
+  "result_port": 53003,
+  "iterations": 3,
+  "rpc_count": 3,
+  "errors": [],
+  "queried_by_round": [
+    [
+      "258031ec6205"
+    ],
+    [
+      "4ca4500dad5c"
+    ],
+    [
+      "ac1e5f6d9c83"
+    ]
+  ],
+  "elapsed_ms": 46.939
+}
+
+Stopping B (seed) and searching E via other known contacts...
+{
+  "target": "be60a2db061a808782ecfb5222ce8d20f695d9814ea8d2ef5abb63a452e366a1",
+  "found": true,
+  "result_host": "127.0.0.1",
+  "result_port": 53004,
+  "iterations": 2,
+  "rpc_count": 4,
+  "errors": [
+    "258031ec6205: TimeoutError: timed out"
+  ],
+  "queried_by_round": [
+    [
+      "ac1e5f6d9c83",
+      "258031ec6205",
+      "4ca4500dad5c"
+    ],
+    [
+      "be60a2db061a"
+    ]
+  ],
+  "elapsed_ms": 1529.636
+}
+
+SUCCESS: live network FIND_NODE, seed failure recovery.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\dht_pilot_20261217_173109_239015.json
+NOTE: This is Stage 2. Transport is NOT encrypted yet.

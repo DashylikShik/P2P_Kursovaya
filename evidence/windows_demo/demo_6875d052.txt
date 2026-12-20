@@ -1,0 +1,790 @@
+.>demo.cmd A
+Журнал: .\results\demo_6875d052
+
+=== Основные тесты и проверки стенда ===
+py -m unittest discover -s tests -p test_*.py -v
+test_rejects_bad_config (test_bootstrap_compare.ConfigTests.test_rejects_bad_config) ... ok
+test_ring_configuration (test_bootstrap_compare.ConfigTests.test_ring_configuration) ... ok
+test_star_configuration (test_bootstrap_compare.ConfigTests.test_star_configuration) ... ok
+test_stats_no_fabricated_quantiles (test_bootstrap_compare.ConfigTests.test_stats_no_fabricated_quantiles) ... ok
+test_star_and_ring_same_targets (test_bootstrap_compare.NetworkCompareTests.test_star_and_ring_same_targets) ... ok
+test_bad_refresh_configuration_rejected (test_dht_maintenance.MaintenanceIntegrationTests.test_bad_refresh_configuration_rejected) ... ok
+test_join_discovers_more_than_seed (test_dht_maintenance.MaintenanceIntegrationTests.test_join_discovers_more_than_seed) ... ok
+test_join_rejects_no_seeds (test_dht_maintenance.MaintenanceIntegrationTests.test_join_rejects_no_seeds) ... ok
+test_join_reports_bad_seed_but_uses_good_one (test_dht_maintenance.MaintenanceIntegrationTests.test_join_reports_bad_seed_but_uses_good_one) ... ok
+test_periodic_refresh_can_start_and_stop (test_dht_maintenance.MaintenanceIntegrationTests.test_periodic_refresh_can_start_and_stop) ... ok
+test_refresh_targets_belong_to_visited_buckets (test_dht_maintenance.MaintenanceIntegrationTests.test_refresh_targets_belong_to_visited_buckets) ... ok
+test_dead_oldest_replaced_after_network_timeout (test_dht_maintenance.RealPingReplacementTests.test_dead_oldest_replaced_after_network_timeout) ... ok
+test_live_oldest_stays_new_contact_rejected (test_dht_maintenance.RealPingReplacementTests.test_live_oldest_stays_new_contact_rejected) ... ok
+test_bootstrap_learns_only_seed (test_dht_network.FiveNodeIntegrationTests.test_bootstrap_learns_only_seed) ... ok
+test_each_node_keeps_bounded_buckets (test_dht_network.FiveNodeIntegrationTests.test_each_node_keeps_bounded_buckets) ... ok
+test_find_node_over_intermediates (test_dht_network.FiveNodeIntegrationTests.test_find_node_over_intermediates) ... ok
+test_invalid_signed_ping_does_not_change_table (test_dht_network.FiveNodeIntegrationTests.test_invalid_signed_ping_does_not_change_table) ... ok
+test_seed_disappears_but_search_still_succeeds (test_dht_network.FiveNodeIntegrationTests.test_seed_disappears_but_search_still_succeeds) ... ok
+test_advertised_contact_needs_matching_public_key (test_dht_network.RpcSigningTests.test_advertised_contact_needs_matching_public_key) ... ok
+test_bad_signature_does_not_verify (test_dht_network.RpcSigningTests.test_bad_signature_does_not_verify) ... ok
+test_node_id_spoofing_rejected (test_dht_network.RpcSigningTests.test_node_id_spoofing_rejected) ... ok
+test_signed_rpc_and_node_id_are_valid (test_dht_network.RpcSigningTests.test_signed_rpc_and_node_id_are_valid) ... ok
+test_tampered_body_rejected (test_dht_network.RpcSigningTests.test_tampered_body_rejected) ... ok
+test_wrong_expected_identity_rejected (test_dht_network.RpcSigningTests.test_wrong_expected_identity_rejected) ... ok
+test_wrong_request_id_rejected (test_dht_network.RpcSigningTests.test_wrong_request_id_rejected) ... ok
+test_banned_extra_field_rejected (test_dht_records.NodeRecordTests.test_banned_extra_field_rejected) ... ok
+test_capacity_limit (test_dht_records.NodeRecordTests.test_capacity_limit) ... ok
+test_duplicate_accepted_without_duplication (test_dht_records.NodeRecordTests.test_duplicate_accepted_without_duplication) ... ok
+test_expiration_removes_value_but_not_version_watermark (test_dht_records.NodeRecordTests.test_expiration_removes_value_but_not_version_watermark) ... ok
+test_expired_record_rejected (test_dht_records.NodeRecordTests.test_expired_record_rejected) ... ok
+test_future_timestamp_rejected (test_dht_records.NodeRecordTests.test_future_timestamp_rejected) ... ok
+test_get_returns_copy (test_dht_records.NodeRecordTests.test_get_returns_copy) ... ok
+test_higher_version_replaces_old (test_dht_records.NodeRecordTests.test_higher_version_replaces_old) ... ok
+test_invalid_address_rejected (test_dht_records.NodeRecordTests.test_invalid_address_rejected) ... ok
+test_invalid_ttl_rejected (test_dht_records.NodeRecordTests.test_invalid_ttl_rejected) ... ok
+test_reject_oversized_addresses (test_dht_records.NodeRecordTests.test_reject_oversized_addresses) ... ok
+test_rollback_rejected (test_dht_records.NodeRecordTests.test_rollback_rejected) ... ok
+test_same_version_conflict_rejected (test_dht_records.NodeRecordTests.test_same_version_conflict_rejected) ... ok
+test_signature_tamper_rejected (test_dht_records.NodeRecordTests.test_signature_tamper_rejected) ... ok
+test_valid_signed_record_and_key (test_dht_records.NodeRecordTests.test_valid_signed_record_and_key) ... ok
+test_wrong_node_id_rejected (test_dht_records.NodeRecordTests.test_wrong_node_id_rejected) ... ok
+test_wrong_public_key_rejected (test_dht_records.NodeRecordTests.test_wrong_public_key_rejected) ... ok
+test_corrupted_file_is_not_silently_replaced (test_identity.IdentityTests.test_corrupted_file_is_not_silently_replaced) ... ok
+test_different_state_dirs_different_identities (test_identity.IdentityTests.test_different_state_dirs_different_identities) ... ok
+test_id_matches_sha256_raw_public_key (test_identity.IdentityTests.test_id_matches_sha256_raw_public_key) ... ok
+test_identity_persists_after_restart (test_identity.IdentityTests.test_identity_persists_after_restart) ... ok
+test_identity_repr_does_not_expose_private_pem (test_identity.IdentityTests.test_identity_repr_does_not_expose_private_pem) ... ok
+test_known_public_key_vector (test_identity.IdentityTests.test_known_public_key_vector) ... ok
+test_other_key_algorithm_rejected (test_identity.IdentityTests.test_other_key_algorithm_rejected) ... ok
+test_rejects_bad_public_key_length (test_identity.IdentityTests.test_rejects_bad_public_key_length) ... ok
+test_rejects_claimed_node_id_with_wrong_key (test_identity.IdentityTests.test_rejects_claimed_node_id_with_wrong_key) ... ok
+test_signature_rejected_with_wrong_public_key (test_identity.IdentityTests.test_signature_rejected_with_wrong_public_key) ... ok
+test_signature_valid_and_tampered_payload_rejected (test_identity.IdentityTests.test_signature_valid_and_tampered_payload_rejected) ... ok
+test_bootstrap_graph_is_only_single_pinned_seed (test_large_scale_experiment.LargeScaleContractTests.test_bootstrap_graph_is_only_single_pinned_seed) ... ok
+test_deterministic_unknown_samples_never_invent_success (test_large_scale_experiment.LargeScaleContractTests.test_deterministic_unknown_samples_never_invent_success) ... ok
+test_fraction_non_full_uses_actual_routing_sizes (test_large_scale_experiment.LargeScaleContractTests.test_fraction_non_full_uses_actual_routing_sizes) ... ok
+test_known_target_cannot_count_as_unknown (test_large_scale_experiment.LargeScaleContractTests.test_known_target_cannot_count_as_unknown) ... ok
+test_minimum_unknown_target_count (test_large_scale_experiment.LargeScaleContractTests.test_minimum_unknown_target_count) ... ok
+test_reject_invalid_scheme_timeout (test_large_scale_experiment.LargeScaleContractTests.test_reject_invalid_scheme_timeout) ... ok
+test_report_has_json_and_machine_readable_csv_without_secrets (test_large_scale_experiment.LargeScaleContractTests.test_report_has_json_and_machine_readable_csv_without_secrets) ... ok
+test_required_node_bounds (test_large_scale_experiment.LargeScaleContractTests.test_required_node_bounds) ... ok
+test_seed_failure_reset_is_idempotent (test_large_scale_experiment.LargeScaleContractTests.test_seed_failure_reset_is_idempotent) ... ok
+test_seed_failure_reset_restores_only_stopped_services (test_large_scale_experiment.LargeScaleContractTests.test_seed_failure_reset_restores_only_stopped_services) ... ok
+test_invalid_record_in_server_request_is_not_saved (test_network_records.StoreAndLookupIntegrationTests.test_invalid_record_in_server_request_is_not_saved) ... ok
+test_keeper_failure_without_replication_loses_value (test_network_records.StoreAndLookupIntegrationTests.test_keeper_failure_without_replication_loses_value) ... ok
+test_lookup_local_store_avoids_network (test_network_records.StoreAndLookupIntegrationTests.test_lookup_local_store_avoids_network) ... ok
+test_lookup_missing_key_returns_failure (test_network_records.StoreAndLookupIntegrationTests.test_lookup_missing_key_returns_failure) ... ok
+test_multihop_find_value (test_network_records.StoreAndLookupIntegrationTests.test_multihop_find_value) ... ok
+test_remote_store_and_duplicate (test_network_records.StoreAndLookupIntegrationTests.test_remote_store_and_duplicate) ... ok
+test_remote_store_does_not_auto_replicate (test_network_records.StoreAndLookupIntegrationTests.test_remote_store_does_not_auto_replicate) ... ok
+test_remote_updates_and_rollback_blocked (test_network_records.StoreAndLookupIntegrationTests.test_remote_updates_and_rollback_blocked) ... ok
+test_rpc_message_types_registered (test_network_records.StoreAndLookupIntegrationTests.test_rpc_message_types_registered) ... ok
+test_storage_can_be_read_by_other_node (test_network_records.StoreAndLookupIntegrationTests.test_storage_can_be_read_by_other_node) ... ok
+test_tampered_record_is_rejected_at_sender (test_network_records.StoreAndLookupIntegrationTests.test_tampered_record_is_rejected_at_sender) ... ok
+test_valid_rpc_envelope_with_wrong_record_key_is_rejected_by_receiver (test_network_records.StoreAndLookupIntegrationTests.test_valid_rpc_envelope_with_wrong_record_key_is_rejected_by_receiver) ... ok
+test_100_frames_with_random_splits_and_coalescing (test_protocol.ProtocolTests.test_100_frames_with_random_splits_and_coalescing) ... ok
+test_header_is_24_bytes (test_protocol.ProtocolTests.test_header_is_24_bytes) ... ok
+test_rejects_bad_json (test_protocol.ProtocolTests.test_rejects_bad_json) ... ok
+test_rejects_oversized_outgoing_payload (test_protocol.ProtocolTests.test_rejects_oversized_outgoing_payload) ... ok
+test_rejects_oversized_payload_before_reading_it (test_protocol.ProtocolTests.test_rejects_oversized_payload_before_reading_it) ... ok
+test_rejects_partial_header (test_protocol.ProtocolTests.test_rejects_partial_header) ... ok
+test_rejects_partial_payload (test_protocol.ProtocolTests.test_rejects_partial_payload) ... ok
+test_rejects_unknown_type (test_protocol.ProtocolTests.test_rejects_unknown_type) ... ok
+test_rejects_wrong_version (test_protocol.ProtocolTests.test_rejects_wrong_version) ... ok
+test_request_id_correspondence (test_protocol.ProtocolTests.test_request_id_correspondence) ... ok
+test_background_republish_increases_sequence (test_record_publisher.RepublishTests.test_background_republish_increases_sequence) ... ok
+test_failed_publish_retries_identical_record (test_record_publisher.RepublishTests.test_failed_publish_retries_identical_record) ... ok
+test_history_does_not_contain_private_key (test_record_publisher.RepublishTests.test_history_does_not_contain_private_key) ... ok
+test_initial_publish_places_three_and_increments_version (test_record_publisher.RepublishTests.test_initial_publish_places_three_and_increments_version) ... ok
+test_local_expiry_and_fresh_owner_signature_with_simulated_time (test_record_publisher.RepublishTests.test_local_expiry_and_fresh_owner_signature_with_simulated_time) ... ok
+test_publisher_only_works_on_running_node (test_record_publisher.RepublishTests.test_publisher_only_works_on_running_node) ... ok
+test_remote_nonholder_reads_after_one_keeper_fails (test_record_publisher.RepublishTests.test_remote_nonholder_reads_after_one_keeper_fails) ... ok
+test_republish_interval_restriction (test_record_publisher.RepublishTests.test_republish_interval_restriction) ... ok
+test_republish_sequence_and_ttl_validation (test_record_publisher.RepublishTests.test_republish_sequence_and_ttl_validation) ... ok
+test_sequence_state_rejects_wrong_identity (test_record_publisher.RepublishTests.test_sequence_state_rejects_wrong_identity) ... ok
+test_sequence_state_survives_publisher_restart (test_record_publisher.RepublishTests.test_sequence_state_survives_publisher_restart) ... ok
+test_stop_without_start_and_restart (test_record_publisher.RepublishTests.test_stop_without_start_and_restart) ... ok
+test_missing_replay_metadata_in_tls_is_rejected (test_replay_tls.AuthenticatedReplayTests.test_missing_replay_metadata_in_tls_is_rejected) ... ok
+test_replay_from_new_tls_session_is_rejected (test_replay_tls.AuthenticatedReplayTests.test_replay_from_new_tls_session_is_rejected) ... ok
+test_replay_same_tls_session_does_not_run_twice (test_replay_tls.AuthenticatedReplayTests.test_replay_same_tls_session_does_not_run_twice) ... ok
+test_response_wrong_message_id_rejected (test_replay_tls.AuthenticatedReplayTests.test_response_wrong_message_id_rejected) ... ok
+test_same_message_id_different_signed_session_is_rejected (test_replay_tls.AuthenticatedReplayTests.test_same_message_id_different_signed_session_is_rejected) ... ok
+test_signed_store_replayed_is_not_executed_twice (test_replay_tls.AuthenticatedReplayTests.test_signed_store_replayed_is_not_executed_twice) ... ok
+test_tampering_replay_field_breaks_signature (test_replay_tls.AuthenticatedReplayTests.test_tampering_replay_field_breaks_signature) ... ok
+test_two_different_messages_in_same_tls_session (test_replay_tls.AuthenticatedReplayTests.test_two_different_messages_in_same_tls_session) ... ok
+test_duplicate_same_or_different_sessions (test_replay_tls.GuardUnitTests.test_duplicate_same_or_different_sessions) ... ok
+test_expiration_is_explicit_limitation (test_replay_tls.GuardUnitTests.test_expiration_is_explicit_limitation) ... ok
+test_full_guard_fails_closed (test_replay_tls.GuardUnitTests.test_full_guard_fails_closed) ... ok
+test_invalid_field_sizes_rejected (test_replay_tls.GuardUnitTests.test_invalid_field_sizes_rejected) ... ok
+test_same_message_id_from_different_sender_is_allowed (test_replay_tls.GuardUnitTests.test_same_message_id_from_different_sender_is_allowed) ... ok
+test_newer_version_replaces_old_and_rollback_blocked (test_replication.ReplicationTests.test_newer_version_replaces_old_and_rollback_blocked) ... ok
+test_one_confirmation_not_enough (test_replication.ReplicationTests.test_one_confirmation_not_enough) ... ok
+test_reachable_excludes_stopped_peer (test_replication.ReplicationTests.test_reachable_excludes_stopped_peer) ... ok
+test_read_survives_one_holder_shutdown (test_replication.ReplicationTests.test_read_survives_one_holder_shutdown) ... ok
+test_repeated_put_returns_duplicate_and_still_three_acks (test_replication.ReplicationTests.test_repeated_put_returns_duplicate_and_still_three_acks) ... ok
+test_reports_rpc_and_no_duplicate_holders (test_replication.ReplicationTests.test_reports_rpc_and_no_duplicate_holders) ... ok
+test_requires_three_reachable_holders_even_with_two_acks (test_replication.ReplicationTests.test_requires_three_reachable_holders_even_with_two_acks) ... ok
+test_signature_rejected_before_any_discovery (test_replication.ReplicationTests.test_signature_rejected_before_any_discovery) ... ok
+test_three_nearest_live_keep_record_and_one_does_not (test_replication.ReplicationTests.test_three_nearest_live_keep_record_and_one_does_not) ... ok
+test_two_confirmations_suffice_if_third_store_fails (test_replication.ReplicationTests.test_two_confirmations_suffice_if_third_store_fails) ... ok
+test_absent_destination_blocks_create (test_review.ReviewTests.test_absent_destination_blocks_create) ... ok
+test_explicit_destination (test_review.ReviewTests.test_explicit_destination) ... ok
+test_private_lan (test_review.ReviewTests.test_private_lan) ... ok
+test_alive_lru_contact_kept_and_moved_to_back (test_routing.RoutingTests.test_alive_lru_contact_kept_and_moved_to_back) ... ok
+test_bucket_capacity_and_no_eviction_without_ping (test_routing.RoutingTests.test_bucket_capacity_and_no_eviction_without_ping) ... ok
+test_bucket_index (test_routing.RoutingTests.test_bucket_index) ... ok
+test_buckets_are_independent (test_routing.RoutingTests.test_buckets_are_independent) ... ok
+test_closest_known_contacts (test_routing.RoutingTests.test_closest_known_contacts) ... ok
+test_dead_lru_contact_replaced (test_routing.RoutingTests.test_dead_lru_contact_replaced) ... ok
+test_duplicate_refreshes_and_updates_address (test_routing.RoutingTests.test_duplicate_refreshes_and_updates_address) ... ok
+test_ignore_own_id_and_invalid_ids (test_routing.RoutingTests.test_ignore_own_id_and_invalid_ids) ... ok
+test_xor_distance (test_routing.RoutingTests.test_xor_distance) ... ok
+test_clean_eof_distinct_from_truncation (test_stage1_config.StageOne.test_clean_eof_distinct_from_truncation) ... ok
+test_config_ports (test_stage1_config.StageOne.test_config_ports) ... ok
+test_flags (test_stage1_config.StageOne.test_flags) ... ok
+test_rejects_invalid_configs (test_stage1_config.StageOne.test_rejects_invalid_configs) ... ok
+test_timeout (test_stage1_config.StageOne.test_timeout) ... ok
+test_failure_validation (test_stage6_failure_lab.Stage6FailureTests.test_failure_validation) ... ok
+test_invalid_scale_rejected (test_stage6_failure_lab.Stage6FailureTests.test_invalid_scale_rejected) ... ok
+test_no_unknown_target_fails_explicitly (test_stage6_failure_lab.Stage6FailureTests.test_no_unknown_target_fails_explicitly) ... ok
+test_reader_is_not_replica_or_failed (test_stage6_failure_lab.Stage6FailureTests.test_reader_is_not_replica_or_failed) ... ok
+test_reader_without_candidate_rejected (test_stage6_failure_lab.Stage6FailureTests.test_reader_without_candidate_rejected) ... ok
+test_seed_roles (test_stage6_failure_lab.Stage6FailureTests.test_seed_roles) ... ok
+test_unknown_scheme_rejected (test_stage6_failure_lab.Stage6FailureTests.test_unknown_scheme_rejected) ... ok
+test_unknown_target_excludes_dead_and_known (test_stage6_failure_lab.Stage6FailureTests.test_unknown_target_excludes_dead_and_known) ... ok
+test_independent_os_processes_tls_join_and_lookup (test_stage6_process_lab.Stage6ProcessTests.test_independent_os_processes_tls_join_and_lookup) ... ok
+test_minimum_30_lookups (test_stage6_process_lab.Stage6ProcessTests.test_minimum_30_lookups) ... ok
+test_requires_scale (test_stage6_process_lab.Stage6ProcessTests.test_requires_scale) ... ok
+test_scheme_rejected (test_stage6_process_lab.Stage6ProcessTests.test_scheme_rejected) ... ok
+test_separate_keys_and_ports (test_stage6_process_lab.Stage6ProcessTests.test_separate_keys_and_ports) ... ok
+test_timeout_limit (test_stage6_process_lab.Stage6ProcessTests.test_timeout_limit) ... ok
+test_two_bootstrap_graphs (test_stage6_process_lab.Stage6ProcessTests.test_two_bootstrap_graphs) ... ok
+test_discovery_limit_still_applies (test_stage6_regression.RecoveryRegression.test_discovery_limit_still_applies) ... ok
+test_round_cap (test_stage6_regression.RecoveryRegression.test_round_cap) ... ok
+test_timeout_then_success_keeps_trace (test_stage6_regression.RecoveryRegression.test_timeout_then_success_keeps_trace) ... ok
+test_two_timeouts_stop (test_stage6_regression.RecoveryRegression.test_two_timeouts_stop) ... ok
+test_unavailable_first_candidate (test_stage6_regression.RecoveryRegression.test_unavailable_first_candidate) ... ok
+test_validation_error_no_retry (test_stage6_regression.RecoveryRegression.test_validation_error_no_retry) ... ok
+test_invalid_route_indices (test_stage6_relay_process_lab.Stage6RelayTests.test_invalid_route_indices) ... ok
+test_real_four_process_tls_tunnel_and_ack (test_stage6_relay_process_lab.Stage6RelayTests.test_real_four_process_tls_tunnel_and_ack) ... ok
+test_route_names_maps_real_keys (test_stage6_relay_process_lab.Stage6RelayTests.test_route_names_maps_real_keys) ... ok
+test_validate_replacement_accepts_unique_backup (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_accepts_unique_backup) ... ok
+test_validate_replacement_rejects_dead_relay (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_dead_relay) ... ok
+test_validate_replacement_rejects_destination_change (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_destination_change) ... ok
+test_validate_replacement_rejects_duplicate_relay (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_duplicate_relay) ... ok
+test_validate_replacement_rejects_short_routes (test_stage6_relay_process_lab.Stage6RelayTests.test_validate_replacement_rejects_short_routes) ... ok
+test_cold_convergence_timing (test_stage6_series_lab.Stage6SeriesTests.test_cold_convergence_timing) ... ok
+test_csv_and_json_created (test_stage6_series_lab.Stage6SeriesTests.test_csv_and_json_created) ... ok
+test_duplicate_scheme_rejected (test_stage6_series_lab.Stage6SeriesTests.test_duplicate_scheme_rejected) ... ok
+test_failed_trials_in_denominator (test_stage6_series_lab.Stage6SeriesTests.test_failed_trials_in_denominator) ... ok
+test_invalid_run_count (test_stage6_series_lab.Stage6SeriesTests.test_invalid_run_count) ... ok
+test_keeper_replication_detail (test_stage6_series_lab.Stage6SeriesTests.test_keeper_replication_detail) ... ok
+test_missing_data_not_marked_success (test_stage6_series_lab.Stage6SeriesTests.test_missing_data_not_marked_success) ... ok
+test_p95_minimum_20 (test_stage6_series_lab.Stage6SeriesTests.test_p95_minimum_20) ... ok
+test_plan_paired_seeds (test_stage6_series_lab.Stage6SeriesTests.test_plan_paired_seeds) ... ok
+test_raw_lookup_roundtrip (test_stage6_series_lab.Stage6SeriesTests.test_raw_lookup_roundtrip) ... ok
+test_recovery_metric_not_tunnel_latency (test_stage6_series_lab.Stage6SeriesTests.test_recovery_metric_not_tunnel_latency) ... ok
+test_certification_requires_same_private_key_as_identity (test_tls_channel.SecureChannelTests.test_certification_requires_same_private_key_as_identity) ... ok
+test_ciphertext_observed_without_application_plaintext (test_tls_channel.SecureChannelTests.test_ciphertext_observed_without_application_plaintext) ... ok
+test_client_does_not_trust_unrelated_ca (test_tls_channel.SecureChannelTests.test_client_does_not_trust_unrelated_ca) ... ok
+test_identity_nodeid_stable_while_certificate_changes (test_tls_channel.SecureChannelTests.test_identity_nodeid_stable_while_certificate_changes) ... ok
+test_leaf_is_signed_by_ca_not_self_signed (test_tls_channel.SecureChannelTests.test_leaf_is_signed_by_ca_not_self_signed) ... ok
+test_no_client_certificate_rejected (test_tls_channel.SecureChannelTests.test_no_client_certificate_rejected) ... ok
+test_plain_tcp_client_rejected (test_tls_channel.SecureChannelTests.test_plain_tcp_client_rejected) ... ok
+test_successful_tls13_ping_and_pong (test_tls_channel.SecureChannelTests.test_successful_tls13_ping_and_pong) ... ok
+test_tls12_downgrade_rejected (test_tls_channel.SecureChannelTests.test_tls12_downgrade_rejected) ... ok
+test_tls_context_requires_v13_and_mutual_verification (test_tls_channel.SecureChannelTests.test_tls_context_requires_v13_and_mutual_verification) ... ok
+test_wrong_expected_client_node_id_rejected_before_app_action (test_tls_channel.SecureChannelTests.test_wrong_expected_client_node_id_rejected_before_app_action) ... ok
+test_wrong_expected_server_node_id_rejected_before_sending (test_tls_channel.SecureChannelTests.test_wrong_expected_server_node_id_rejected_before_sending) ... ok
+test_wrong_expected_server_public_key_rejected_before_sending (test_tls_channel.SecureChannelTests.test_wrong_expected_server_public_key_rejected_before_sending) ... ok
+test_find_node_via_multiple_tls_hops (test_tls_dht_rpc.FiveSecurePeers.test_find_node_via_multiple_tls_hops) ... ok
+test_remote_store_and_multihop_find_value_over_tls (test_tls_dht_rpc.FiveSecurePeers.test_remote_store_and_multihop_find_value_over_tls) ... ok
+test_three_replicas_remain_readable_after_keeper_down_over_tls (test_tls_dht_rpc.FiveSecurePeers.test_three_replicas_remain_readable_after_keeper_down_over_tls) ... ok
+test_bootstrap_requires_pinned_identity (test_tls_dht_rpc.TwoSecurePeers.test_bootstrap_requires_pinned_identity) ... ok
+test_local_identity_must_match_tls_certificate (test_tls_dht_rpc.TwoSecurePeers.test_local_identity_must_match_tls_certificate) ... ok
+test_plaintext_dht_node_is_not_accepted_by_secure_client (test_tls_dht_rpc.TwoSecurePeers.test_plaintext_dht_node_is_not_accepted_by_secure_client) ... ok
+test_reject_plaintext_ping_frame (test_tls_dht_rpc.TwoSecurePeers.test_reject_plaintext_ping_frame) ... ok
+test_secure_bootstrap_and_ping (test_tls_dht_rpc.TwoSecurePeers.test_secure_bootstrap_and_ping) ... ok
+test_ssl_envelope_identity_must_match_peer_certificate (test_tls_dht_rpc.TwoSecurePeers.test_ssl_envelope_identity_must_match_peer_certificate) ... ok
+test_tls12_is_rejected_by_dht_server (test_tls_dht_rpc.TwoSecurePeers.test_tls12_is_rejected_by_dht_server) ... ok
+test_untrusted_ca_certificate_rejected (test_tls_dht_rpc.TwoSecurePeers.test_untrusted_ca_certificate_rejected) ... ok
+test_wrong_expected_node_id_rejected (test_tls_dht_rpc.TwoSecurePeers.test_wrong_expected_node_id_rejected) ... ok
+test_wrong_expected_public_key_rejected (test_tls_dht_rpc.TwoSecurePeers.test_wrong_expected_public_key_rejected) ... ok
+test_destination_failure_is_not_replaced (test_tunnel_dht_recovery.DHTRecoveryTests.test_destination_failure_is_not_replaced) ... ok
+test_failing_b_causes_dynamic_dht_reroute_and_e2e_delivery (test_tunnel_dht_recovery.DHTRecoveryTests.test_failing_b_causes_dynamic_dht_reroute_and_e2e_delivery) ... ok
+test_followup_uses_repaired_route_without_another_lookup (test_tunnel_dht_recovery.DHTRecoveryTests.test_followup_uses_repaired_route_without_another_lookup) ... ok
+test_invalid_discovery_limits_rejected (test_tunnel_dht_recovery.DHTRecoveryTests.test_invalid_discovery_limits_rejected) ... ok
+test_no_failure_does_not_trigger_dht_discovery (test_tunnel_dht_recovery.DHTRecoveryTests.test_no_failure_does_not_trigger_dht_discovery) ... ok
+test_no_healthy_backup_fails_without_delivery (test_tunnel_dht_recovery.DHTRecoveryTests.test_no_healthy_backup_fails_without_delivery) ... ok
+test_query_budget_is_bounded_and_fails_closed (test_tunnel_dht_recovery.DHTRecoveryTests.test_query_budget_is_bounded_and_fails_closed) ... ok
+test_tampered_advertised_key_not_accepted (test_tunnel_dht_recovery.DHTRecoveryTests.test_tampered_advertised_key_not_accepted) ... ok
+test_unknown_backup_discovered_via_tls_dht_not_registry (test_tunnel_dht_recovery.DHTRecoveryTests.test_unknown_backup_discovered_via_tls_dht_not_registry) ... ok
+test_duplicate_relay_rejected (test_tunnel_model.TunnelRouteTests.test_duplicate_relay_rejected) ... ok
+test_endpoint_loop_rejected (test_tunnel_model.TunnelRouteTests.test_endpoint_loop_rejected) ... ok
+test_id_is_random_v4 (test_tunnel_model.TunnelRouteTests.test_id_is_random_v4) ... ok
+test_less_than_two_relays_rejected (test_tunnel_model.TunnelRouteTests.test_less_than_two_relays_rejected) ... ok
+test_malformed_node_id_rejected (test_tunnel_model.TunnelRouteTests.test_malformed_node_id_rejected) ... ok
+test_max_hops_enforced (test_tunnel_model.TunnelRouteTests.test_max_hops_enforced) ... ok
+test_route_is_immutable (test_tunnel_model.TunnelRouteTests.test_route_is_immutable) ... ok
+test_three_relays_allowed_with_four_hops (test_tunnel_model.TunnelRouteTests.test_three_relays_allowed_with_four_hops) ... ok
+test_ttl_and_limits_rejected (test_tunnel_model.TunnelRouteTests.test_ttl_and_limits_rejected) ... ok
+test_two_distinct_relays (test_tunnel_model.TunnelRouteTests.test_two_distinct_relays) ... ok
+test_active_relay_failure_degrades (test_tunnel_model.TunnelSessionTests.test_active_relay_failure_degrades) ... ok
+test_build_failure_is_dead (test_tunnel_model.TunnelSessionTests.test_build_failure_is_dead) ... ok
+test_close_from_degraded_to_dead (test_tunnel_model.TunnelSessionTests.test_close_from_degraded_to_dead) ... ok
+test_duplicate_ack_does_not_activate (test_tunnel_model.TunnelSessionTests.test_duplicate_ack_does_not_activate) ... ok
+test_event_log_snapshot_cannot_mutate_internal_history (test_tunnel_model.TunnelSessionTests.test_event_log_snapshot_cannot_mutate_internal_history) ... ok
+test_expiration_marks_dead (test_tunnel_model.TunnelSessionTests.test_expiration_marks_dead) ... ok
+test_failure_of_non_relay_rejected (test_tunnel_model.TunnelSessionTests.test_failure_of_non_relay_rejected) ... ok
+test_initial_state_building (test_tunnel_model.TunnelSessionTests.test_initial_state_building) ... ok
+test_requires_every_relay_ack_to_activate (test_tunnel_model.TunnelSessionTests.test_requires_every_relay_ack_to_activate) ... ok
+test_unknown_relay_ack_rejected (test_tunnel_model.TunnelSessionTests.test_unknown_relay_ack_rejected) ... ok
+test_create_three_tls_hops_and_verified_attestations (test_tunnel_network.RealTLSRouteTests.test_create_three_tls_hops_and_verified_attestations) ... ok
+test_destination_down_prevents_active (test_tunnel_network.RealTLSRouteTests.test_destination_down_prevents_active) ... ok
+test_destroy_propagates_to_every_hop (test_tunnel_network.RealTLSRouteTests.test_destroy_propagates_to_every_hop) ... ok
+test_duplicate_create_does_not_install_second_tunnel (test_tunnel_network.RealTLSRouteTests.test_duplicate_create_does_not_install_second_tunnel) ... ok
+test_plain_tcp_cannot_send_create (test_tunnel_network.RealTLSRouteTests.test_plain_tcp_cannot_send_create) ... ok
+test_unsigned_modified_route_fails_without_state (test_tunnel_network.RealTLSRouteTests.test_unsigned_modified_route_fails_without_state) ... ok
+test_wrong_previous_hop_rejected (test_tunnel_network.RealTLSRouteTests.test_wrong_previous_hop_rejected) ... ok
+test_expired_manifest_rejected (test_tunnel_network.TunnelCryptoTests.test_expired_manifest_rejected) ... ok
+test_forged_or_reordered_attestations_rejected (test_tunnel_network.TunnelCryptoTests.test_forged_or_reordered_attestations_rejected) ... ok
+test_loop_and_ttl_rejected (test_tunnel_network.TunnelCryptoTests.test_loop_and_ttl_rejected) ... ok
+test_protocol_types_registered (test_tunnel_network.TunnelCryptoTests.test_protocol_types_registered) ... ok
+test_tampered_signed_route_rejected (test_tunnel_network.TunnelCryptoTests.test_tampered_signed_route_rejected) ... ok
+test_valid_signed_manifest_and_acks (test_tunnel_network.TunnelCryptoTests.test_valid_signed_manifest_and_acks) ... ok
+test_wrong_origin_signature_rejected (test_tunnel_network.TunnelCryptoTests.test_wrong_origin_signature_rejected) ... ok
+test_bad_backup_identity_is_rejected (test_tunnel_recovery.RecoveryIntegrationTests.test_bad_backup_identity_is_rejected) ... ok
+test_destination_failure_is_not_masked_by_relay_replacement (test_tunnel_recovery.RecoveryIntegrationTests.test_destination_failure_is_not_masked_by_relay_replacement) ... ok
+test_duplicate_route_node_is_rejected (test_tunnel_recovery.RecoveryIntegrationTests.test_duplicate_route_node_is_rejected) ... ok
+test_failed_b_automatically_replaced_with_e (test_tunnel_recovery.RecoveryIntegrationTests.test_failed_b_automatically_replaced_with_e) ... ok
+test_initial_route_sends_and_closes (test_tunnel_recovery.RecoveryIntegrationTests.test_initial_route_sends_and_closes) ... ok
+test_lost_delivery_ack_does_not_auto_repeat_message (test_tunnel_recovery.RecoveryIntegrationTests.test_lost_delivery_ack_does_not_auto_repeat_message) ... ok
+test_max_hops_preserved (test_tunnel_recovery.RecoveryIntegrationTests.test_max_hops_preserved) ... ok
+test_no_live_backup_fails_closed_without_sending (test_tunnel_recovery.RecoveryIntegrationTests.test_no_live_backup_fails_closed_without_sending) ... ok
+test_not_opened_cannot_send (test_tunnel_recovery.RecoveryIntegrationTests.test_not_opened_cannot_send) ... ok
+test_recovery_preserves_new_route_for_followup (test_tunnel_recovery.RecoveryIntegrationTests.test_recovery_preserves_new_route_for_followup) ... ok
+test_packet_signature_rejects_tampered_ciphertext (test_tunnel_relay.EndToEndCryptoUnitTests.test_packet_signature_rejects_tampered_ciphertext) ... ok
+test_relay_types_are_known_and_message_limit (test_tunnel_relay.EndToEndCryptoUnitTests.test_relay_types_are_known_and_message_limit) ... ok
+test_signed_destination_key_offer_verifies (test_tunnel_relay.EndToEndCryptoUnitTests.test_signed_destination_key_offer_verifies) ... ok
+test_tampered_or_misbound_key_offer_rejected (test_tunnel_relay.EndToEndCryptoUnitTests.test_tampered_or_misbound_key_offer_rejected) ... ok
+test_x25519_hkdf_same_key_both_endpoints (test_tunnel_relay.EndToEndCryptoUnitTests.test_x25519_hkdf_same_key_both_endpoints) ... ok
+test_ack_corruption_is_rejected_by_origin (test_tunnel_relay.RealEncryptedTunnelTests.test_ack_corruption_is_rejected_by_origin) ... ok
+test_destroy_disables_relay_and_cleans_key_state (test_tunnel_relay.RealEncryptedTunnelTests.test_destroy_disables_relay_and_cleans_key_state) ... ok
+test_downed_destination_blocks_delivery (test_tunnel_relay.RealEncryptedTunnelTests.test_downed_destination_blocks_delivery) ... ok
+test_e2e_message_id_replay_rejected_even_on_fresh_tls_connection (test_tunnel_relay.RealEncryptedTunnelTests.test_e2e_message_id_replay_rejected_even_on_fresh_tls_connection) ... ok
+test_intermediate_cannot_forge_valid_signed_origin_packet (test_tunnel_relay.RealEncryptedTunnelTests.test_intermediate_cannot_forge_valid_signed_origin_packet) ... ok
+test_plaintext_message_size_is_bounded (test_tunnel_relay.RealEncryptedTunnelTests.test_plaintext_message_size_is_bounded) ... ok
+test_real_tls_forwarding_and_destination_delivery (test_tunnel_relay.RealEncryptedTunnelTests.test_real_tls_forwarding_and_destination_delivery) ... ok
+test_relay_only_has_ciphertext_and_cannot_decrypt (test_tunnel_relay.RealEncryptedTunnelTests.test_relay_only_has_ciphertext_and_cannot_decrypt) ... ok
+test_signed_but_corrupt_ciphertext_fails_aead_at_destination (test_tunnel_relay.RealEncryptedTunnelTests.test_signed_but_corrupt_ciphertext_fails_aead_at_destination) ... ok
+test_two_messages_have_different_ids_and_are_received_once (test_tunnel_relay.RealEncryptedTunnelTests.test_two_messages_have_different_ids_and_are_received_once) ... ok
+test_wrong_previous_hop_rejected_and_not_delivered (test_tunnel_relay.RealEncryptedTunnelTests.test_wrong_previous_hop_rejected_and_not_delivered) ... ok
+test_wrong_relay_index_rejected (test_tunnel_relay.RealEncryptedTunnelTests.test_wrong_relay_index_rejected) ... ok
+test_invalid_response_timeout_rejected_before_connection (test_tunnel_timeout_budget.NestedTunnelTimeoutTests.test_invalid_response_timeout_rejected_before_connection) ... ok
+test_rejects_bad_hop_counts (test_tunnel_timeout_budget.NestedTunnelTimeoutTests.test_rejects_bad_hop_counts) ... ok
+test_single_hop_keeps_normal_wait (test_tunnel_timeout_budget.NestedTunnelTimeoutTests.test_single_hop_keeps_normal_wait) ... ok
+test_three_hop_wait_includes_downstream_processing (test_tunnel_timeout_budget.NestedTunnelTimeoutTests.test_three_hop_wait_includes_downstream_processing) ... ok
+
+----------------------------------------------------------------------
+Ran 277 tests in 33.259s
+
+OK
+OK 01_unittest.txt
+py -m checks.live_regression
+test_replay_does_not_duplicate_delivery (__main__.LiveTest.test_replay_does_not_duplicate_delivery) ... B inbound ValueError Replay: повтор message_id от того же NodeID
+ok
+test_slow_oldest_contact_does_not_block_delivery (__main__.LiveTest.test_slow_oldest_contact_does_not_block_delivery) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.350s
+
+OK
+OK 02_checks.live_regression.txt
+
+=== Кадры TCP ===
+py -m scripts.stage1_check
+results\stage1_20261217_152352_091282
+PASS: 100/100 PONG, 65537 rejected
+OK 03_scripts.stage1_check.txt
+py -m checks.limits --size 65536
+payload bytes 65536 frame bytes 65560 ACCEPTED
+OK 04_checks.limits.txt
+py -m checks.limits --size 65537
+payload bytes 65537 REJECTED Превышена максимальная длина payload
+OK 05_checks.limits.txt
+
+=== Идентичность и поиск ===
+py -m scripts.identity_demo --name A
+Node: A
+Status: NEW identity created
+State directory: %TEMP%/tmpcjhhn13y\secure_p2p_coursework\node_a
+Public key (hex): a58cc798b55bb8c8101ee3e49d8fc78c31c06085b626f1470b0c4001f457635a
+NodeID (hex):     1918262d432a3863e0dd50d0feee51d373d0d92a841dea1ce4c52c5e39dda72e
+NodeID matches public key: True
+Ed25519 signature verifies: True
+NOTE: private key is NOT shown. Do not publish identity.pem.
+OK 06_scripts.identity_demo.txt
+py -m scripts.identity_demo --name A
+Node: A
+Status: Existing identity loaded
+State directory: %TEMP%/tmpcjhhn13y\secure_p2p_coursework\node_a
+Public key (hex): a58cc798b55bb8c8101ee3e49d8fc78c31c06085b626f1470b0c4001f457635a
+NodeID (hex):     1918262d432a3863e0dd50d0feee51d373d0d92a841dea1ce4c52c5e39dda72e
+NodeID matches public key: True
+Ed25519 signature verifies: True
+NOTE: private key is NOT shown. Do not publish identity.pem.
+OK 07_scripts.identity_demo.txt
+py -m scripts.routing_demo
+Contact  8: added
+Contact  9: added
+Contact 10: added
+Contact 11: needs_ping
+Contact  2: added
+Contact  4: added
+
+Buckets (oldest -> newest):
+  bucket[1]: [5002]
+  bucket[2]: [5004]
+  bucket[3]: [5008, 5009, 5010]
+
+Known contacts closest to target 3:
+  port 5002, XOR distance = 1
+  port 5004, XOR distance = 7
+  port 5010, XOR distance = 9
+
+Attention: this is a LOCAL routing table, not FIND_NODE over the network.
+OK 08_scripts.routing_demo.txt
+py -m scripts.dht_demo
+Node A: 127.0.0.1:62883, NodeID=1918262d432a...
+Node B: 127.0.0.1:62884, NodeID=89cc80a050f6...
+Node C: 127.0.0.1:62885, NodeID=1a544df1881e...
+Node D: 127.0.0.1:62886, NodeID=306348322bfe...
+Node E: 127.0.0.1:62887, NodeID=5c8386f3ee40...
+
+Bootstrap: A -> B -> C -> D -> E
+A routing table BEFORE: {255: ['89cc80a050f6']}
+
+FIND_NODE: A searches for D (D was absent from A routing table)
+{
+  "target": "306348322bfea70d682a22228c4091b919d32c1e5d5d9087e855c9a0468f78db",
+  "found": true,
+  "result_host": "127.0.0.1",
+  "result_port": 62886,
+  "iterations": 3,
+  "rpc_count": 3,
+  "errors": [],
+  "queried_by_round": [
+    [
+      "89cc80a050f6"
+    ],
+    [
+      "1a544df1881e"
+    ],
+    [
+      "306348322bfe"
+    ]
+  ],
+  "elapsed_ms": 37.255
+}
+
+Stopping B (seed) and searching E via other known contacts...
+{
+  "target": "5c8386f3ee40d43197595b5aa6f26cf533d8889ee153072fc1da9dcf2aae29bb",
+  "found": true,
+  "result_host": "127.0.0.1",
+  "result_port": 62887,
+  "iterations": 2,
+  "rpc_count": 4,
+  "errors": [
+    "89cc80a050f6: TimeoutError: timed out"
+  ],
+  "queried_by_round": [
+    [
+      "1a544df1881e",
+      "306348322bfe",
+      "89cc80a050f6"
+    ],
+    [
+      "5c8386f3ee40"
+    ]
+  ],
+  "elapsed_ms": 1529.209
+}
+
+SUCCESS: live network FIND_NODE, seed failure recovery.
+Results saved to: .\results\dht_pilot_20261217_182354_955830.json
+NOTE: This is Stage 2. Transport is NOT encrypted yet.
+OK 09_scripts.dht_demo.txt
+py -m scripts.dht_maintenance_demo
+1) A connects only to seed B and runs self-lookup:
+{
+  "seeds_connected": [
+    "89cc80a050f6"
+  ],
+  "seeds_failed": [],
+  "contacts_before": 0,
+  "contacts_after": 4,
+  "self_lookup_rpc": 4,
+  "self_lookup_iterations": 4,
+  "self_lookup_errors": []
+}
+2) Lookup E after join: found = True
+3) Manual refresh: 2 bucket(s); RPC = 8
+4) Periodic refresh completed: 1
+5) Full k-bucket: live/dead LRU contact network probes:
+    live oldest: True -> kept_old
+    dead oldest: False -> replaced
+
+SUCCESS: join, manual+periodic refresh, live/dead LRU PING.
+Results saved to: .\results\dht_maintenance_20261217_182355_928365.json
+NOTE: Transport is NOT encrypted. This is not the final 12-node experiment.
+OK 10_scripts.dht_maintenance_demo.txt
+py -m scripts.bootstrap_compare --scheme both --runs 3
+PILOT: localhost, N=5, k=3, ALPHA=3 (not the final 12-node experiment)
+Topologies are bootstrap GRAPHS, not physical/IP topology.
+Run 1/3, scheme=star: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 33.825 ms, mean contacts 3.6, median lookup 14.002 ms
+  raw JSON: results\bootstrap_compare_20261217_182356_148264\star_run_01.json
+Run 1/3, scheme=ring: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 40.655 ms, mean contacts 3.8, median lookup 15.721 ms
+  raw JSON: results\bootstrap_compare_20261217_182356_148264\ring_run_01.json
+Run 2/3, scheme=star: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 39.959 ms, mean contacts 3.6, median lookup 5.092 ms
+  raw JSON: results\bootstrap_compare_20261217_182356_148264\star_run_02.json
+Run 2/3, scheme=ring: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 34.316 ms, mean contacts 3.8, median lookup 10.445 ms
+  raw JSON: results\bootstrap_compare_20261217_182356_148264\ring_run_02.json
+Run 3/3, scheme=star: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 43.409 ms, mean contacts 3.6, median lookup 15.441 ms
+  raw JSON: results\bootstrap_compare_20261217_182356_148264\star_run_03.json
+Run 3/3, scheme=ring: starting 5 nodes...
+  success 20/20, unknown at lookup 1, mean join 51.864 ms, mean contacts 3.8, median lookup 15.078 ms
+  raw JSON: results\bootstrap_compare_20261217_182356_148264\ring_run_03.json
+SUCCESS: bootstrap pilot completed. Raw data: .\results\bootstrap_compare_20261217_182356_148264
+NOTE: no TLS, no tunnel, no proof of 12-node DHT non-degeneracy.
+OK 11_scripts.bootstrap_compare.txt
+py -m checks.candidate
+results\candidate_20261217_152359_386006 found = True RPC = 3 PASS = True
+OK 12_checks.candidate.txt
+
+=== Хранение и реплики ===
+py -m scripts.records_demo
+NodeID A: 2b5d369676a6022b...
+DHT record key: 3434a6d9cbeea922...
+Signature valid: True
+Local STORE: stored
+Local GET: True
+New version: updated
+Rollback rejected: True
+Expired record removed: True
+Results saved to: .\results\record_local_20261217_182401_237892.json
+SUCCESS: signed NodeRecord, TTL and rollback.
+OK 13_scripts.records_demo.txt
+py -m scripts.network_records_demo
+Bootstrap: A -> B -> C -> D -> E
+A knows C before FIND_VALUE: False
+1) E performs STORE on remote keeper C
+   STORE result: stored
+   Keeper C contains record: True
+2) A searches signed record via FIND_VALUE (through B -> C)
+{
+  "key": "1d088505914845db044b2baa6a02db93758cc6d0b69f1f402480496aaca007dd",
+  "found": true,
+  "record_owner": "6313a6b68587ca789035743feb347d06c3125a90e47c098c283120db206cc589",
+  "record_sequence": 1,
+  "iterations": 2,
+  "rpc_count": 2,
+  "errors": [],
+  "queried_by_round": [
+    [
+      "9bdb62af757a"
+    ],
+    [
+      "c06cc27cf19d"
+    ]
+  ],
+  "elapsed_ms": 33.11
+}
+3) Stop single keeper C and retry FIND_VALUE
+   After C stopped, found: False
+SUCCESS: remote STORE, multihop FIND_VALUE and no-replica failure illustrated.
+Results saved to: .\results\record_network_20261217_182402_020062.json
+NOTE: R=3 replication and TLS are NOT implemented yet.
+OK 14_scripts.network_records_demo.txt
+py -m scripts.replication_demo
+Bootstrap: A -> B -> C -> D -> E
+1) E finds the three closest live keepers via FIND_NODE and STOREs a signed NodeRecord
+{
+  "replication_factor": 3,
+  "required_acks": 2,
+  "ack_count": 3,
+  "discovery_rpc": 4,
+  "discovery_iterations": 3,
+  "succeeded": true
+}
+   Selected keepers: E, D, B
+2) A reads signed record using FIND_VALUE
+   Before failure: found = True
+3) Stop keeper E and repeat FIND_VALUE from another running node
+   After one keeper stopped: found = True
+   RPC = 2 | errors = 1
+SUCCESS: R=3 replication, 2/3 threshold, and FIND_VALUE after one keeper failure.
+Results saved to: .\results\record_replication_20261217_182402_754394.json
+NOTE: no TLS yet; N=5 pilot, not the final 12-node experiment.
+OK 15_scripts.replication_demo.txt
+py -m scripts.republish_demo
+Bootstrap: A -> B -> C -> D -> E
+1) First signed publication: sequence = 1 | ACK = 3
+2) Automatic republish completed: 1 | newest sequence = 2 | ACK = 3
+3) Replicas: B, D, E
+4) Stop keeper B; read from NON-keeper A: found = True | RPC = 2
+5) Simulate TTL using controlled timestamps (no 120-second wait)
+   Before TTL: exists = True
+   At TTL: expired = True
+SUCCESS: periodic republish, TTL and remote lookup after keeper failure.
+Results saved to: .\results\record_republish_20261217_182403_862526.json
+NOTE: no TLS; N=5; interval accelerated only for demonstration.
+OK 16_scripts.republish_demo.txt
+
+=== Защита TLS и повторы ===
+py -m scripts.tls_nodes demo
+A and B negotiated: TLSv1.3
+Server verified B NodeID: True
+Client verified A NodeID: True
+PING/PONG request_id match: True
+Plaintext marker visible in TCP relay bytes: False
+Captured TCP bytes: 2785
+SUCCESS: TLS 1.3 mutual auth, NodeID pin, encrypted payload
+TLS streams saved in results/tls_streams (TCP payload only, no PCAP).
+OK 17_scripts.tls_nodes.txt
+py -m scripts.secure_dht_demo
+Bootstrap over mutual TLS 1.3: A -> B -> C -> D -> E
+All DHT nodes require TLS: True
+A knows C before FIND_VALUE: False
+TLS PING A -> B: True
+TLS STORE E -> C: stored
+TLS FIND_VALUE A (through B -> C): found = True | RPC = 2 | iterations = 2
+TLS FIND_NODE A -> D: found = True | RPC = 4
+Plain TCP request accepted as DHT RPC: False
+TLS 1.3 sessions (inbound/outbound): {'A': (0, 8), 'B': (4, 1), 'C': (5, 1), 'D': (2, 1), 'E': (2, 2)}
+SUCCESS: mTLS 1.3 DHT PING, FIND_NODE, STORE and FIND_VALUE.
+Results saved to: .\results\tls_dht_20261217_182404_563113.json
+NOTE: No end-to-end tunnel yet; N=5 and no pcap file.
+OK 18_scripts.secure_dht_demo.txt
+py -m scripts.replay_demo
+Mutual TLS 1.3: A -> B
+TLS version: TLSv1.3
+1) First signed STORE: stored
+2) Replay in SAME TLS session rejected: True
+3) Replay in NEW TLS session rejected: True
+4) STORE executions: 1
+5) Different message_id accepted: True
+Replay counters: {"accepted": 2, "rejected": 2, "cached_message_ids": 2, "window_seconds": 3600.0, "max_entries": 4096}
+SUCCESS: same-session and new-session RPC replay blocked.
+Results saved to: .\results\tls_replay_20261217_182404_908387.json
+NOTE: anti-replay state is in-memory; no tunnel or pcap yet.
+OK 19_scripts.replay_demo.txt
+py -m checks.limits
+instance 1 B 0d51c375823c message_id e7ff4cd6824e46d4afaac1c91a5b568e PONG {'accepted': 1, 'rejected': 0, 'cached_message_ids': 1, 'window_seconds': 3600.0, 'max_entries': 4096}
+instance 2 B 0d51c375823c message_id e7ff4cd6824e46d4afaac1c91a5b568e PONG {'accepted': 1, 'rejected': 0, 'cached_message_ids': 1, 'window_seconds': 3600.0, 'max_entries': 4096}
+LIMIT: recreated receiver lost in-memory replay history. Same signed PING accepted.
+OK 20_checks.limits.txt
+py -m checks.capture_tls --exchange-only
+TLSv1.3 PING/PONG OK. Capture disabled.
+OK 21_checks.capture_tls.txt
+
+=== Маршрут и доставка ===
+py -m scripts.tunnel_model_demo
+1) Route A -> B -> C -> D (2 distinct relays)
+   tunnel_id: a0172439-c568-45cf-9094-f8a7b792f623
+   hops: 3 | max_hops: 3 | TTL: 120 seconds
+   Initial state: BUILDING
+2) Simulated relay acknowledgements (NOT network RPC):
+   B -> BUILDING
+   C -> ACTIVE
+3) Simulated B failure -> DEGRADED
+   Close old tunnel: CLOSING -> DEAD
+4) Manually planned replacement route A -> E -> C -> D
+   New tunnel_id differs: True
+   Replacement state: ACTIVE
+SUCCESS: validated route, tunnel_id, TTL/max_hops and state transitions.
+Results saved to: .\results\tunnel_model_20261217_182405_540310.json
+NOTE: This is NOT a real network tunnel; no TLS relay or E2E delivery yet.
+OK 22_scripts.tunnel_model_demo.txt
+py -m scripts.tunnel_network_demo
+1) Mutual-TLS nodes: A, B, C, D (loopback)
+2) Real CREATE chain: A -> B -> C -> D
+   tunnel_id: 3a980417-acbd-4da5-935e-c2f6a341fe8a
+   CREATED from B, C, D verified: True
+   Tunnel state: ACTIVE
+   Relay confirmations: 2 of 2
+   Reservations: {'A': True, 'B': True, 'C': True, 'D': True}
+3) TLS session counters: {'A': 0, 'B': 1, 'C': 1, 'D': 1}
+4) Signed DESTROY A -> B -> C -> D
+   Final state: DEAD
+   All reservations cleared: True
+SUCCESS: real mutual-TLS CREATE/CREATED and DESTROY across two relays.
+Results saved to: .\results\tunnel_network_20261217_182405_900917.json
+NOTE: No RELAY payload and no end-to-end data encryption yet.
+OK 23_scripts.tunnel_network_demo.txt
+py -m scripts.tunnel_relay_demo
+STORE D -> B: stored destination NodeID: 87b3722c960878be1b77424f3cdba05c7996c9c1549e289fd174d42b01ff6953
+Destination resolved via get_record by NodeID
+1) mTLS tunnel: A -> B -> C -> D; 2 relays, 3 TLS hops
+   CREATE/CREATED verified: True
+   Destination X25519 key offer signed by D: True
+2) Encrypted RELAY A -> B -> C -> D
+   E2E: X25519 + HKDF-SHA256 + AES-256-GCM
+   Destination D received exact text: True
+   Relay B/C hold plaintext: False
+   Encrypted delivery ACK verified at A: True
+   TLS hop count: 3
+3) Signed DESTROY
+   Final state: DEAD
+   All tunnel reservations cleared: True
+SUCCESS: encrypted multi-hop RELAY and end-to-end ACK.
+Results saved to: .\results\tunnel_relay_20261217_182406_402248.json
+NOTE: N=4 localhost; no automatic reroute or 12-15 node validation yet.
+OK 24_scripts.tunnel_relay_demo.txt
+py -m scripts.tunnel_recovery_demo
+1) Initial mTLS tunnel: A -> B -> C -> D
+   Tunnel state: ACTIVE
+   Initial delivery ACK verified: True
+2) Stop relay B (simulated failure)
+   Recovery triggered automatically: True
+   Replacement path: A -> E -> C -> D
+   Fresh tunnel_id: True
+   New tunnel state: ACTIVE
+   Destination D got second message: True
+   Relay E/C hold plaintext: False
+   Encrypted ACK verified: True
+   Recovery and delivery elapsed_ms: 1028.842
+3) Close replacement tunnel using signed DESTROY
+   Replacement reservations cleared: True
+   Old tunnel may remain on surviving relays until TTL: True
+SUCCESS: automatic TLS relay replacement and E2E delivery.
+Results saved to: .\results\tunnel_recovery_20261217_182407_977712.json
+NOTE: one-host N=5 pilot; no automatic DHT route discovery or exactly-once delivery guarantee.
+OK 25_scripts.tunnel_recovery_demo.txt
+py -m scripts.tunnel_dht_recovery_demo
+1) TLS DHT chain: A -> B -> C -> D -> E
+   E in A routing table before recovery: False
+   First tunnel ACTIVE: True
+   First delivery ACK: True
+2) Stop B, discover replacement through signed FIND_NODE
+   DHT FIND_NODE RPC: 4
+   Verified candidates: ['2c5330cfa8f4']
+   New path: A -> E -> C -> D
+   New tunnel_id: True
+   D received second message: True
+   E/C have no plaintext: True
+   E2E ACK verified: True
+   Recovery and delivery elapsed_ms: 1596.001
+3) Signed DESTROY cleared replacement: True
+SUCCESS: DHT-discovered TLS relay replacement and encrypted delivery.
+Results saved to: .\results\tunnel_dht_recovery_20261217_182410_130174.json
+NOTE: five-node pilot, not DHT non-degeneracy or exactly-once guarantee.
+OK 26_scripts.tunnel_dht_recovery_demo.txt
+
+=== Свежие 8 запусков на 15 процессах ===
+py -m scripts.stage6_series_demo --schemes star ring --scenarios cold keeper seed relay --nodes 15 --runs 1 --output results/demo_6875d052
+Stage 6.4: 8 planned independent process runs. Directory: .\results\demo_6875d052\stage6_series_20261217_152410_233570
+[1/8] cold / star / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_process_star_15_20261217_152410_323083_428f64\report.json
+[2/8] cold / ring / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_process_ring_15_20261217_152418_456703_e8cded\report.json
+[3/8] keeper / star / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_failure_keeper_star_15_20261217_152427_237377_8ba39b\report.json
+[4/8] keeper / ring / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_failure_keeper_ring_15_20261217_152436_154915_1b5fec\report.json
+[5/8] seed / star / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_failure_seed_star_15_20261217_152445_533000_875d34\report.json
+[6/8] seed / ring / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_failure_seed_ring_15_20261217_152455_941649_b8449e\report.json
+[7/8] relay / star / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_relay_star_15_20261217_152506_618836_d2cc0c\report.json
+[8/8] relay / ring / repetition 1
+  PASS: True | report: results\demo_6875d052\stage6_series_20261217_152410_233570\raw_runs\stage6_relay_ring_15_20261217_152520_674157_fa7aa6\report.json
+COMPLETE: 8/8 PASS
+Summary: .\results\demo_6875d052\stage6_series_20261217_152410_233570\aggregate.csv
+Results directory: .\results\demo_6875d052\stage6_series_20261217_152410_233570
+OK 27_scripts.stage6_series_demo.txt
+
+=== Сквозной прогон без пауз ===
+py -m checks.live --auto
+Запуск. Журналы: .\results\live_35b4f282
+READY 15 | ring | mTLS 1.3 | k = 3 | ALPHA = 3 | 4.81 s
+N00 bf3a044d5c74024d9d9809bcc58480d5b3fe262276f547f553073ec1673577f9
+Команды стенда. Имена N00…N14 или полные NodeID. Числа задаются отдельно.
+  nodes | table | find auto | find N08 | find missing
+  store target или store N03 [TTL] [R] | get [ключ] | lose [число] | stop N08
+  open [N01 N02] | send фраза | capture фраза | replay | fail 1 новая фраза
+  tune ALPHA TIMEOUT | add | raw | close | help | exit
+  Показ по шагам: table, find auto, store target, lose, open, send Привет, replay,
+  fail 1 Снова на связи. Введите каждую команду отдельно.
+P2P> table
+N00 contacts = 8 buckets = {'251': ['b02c53b0012b'], '252': ['a0f9cd2b68d4'], '254': ['e93037b6235d', 'dc762983a12f', 'f7484e4b1001'], '255': ['2d23f74ea013', '754584496bac', '6044d7ceeaf8']}
+Нет в таблице: ['N06', 'N08', 'N09', 'N12', 'N13', 'N14']
+P2P> find auto
+target N06 18bb96af290ad373cb3c14e25f1ade6225826d31df333b5e74f6432e8984ccee known_before = False
+{'target': '18bb96af290ad373cb3c14e25f1ade6225826d31df333b5e74f6432e8984ccee', 'found': True, 'result_host': '127.0.0.1', 'result_port': 53166, 'iterations': 2, 'rpc_count': 6, 'errors': [], 'queried_by_round': [['2d23f74ea013', '754584496bac', '6044d7ceeaf8'], ['18bb96af290a', '1af0afbcfa14', 'b02c53b0012b']], 'elapsed_ms': 77.111}
+P2P> store target
+STORE N06 key = c4b1c4de98babe45ae4b100c215896f2957ad279f1fb4d83fb44c5dc9e25651c TTL = 240 version = 1
+holders = ['N10', 'N07', 'N14'] ACK = 3 / 3 success = True
+P2P> lose
+STOP N10 PID 10368
+FIND_VALUE N00 found = True RPC = 3 version = 1
+P2P> open
+ACTIVE N00 → N01 → N02 → N06 e5cff80e-5e2e-42e7-8d67-8d4048539710 | порт первого посредника 53161
+P2P> send Сеть передаёт сообщение
+ACTIVE N00 → N01 → N02 → N06 tunnel_id = e5cff80e-5e2e-42e7-8d67-8d4048539710
+message_id = b2f8242926cc4612ad98e2f6a035ed35 ACK = True | SHA256 совпал | сообщений у адресата: 1
+Контроль с проверкой журналов, мс: 192.62
+P2P> replay
+replay rejected + 1 delivery unchanged = True
+P2P> fail 1 Сеть передаёт сообщение 2
+Было ACTIVE: N00 → N01 → N02 → N06
+STOP N01 PID 20244
+ACTIVE N00 → N05 → N02 → N06 tunnel_id = 1066d8ba-6503-4f9c-97db-d7eb6ddd506c
+message_id = a37342884025424c9bb76f041b730448 ACK = True | SHA256 совпал | сообщений у адресата: 1
+DHT recovery RPC = 1
+Контроль с проверкой журналов, мс: 1810.42
+События: ['DELIVERY_CONFIRMED', 'PROBE_FAILED', 'PRE_SEND_FAILURE', 'DHT_DISCOVERY', 'OLD_ROUTE_RETIRED_LOCALLY', 'REROUTED', 'DELIVERY_CONFIRMED']
+fresh tunnel = True
+P2P> raw
+.\results\live_35b4f282\measurements.csv
+tunnel_id,message_id,route,ack_verified,recovery_count,worker_ms
+e5cff80e-5e2e-42e7-8d67-8d4048539710,b2f8242926cc4612ad98e2f6a035ed35,N00-N01-N02-N06,True,0,180.81719998735934
+1066d8ba-6503-4f9c-97db-d7eb6ddd506c,a37342884025424c9bb76f041b730448,N00-N05-N02-N06,True,1,1798.5827999946196
+
+P2P> close
+{'closed': True}
+LIVE PASS
+OK 28_checks.live.txt
+
+=== Журнал двух сохранённых серий ===
+py -m checks.stage78
+stage6_series_20261216_195709_796827 verified runs: 40 lookups: 300 PASS: 40
+runs 40 failed [14, 40]
+runs 40 failed []
+OK 29_checks.stage78.txt
+py -m checks.verify78
+stage6_series_20261216_193539_510849 40 verified | failures: [14, 40]
+stage6_series_20261216_195709_796827 40 verified | failures: []
+OK 30_checks.verify78.txt
+
+=== Таблицы и графики сохранённой серии ===
+py -m checks.stage78
+stage6_series_20261216_195709_796827 verified runs: 40 lookups: 300 PASS: 40
+runs 40 failed [14, 40]
+runs 40 failed []
+OK 31_checks.stage78.txt
+py -m checks.stats8
+stage6_series_20261216_195709_796827 verified runs: 40 lookups: 300 PASS: 40
+Stage 8 OK | 16 metric rows | 300 lookups | 300 active messages
+OK 32_checks.stats8.txt
+py -m checks.plot78
+OK 33_checks.plot78.txt
+
+=== Сверка ручного опыта Windows и pcap ===
+py -m checks.verify_live
+Windows demo OK | 15 nodes | 2 ACK | 1 recovery | 42 packets | marker_found = False
+OK 34_checks.verify_live.txt
+Команд: 34 Ошибок: 0
+Журнал: .\results\demo_6875d052

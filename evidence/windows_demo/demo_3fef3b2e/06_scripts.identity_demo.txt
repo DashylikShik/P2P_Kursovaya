@@ -1,0 +1,8 @@
+Node: A
+Status: Existing identity loaded
+State directory: C:\Users\73B5~1\AppData\Local\Temp\tmpp_hizj2p\secure_p2p_coursework\node_a
+Public key (hex): aa2a496a0db68d94cbc7e1a78c7bfa9bb22cb6416356352db053caf57cc4c94b
+NodeID (hex):     f5006aec34944d685049382ba94178cd6c4515b73ba095154230882f655c4573
+NodeID matches public key: True
+Ed25519 signature verifies: True
+NOTE: private key is NOT shown. Do not publish identity.pem.

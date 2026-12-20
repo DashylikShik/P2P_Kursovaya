@@ -1,0 +1,14 @@
+{
+  "experiment": "stage6_independent_process_failure",
+  "started_utc": "2026-12-16T20:01:24.857248+00:00",
+  "N": 15,
+  "scheme": "ring",
+  "failure": "seed",
+  "k": 3,
+  "alpha": 3,
+  "R": 3,
+  "timeout_seconds": 1.5,
+  "random_seed": 2029,
+  "code_revision": "sha256:407fdd42303c35581832289e53e1dfcdf385d61b5553d8bf6b0789fd093f65d0",
+  "independent_os_processes": true
+}

@@ -1,0 +1,20 @@
+Stage 6.4: 8 planned independent process runs. Directory: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\demo_3fef3b2e\stage6_series_20261217_143125_257854
+[1/8] cold / star / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_process_star_15_20261217_143125_351237_182132\report.json
+[2/8] cold / ring / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_process_ring_15_20261217_143132_982290_e22e76\report.json
+[3/8] keeper / star / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_failure_keeper_star_15_20261217_143141_380930_c896ec\report.json
+[4/8] keeper / ring / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_failure_keeper_ring_15_20261217_143147_715514_89d922\report.json
+[5/8] seed / star / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_failure_seed_star_15_20261217_143157_471980_8b1d9e\report.json
+[6/8] seed / ring / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_failure_seed_ring_15_20261217_143207_942301_7828e3\report.json
+[7/8] relay / star / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_relay_star_15_20261217_143217_890245_7ccd9b\report.json
+[8/8] relay / ring / repetition 1
+  PASS: True | report: results\demo_3fef3b2e\stage6_series_20261217_143125_257854\raw_runs\stage6_relay_ring_15_20261217_143229_363619_4f1d39\report.json
+COMPLETE: 8/8 PASS
+Summary: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\demo_3fef3b2e\stage6_series_20261217_143125_257854\aggregate.csv
+Results directory: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\demo_3fef3b2e\stage6_series_20261217_143125_257854

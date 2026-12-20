@@ -1,0 +1,50 @@
+test_corrupted_file_is_not_silently_replaced (test_identity.IdentityTests.test_corrupted_file_is_not_silently_replaced) ... ok
+test_different_state_dirs_different_identities (test_identity.IdentityTests.test_different_state_dirs_different_identities) ... ok
+test_id_matches_sha256_raw_public_key (test_identity.IdentityTests.test_id_matches_sha256_raw_public_key) ... ok
+test_identity_persists_after_restart (test_identity.IdentityTests.test_identity_persists_after_restart) ... ok
+test_identity_repr_does_not_expose_private_pem (test_identity.IdentityTests.test_identity_repr_does_not_expose_private_pem) ... ok
+test_known_public_key_vector (test_identity.IdentityTests.test_known_public_key_vector) ... ok
+test_other_key_algorithm_rejected (test_identity.IdentityTests.test_other_key_algorithm_rejected) ... ok
+test_rejects_bad_public_key_length (test_identity.IdentityTests.test_rejects_bad_public_key_length) ... ok
+test_rejects_claimed_node_id_with_wrong_key (test_identity.IdentityTests.test_rejects_claimed_node_id_with_wrong_key) ... ok
+test_signature_rejected_with_wrong_public_key (test_identity.IdentityTests.test_signature_rejected_with_wrong_public_key) ... ok
+test_signature_valid_and_tampered_payload_rejected (test_identity.IdentityTests.test_signature_valid_and_tampered_payload_rejected) ... ok
+test_alive_lru_contact_kept_and_moved_to_back (test_routing.RoutingTests.test_alive_lru_contact_kept_and_moved_to_back) ... ok
+test_bucket_capacity_and_no_eviction_without_ping (test_routing.RoutingTests.test_bucket_capacity_and_no_eviction_without_ping) ... ok
+test_bucket_index (test_routing.RoutingTests.test_bucket_index) ... ok
+test_buckets_are_independent (test_routing.RoutingTests.test_buckets_are_independent) ... ok
+test_closest_known_contacts (test_routing.RoutingTests.test_closest_known_contacts) ... ok
+test_dead_lru_contact_replaced (test_routing.RoutingTests.test_dead_lru_contact_replaced) ... ok
+test_duplicate_refreshes_and_updates_address (test_routing.RoutingTests.test_duplicate_refreshes_and_updates_address) ... ok
+test_ignore_own_id_and_invalid_ids (test_routing.RoutingTests.test_ignore_own_id_and_invalid_ids) ... ok
+test_xor_distance (test_routing.RoutingTests.test_xor_distance) ... ok
+test_bootstrap_learns_only_seed (test_dht_network.FiveNodeIntegrationTests.test_bootstrap_learns_only_seed) ... ok
+test_each_node_keeps_bounded_buckets (test_dht_network.FiveNodeIntegrationTests.test_each_node_keeps_bounded_buckets) ... ok
+test_find_node_over_intermediates (test_dht_network.FiveNodeIntegrationTests.test_find_node_over_intermediates) ... ok
+test_invalid_signed_ping_does_not_change_table (test_dht_network.FiveNodeIntegrationTests.test_invalid_signed_ping_does_not_change_table) ... ok
+test_seed_disappears_but_search_still_succeeds (test_dht_network.FiveNodeIntegrationTests.test_seed_disappears_but_search_still_succeeds) ... ok
+test_advertised_contact_needs_matching_public_key (test_dht_network.RpcSigningTests.test_advertised_contact_needs_matching_public_key) ... ok
+test_bad_signature_does_not_verify (test_dht_network.RpcSigningTests.test_bad_signature_does_not_verify) ... ok
+test_node_id_spoofing_rejected (test_dht_network.RpcSigningTests.test_node_id_spoofing_rejected) ... ok
+test_signed_rpc_and_node_id_are_valid (test_dht_network.RpcSigningTests.test_signed_rpc_and_node_id_are_valid) ... ok
+test_tampered_body_rejected (test_dht_network.RpcSigningTests.test_tampered_body_rejected) ... ok
+test_wrong_expected_identity_rejected (test_dht_network.RpcSigningTests.test_wrong_expected_identity_rejected) ... ok
+test_wrong_request_id_rejected (test_dht_network.RpcSigningTests.test_wrong_request_id_rejected) ... ok
+test_bad_refresh_configuration_rejected (test_dht_maintenance.MaintenanceIntegrationTests.test_bad_refresh_configuration_rejected) ... ok
+test_join_discovers_more_than_seed (test_dht_maintenance.MaintenanceIntegrationTests.test_join_discovers_more_than_seed) ... ok
+test_join_rejects_no_seeds (test_dht_maintenance.MaintenanceIntegrationTests.test_join_rejects_no_seeds) ... ok
+test_join_reports_bad_seed_but_uses_good_one (test_dht_maintenance.MaintenanceIntegrationTests.test_join_reports_bad_seed_but_uses_good_one) ... ok
+test_periodic_refresh_can_start_and_stop (test_dht_maintenance.MaintenanceIntegrationTests.test_periodic_refresh_can_start_and_stop) ... ok
+test_refresh_targets_belong_to_visited_buckets (test_dht_maintenance.MaintenanceIntegrationTests.test_refresh_targets_belong_to_visited_buckets) ... ok
+test_dead_oldest_replaced_after_network_timeout (test_dht_maintenance.RealPingReplacementTests.test_dead_oldest_replaced_after_network_timeout) ... ok
+test_live_oldest_stays_new_contact_rejected (test_dht_maintenance.RealPingReplacementTests.test_live_oldest_stays_new_contact_rejected) ... ok
+test_rejects_bad_config (test_bootstrap_compare.ConfigTests.test_rejects_bad_config) ... ok
+test_ring_configuration (test_bootstrap_compare.ConfigTests.test_ring_configuration) ... ok
+test_star_configuration (test_bootstrap_compare.ConfigTests.test_star_configuration) ... ok
+test_stats_no_fabricated_quantiles (test_bootstrap_compare.ConfigTests.test_stats_no_fabricated_quantiles) ... ok
+test_star_and_ring_same_targets (test_bootstrap_compare.NetworkCompareTests.test_star_and_ring_same_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 2.317s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "scheme": "ring",
+  "nodes": ["A", "B", "C", "D", "E"],
+  "bootstrap_edges": [["A", "B"], ["B", "C"], ["C", "D"], ["D", "E"], ["E", "A"]],
+  "join_order": ["A", "B", "C", "D", "E"],
+  "k": 3,
+  "alpha": 3,
+  "timeout_seconds": 0.8
+}

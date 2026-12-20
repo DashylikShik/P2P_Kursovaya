@@ -1,0 +1,72 @@
+{
+  "experiment": "stage5_auto_recovery",
+  "first_path": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "replacement_path": [
+    "A",
+    "E",
+    "C",
+    "D"
+  ],
+  "old_tunnel_id": "3955bf3f-d398-4c64-9104-bb44695d3e21",
+  "new_tunnel_id": "c39f525b-46e6-4daf-8b13-95b8ba065b83",
+  "recovery_count": 1,
+  "recovery_and_delivery_ms": 1077.548,
+  "old_tunnel_source_state": "DEAD",
+  "new_tunnel_closed": true,
+  "delivery_ack_verified": true,
+  "old_relay_orphans_expire_by_ttl": true,
+  "events": [
+    {
+      "event": "OPENED",
+      "tunnel_id": "3955bf3f-d398-4c64-9104-bb44695d3e21",
+      "route": [
+        "62b8e876c336",
+        "13a2f71fdee2",
+        "ca8a69c9cf8f",
+        "abf2afa4d01e"
+      ]
+    },
+    {
+      "event": "DELIVERY_CONFIRMED",
+      "tunnel_id": "3955bf3f-d398-4c64-9104-bb44695d3e21",
+      "message_id": "ef880362e8bc4bd8987acf968bc470d1"
+    },
+    {
+      "event": "PRE_SEND_FAILURE",
+      "failed_indices": [
+        1
+      ]
+    },
+    {
+      "event": "OLD_ROUTE_RETIRED_LOCALLY",
+      "tunnel_id": "3955bf3f-d398-4c64-9104-bb44695d3e21",
+      "warning": "remote orphan reservations persist until TTL"
+    },
+    {
+      "event": "REROUTED",
+      "old_tunnel_id": "3955bf3f-d398-4c64-9104-bb44695d3e21",
+      "new_tunnel_id": "c39f525b-46e6-4daf-8b13-95b8ba065b83",
+      "route": [
+        "62b8e876c336",
+        "5c72e9d6f832",
+        "ca8a69c9cf8f",
+        "abf2afa4d01e"
+      ]
+    },
+    {
+      "event": "DELIVERY_CONFIRMED",
+      "tunnel_id": "c39f525b-46e6-4daf-8b13-95b8ba065b83",
+      "message_id": "3a579c50fb194c2ca1e17828340267af"
+    },
+    {
+      "event": "CLOSED",
+      "tunnel_id": "c39f525b-46e6-4daf-8b13-95b8ba065b83"
+    }
+  ],
+  "note": "N=5 localhost; pre-send authenticated probes; unknown ACK is never automatically retried; old remote state expires by TTL"
+}

@@ -1,0 +1,3 @@
+stage6_series_20261216_195709_796827 verified runs: 40 lookups: 300 PASS: 40
+runs 40 failed [14, 40]
+runs 40 failed []

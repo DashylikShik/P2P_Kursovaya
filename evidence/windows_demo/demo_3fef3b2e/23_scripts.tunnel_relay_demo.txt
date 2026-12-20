@@ -1,0 +1,17 @@
+STORE D -> B: stored destination NodeID: 87763caf126f6ecbcd8b2c33867f3374872cd13bb8952fd24997ffa3af1ceecb
+Destination resolved via get_record by NodeID
+1) mTLS tunnel: A -> B -> C -> D; 2 relays, 3 TLS hops
+   CREATE/CREATED verified: True
+   Destination X25519 key offer signed by D: True
+2) Encrypted RELAY A -> B -> C -> D
+   E2E: X25519 + HKDF-SHA256 + AES-256-GCM
+   Destination D received exact text: True
+   Relay B/C hold plaintext: False
+   Encrypted delivery ACK verified at A: True
+   TLS hop count: 3
+3) Signed DESTROY
+   Final state: DEAD
+   All tunnel reservations cleared: True
+SUCCESS: encrypted multi-hop RELAY and end-to-end ACK.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\tunnel_relay_20261217_173120_665310.json
+NOTE: N=4 localhost; no automatic reroute or 12-15 node validation yet.

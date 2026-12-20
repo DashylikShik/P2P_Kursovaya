@@ -1,0 +1,12 @@
+Bootstrap over mutual TLS 1.3: A -> B -> C -> D -> E
+All DHT nodes require TLS: True
+A knows C before FIND_VALUE: False
+TLS PING A -> B: True
+TLS STORE E -> C: stored
+TLS FIND_VALUE A (through B -> C): found = True | RPC = 2 | iterations = 2
+TLS FIND_NODE A -> D: found = True | RPC = 3
+Plain TCP request accepted as DHT RPC: False
+TLS 1.3 sessions (inbound/outbound): {'A': (0, 7), 'B': (4, 1), 'C': (5, 1), 'D': (2, 1), 'E': (1, 2)}
+SUCCESS: mTLS 1.3 DHT PING, FIND_NODE, STORE and FIND_VALUE.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\tls_dht_20261217_173118_895888.json
+NOTE: No end-to-end tunnel yet; N=5 and no pcap file.

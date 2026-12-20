@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\tunnel_recovery.py", line 190, in send
+    output = self.source.send_relay(self._session, message)
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\tunnel_network.py", line 534, in send_relay
+    _, _, result = self._call(first.host, first.port,
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        TUNNEL_RELAY, 'TUNNEL_RELAY', TUNNEL_RELAYED, 'TUNNEL_RELAYED',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {'tunnel_id': tid, 'index': 1, 'packet': packet},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expected_id=first.node_id, expected_key=keys[1],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        response_timeout=self._tunnel_response_timeout(len(contacts) - 1))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\checks\live_worker.py", line 37, in _call
+    result=super()._call(*args,**kwargs)
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\dht_network.py", line 540, in _call
+    response = read_frame(protected)
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\protocol.py", line 78, in read_frame
+    header = recv_exact(sock, HEADER.size, allow_eof=allow_eof)
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\protocol.py", line 70, in recv_exact
+    raise ConnectionError('Соединение закрыто до окончания кадра')
+ConnectionError: Соединение закрыто до окончания кадра
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\checks\live_worker.py", line 117, in main
+    result=handle(node,request)
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\checks\live_worker.py", line 95, in handle
+    return execute(node,q)
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\scripts\stage6_node_worker.py", line 95, in execute
+    result = manager.send(message)
+  File "C:\Users\Пользователь\Downloads\P2P_1-6\P2P\tunnel_recovery.py", line 193, in send
+    raise DeliveryUncertain('delivery ACK unavailable; message was NOT automatically retried') from exc
+tunnel_recovery.DeliveryUncertain: delivery ACK unavailable; message was NOT automatically retried

@@ -1,0 +1,11 @@
+{
+  "experiment": "stage6_independent_process_dht",
+  "nodes": 15,
+  "scheme": "ring",
+  "k": 3,
+  "alpha": 3,
+  "replication_factor": 3,
+  "lookups": 30,
+  "timeout_seconds": 1.5,
+  "random_seed": 2026
+}

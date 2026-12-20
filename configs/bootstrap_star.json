@@ -1,0 +1,9 @@
+{
+  "scheme": "star",
+  "nodes": ["A", "B", "C", "D", "E"],
+  "bootstrap_edges": [["B", "A"], ["C", "A"], ["D", "A"], ["E", "A"]],
+  "join_order": ["B", "C", "D", "E"],
+  "k": 3,
+  "alpha": 3,
+  "timeout_seconds": 0.8
+}

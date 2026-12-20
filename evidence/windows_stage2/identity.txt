@@ -1,0 +1,16 @@
+Node: A
+Status: Existing identity loaded
+State directory: C:\Users\Пользователь\AppData\Local\secure_p2p_coursework\node_a
+Public key (hex): 51a8c765119690d6baca36c243804289fd065c954d76386ed58c5ec4f80b7b27
+NodeID (hex):     2e1e1fc81e701b944141f6dd59f23b9b18c0157f4a846def9863eae8affccb91
+NodeID matches public key: True
+Ed25519 signature verifies: True
+NOTE: private key is NOT shown. Do not publish identity.pem.
+Node: A
+Status: Existing identity loaded
+State directory: C:\Users\Пользователь\AppData\Local\secure_p2p_coursework\node_a
+Public key (hex): 51a8c765119690d6baca36c243804289fd065c954d76386ed58c5ec4f80b7b27
+NodeID (hex):     2e1e1fc81e701b944141f6dd59f23b9b18c0157f4a846def9863eae8affccb91
+NodeID matches public key: True
+Ed25519 signature verifies: True
+NOTE: private key is NOT shown. Do not publish identity.pem.

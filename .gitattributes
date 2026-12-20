@@ -1,0 +1,9 @@
+# Source and archive checks use exact bytes on every platform.
+*.py -text
+*.json -text
+*.jsonl -text
+*.csv -text
+*.cmd -text
+*.pcap binary
+*.docx binary
+*.pptx binary

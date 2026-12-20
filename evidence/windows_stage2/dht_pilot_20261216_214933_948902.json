@@ -1,0 +1,129 @@
+{
+  "experiment": "stage2_find_node_pilot",
+  "bootstrap_edges": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ]
+  ],
+  "nodes": [
+    {
+      "name": "A",
+      "node_id": "2e1e1fc81e701b944141f6dd59f23b9b18c0157f4a846def9863eae8affccb91",
+      "port": 49176
+    },
+    {
+      "name": "B",
+      "node_id": "02a49eaae76c5f453915386c8346489dc226ee6bf35cc9de833e2e6e303b87e9",
+      "port": 49177
+    },
+    {
+      "name": "C",
+      "node_id": "6054e856b3c47649477ff13e585b5b07e716b30b1bbdebc0648a0494f7e5d558",
+      "port": 49178
+    },
+    {
+      "name": "D",
+      "node_id": "9ca054e1089bfe36af15a42b601811e0a998f5ac7d70ae11d4f1ccfd834ca7ec",
+      "port": 49179
+    },
+    {
+      "name": "E",
+      "node_id": "0bac9068989e860ee08424462fc34d9489d82259bb11c064fd06dd479abfe75e",
+      "port": 49180
+    }
+  ],
+  "lookup_d": {
+    "target": "9ca054e1089bfe36af15a42b601811e0a998f5ac7d70ae11d4f1ccfd834ca7ec",
+    "found": true,
+    "result_host": "127.0.0.1",
+    "result_port": 49179,
+    "iterations": 3,
+    "rpc_count": 3,
+    "errors": [],
+    "queried_by_round": [
+      [
+        "02a49eaae76c"
+      ],
+      [
+        "6054e856b3c4"
+      ],
+      [
+        "9ca054e1089b"
+      ]
+    ],
+    "elapsed_ms": 47.507
+  },
+  "lookup_e_after_seed_failure": {
+    "target": "0bac9068989e860ee08424462fc34d9489d82259bb11c064fd06dd479abfe75e",
+    "found": true,
+    "result_host": "127.0.0.1",
+    "result_port": 49180,
+    "iterations": 2,
+    "rpc_count": 4,
+    "errors": [
+      "02a49eaae76c: TimeoutError: timed out"
+    ],
+    "queried_by_round": [
+      [
+        "02a49eaae76c",
+        "6054e856b3c4",
+        "9ca054e1089b"
+      ],
+      [
+        "0bac9068989e"
+      ]
+    ],
+    "elapsed_ms": 1528.203
+  },
+  "routing_after": {
+    "A": {
+      "253": [
+        "02a49eaae76c",
+        "0bac9068989e"
+      ],
+      "254": [
+        "6054e856b3c4"
+      ],
+      "255": [
+        "9ca054e1089b"
+      ]
+    },
+    "C": {
+      "254": [
+        "02a49eaae76c",
+        "2e1e1fc81e70"
+      ],
+      "255": [
+        "9ca054e1089b"
+      ]
+    },
+    "D": {
+      "255": [
+        "6054e856b3c4",
+        "0bac9068989e",
+        "2e1e1fc81e70"
+      ]
+    },
+    "E": {
+      "253": [
+        "2e1e1fc81e70"
+      ],
+      "255": [
+        "9ca054e1089b"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+1) TLS DHT chain: A -> B -> C -> D -> E
+   E in A routing table before recovery: False
+   First tunnel ACTIVE: True
+   First delivery ACK: True
+2) Stop B, discover replacement through signed FIND_NODE
+   DHT FIND_NODE RPC: 4
+   Verified candidates: ['615257b9103f']
+   New path: A -> E -> C -> D
+   New tunnel_id: True
+   D received second message: True
+   E/C have no plaintext: True
+   E2E ACK verified: True
+   Recovery and delivery elapsed_ms: 2226.526
+3) Signed DESTROY cleared replacement: True
+SUCCESS: DHT-discovered TLS relay replacement and encrypted delivery.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_1-6\P2P\results\tunnel_dht_recovery_20261217_173125_149135.json
+NOTE: five-node pilot, not DHT non-degeneracy or exactly-once guarantee.

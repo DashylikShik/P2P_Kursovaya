@@ -1,0 +1,8 @@
+A and B negotiated: TLSv1.3
+Server verified B NodeID: True
+Client verified A NodeID: True
+PING/PONG request_id match: True
+Plaintext marker visible in TCP relay bytes: False
+Captured TCP bytes: 2785
+SUCCESS: TLS 1.3 mutual auth, NodeID pin, encrypted payload
+TLS streams saved in results/tls_streams (TCP payload only, no PCAP).

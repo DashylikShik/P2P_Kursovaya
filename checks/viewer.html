@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сеть P2P · Журнал испытаний</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f8;color:#142d46;font:16px/1.5 system-ui;margin:0}main{max-width:1120px;margin:auto;padding:28px 4%}header{background:#112e46;color:white}h1{font-size:clamp(25px,4vw,36px);margin:6px 0}small{color:#92e5de;letter-spacing:2px}section,details,nav{background:#fff;margin:9px 0;padding:14px 18px;border-radius:10px}section,nav,summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap}strong{font-size:26px}select,button{background:white;color:inherit;border:1px solid #aebfca;border-radius:7px;padding:8px;font:inherit}summary,select{cursor:pointer}summary span{margin-left:auto}b,a{color:#006d65}.bad{border-left:6px solid #b33821}.bad b{color:#ae301c}details[open]{outline:2px solid #137782}p{overflow-wrap:anywhere}code{font-size:14px}#list{margin-top:16px}article{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}article code{background:#e8f4f1;padding:4px 8px}article code.no{background:#ffe5dd}label{display:grid;font-size:14px}aside{font-size:14px;color:#425870}
+</style>
+<header><main><small>КУРСОВАЯ РАБОТА  /  P2P  •  15 УЗЛОВ</small><h1>Журнал сетевых испытаний</h1>Windows · Две серии испытаний &nbsp; <a href="statistics.html" style="color:#a7f3e7">Статистика после исправлений →</a></main></header>
+<main><nav><label>Серия<select id="series"><option value="1">После исправлений</option><option value="0">До исправлений</option></select></label>
+<label>Схема<select id="scheme"><option value="">Обе схемы</option><option>star</option><option>ring</option></select></label>
+<label>Сценарий<select id="scenario"><option value="">Все сценарии</option><option value="cold">Холодный старт</option><option value="keeper">Отказ хранителя</option><option value="seed">Отказ начального узла</option><option value="relay">Отказ ретранслятора</option></select></label>
+<label>Результат<select id="status"><option value="">Все</option><option value="0">Только сбои</option><option value="1">Успешные</option></select></label></nav>
+<section id="totals" aria-live="polite"></section><aside>Показана длительность всего опыта. Раскройте строку для просмотра маршрута и проверок. Данные загружены из сохранённых отчётов.</aside><div id="list"></div>
+<script>
+const data=/*DATA*/, get=id=>document.getElementById(id);
+function tag(parent,type,text){const el=document.createElement(type);el.textContent=text;parent.append(el);return el}
+function draw(){
+ const list=get('list'),totals=get('totals');list.replaceChildren();totals.replaceChildren();
+ const rows=data[get('series').value].filter(r=>['scheme','scenario'].every(k=>!get(k).value||get(k).value===r[k])&&(!get('status').value||String(+r.ok)===get('status').value));
+ const count=rows.filter(x=>x.ok).length;
+ tag(totals,'strong',count+' / '+rows.length);tag(totals,'span','успешных в выборке');tag(totals,'b','Сбоев · '+(rows.length-count));
+ if(!rows.length)tag(list,'section','По выбранным условиям запусков нет.');
+ for(const r of rows){
+ const d=tag(list,'details','');if(!r.ok)d.className='bad';
+ const s=tag(d,'summary','');tag(s,'b','№ '+r.number+' · '+(r.ok?'Успех':'Сбой'));tag(s,'code',r.scheme+' / '+r.scenario);tag(s,'span',(r.ms/1000).toFixed(2)+' с ▾');
+ tag(d,'p','Начальное значение генератора · '+r.seed);
+ if(!r.ok)tag(d,'b',[...new Set([r.reason,r.stage].filter(Boolean))].join(' · ')||'См. журнал ошибок');
+ if(r.initial.length)tag(d,'p','Исходный маршрут · '+r.initial.join(' → '));
+ if(r.replacement.length)tag(d,'p','После замены · '+r.replacement.join(' → '));
+ const box=tag(d,'article','');for(const [k,v] of Object.entries(r.checks)){const c=tag(box,'code',(v?'✓ ':'✗ ')+k);if(!v)c.className='no'}
+ const a=tag(d,'a','Открыть исходный report.json');a.href=r.path;a.target='_blank';a.rel='noopener';
+ }}
+document.querySelectorAll('select').forEach(e=>e.onchange=draw);draw();
+</script></main></html>
