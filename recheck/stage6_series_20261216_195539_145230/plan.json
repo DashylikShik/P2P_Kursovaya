@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-16T19:55:39.145882+00:00",
+  "nodes": 15,
+  "k": 3,
+  "alpha": 3,
+  "replication_factor": 3,
+  "timeout_seconds": 1.5,
+  "lookups": 30,
+  "scenarios": [
+    "seed"
+  ],
+  "schemes": [
+    "ring"
+  ],
+  "planned_runs": [
+    {
+      "scheme": "ring",
+      "scenario": "seed",
+      "repetition": 1,
+      "random_seed": 2027
+    }
+  ],
+  "isolated_process_network_each_run": true,
+  "no_replacement_of_failed_attempts": true,
+  "note": "Seed sequence pairs Star/Ring on repetition number; keys, nodes and processes are rebuilt for each invocation."
+}

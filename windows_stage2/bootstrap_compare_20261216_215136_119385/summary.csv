@@ -1,0 +1,7 @@
+﻿scheme,run,count,successes,success_rate,unknown_before,unknown_successes,multihop_unknown,mean_lookup_ms,median_lookup_ms,min_lookup_ms,max_lookup_ms,mean_rpc,mean_iterations,join_count,mean_join_ms,mean_join_rpc,mean_contacts_after_join,min_contacts_after_join,max_contacts_after_join
+star,1,20,20,1.0,1,1,1,13.457,12.478,3.646,39.578,3.05,1.05,4,42.495,2.25,3.6,3,4
+ring,1,20,20,1.0,1,1,1,10.342,4.841,2.716,27.461,3.05,1.05,5,21.515,2.6,3.6,3,4
+star,2,20,20,1.0,1,1,1,7.979,7.025,3.162,18.786,3.05,1.05,4,30.628,2.25,3.6,3,4
+ring,2,20,20,1.0,1,1,1,9.919,8.042,3.963,23.426,3.05,1.05,5,30.657,2.6,3.6,3,4
+star,3,20,20,1.0,1,1,1,10.739,8.18,3.247,30.97,3.05,1.05,4,41.914,2.25,3.6,3,4
+ring,3,20,20,1.0,1,1,1,10.904,7.226,4.216,34.392,3.05,1.05,5,39.66,2.6,3.6,3,4

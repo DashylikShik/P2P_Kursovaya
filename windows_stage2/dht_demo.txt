@@ -1,0 +1,59 @@
+Node A: 127.0.0.1:49176, NodeID=2e1e1fc81e70...
+Node B: 127.0.0.1:49177, NodeID=02a49eaae76c...
+Node C: 127.0.0.1:49178, NodeID=6054e856b3c4...
+Node D: 127.0.0.1:49179, NodeID=9ca054e1089b...
+Node E: 127.0.0.1:49180, NodeID=0bac9068989e...
+
+Bootstrap: A -> B -> C -> D -> E
+A routing table BEFORE: {253: ['02a49eaae76c']}
+
+FIND_NODE: A searches for D (D was absent from A routing table)
+{
+  "target": "9ca054e1089bfe36af15a42b601811e0a998f5ac7d70ae11d4f1ccfd834ca7ec",
+  "found": true,
+  "result_host": "127.0.0.1",
+  "result_port": 49179,
+  "iterations": 3,
+  "rpc_count": 3,
+  "errors": [],
+  "queried_by_round": [
+    [
+      "02a49eaae76c"
+    ],
+    [
+      "6054e856b3c4"
+    ],
+    [
+      "9ca054e1089b"
+    ]
+  ],
+  "elapsed_ms": 47.507
+}
+
+Stopping B (seed) and searching E via other known contacts...
+{
+  "target": "0bac9068989e860ee08424462fc34d9489d82259bb11c064fd06dd479abfe75e",
+  "found": true,
+  "result_host": "127.0.0.1",
+  "result_port": 49180,
+  "iterations": 2,
+  "rpc_count": 4,
+  "errors": [
+    "02a49eaae76c: TimeoutError: timed out"
+  ],
+  "queried_by_round": [
+    [
+      "02a49eaae76c",
+      "6054e856b3c4",
+      "9ca054e1089b"
+    ],
+    [
+      "0bac9068989e"
+    ]
+  ],
+  "elapsed_ms": 1528.203
+}
+
+SUCCESS: live network FIND_NODE, seed failure recovery.
+Results saved to: C:\Users\Пользователь\Downloads\P2P_TZ_1-6\P2P\evidence\windows_stage2\dht_pilot_20261216_214933_948902.json
+NOTE: This is Stage 2. Transport is NOT encrypted yet.

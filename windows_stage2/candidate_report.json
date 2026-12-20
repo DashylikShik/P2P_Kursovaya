@@ -1,0 +1,41 @@
+{
+  "known_before": [
+    "03ef2fab3c1294512d4d7d0db1e1754d931f2327d5307598ee094c7dd319168c",
+    "d535cddd1c5ec80a36aa8e2e29992b0735d0c11a95497f3a86ff1bccef2b9371"
+  ],
+  "events": [
+    {
+      "event": "stop_before_selected_rpc",
+      "node": "d535cddd1c5e"
+    }
+  ],
+  "result": {
+    "target": "64f3d858b1d7cdf5e1b8cdf62aa4291759ce4b93e0f4770c1fa5ba539447dfe7",
+    "found": true,
+    "result_host": "127.0.0.1",
+    "result_port": 64943,
+    "iterations": 2,
+    "rpc_count": 3,
+    "errors": [
+      "d535cddd1c5e: TimeoutError: timed out"
+    ],
+    "queried_by_round": [
+      [
+        "03ef2fab3c12",
+        "d535cddd1c5e"
+      ],
+      [
+        "64f3d858b1d7"
+      ]
+    ],
+    "elapsed_ms": 1542.231
+  },
+  "success": true,
+  "bootstrap": [
+    "A-B",
+    "A-C",
+    "C-D"
+  ],
+  "transport": "mTLS",
+  "nodes": 4
+}
